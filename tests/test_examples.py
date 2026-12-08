@@ -15,13 +15,14 @@ from ontology_lab.__main__ import main as run_cli
 
 
 class PackageEntrypointTest(unittest.TestCase):
-    def test_cli_runs_current_lesson(self) -> None:
+    def test_cli_prints_current_status(self) -> None:
         buffer = io.StringIO()
         with redirect_stdout(buffer):
             run_cli()
 
         output = buffer.getvalue()
-        self.assertIn("O0-1 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 시작", output)
+        self.assertIn("AX Ontology & OntoBricks Lab", output)
+        self.assertIn("O0-1", output)
 
 
 class RdbVsTripleExampleTest(unittest.TestCase):
