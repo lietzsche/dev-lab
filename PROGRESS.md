@@ -3,9 +3,9 @@
 ## 현재
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
-- 단계: 시작 전 (`O1-1` 대기)
-- 상태: 대기
-- 다음 액션: 사용자가 `넘어가자` 또는 `O1-1 시작`을 요청하면 `O1-1`을 `진행 중`으로 바꾸고 시작한다.
+- 단계: O1-1. AX에서 온톨로지가 필요한 이유: RDB/ORM vs Triple
+- 상태: 완료
+- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O1-2`를 시작한다.
 
 ## 준비된 기반
 
@@ -28,7 +28,7 @@
 
 | ID | 소단원 | 목표 | 선행 | 상태 | 완료 증거 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **O1-1** | AX에서 온톨로지가 필요한 이유: RDB/ORM vs Triple | 동일 운영 질문을 SQLite 테이블과 SPO triple로 비교 구현 | - | 대기 | - |
+| **O1-1** | AX에서 온톨로지가 필요한 이유: RDB/ORM vs Triple | 동일 운영 질문을 SQLite 테이블과 SPO triple로 비교 구현 | - | 완료 | `o1_1_rdb_vs_triple.py` 구현·다중 홉/오타 실패 재현·테스트 통과 |
 | **O1-2** | IRI·Literal·Blank Node와 Turtle 직렬화 | 전역 식별자(IRI)와 값 타입, Turtle 표현을 `rdflib`로 관찰 | O1-1 | 대기 | - |
 | **O1-3** | 그래프 탐색과 SPARQL 패턴 매칭 | BGP·OPTIONAL·FILTER·프로퍼티 경로로 다중 홉 영향도 질의 | O1-2 | 대기 | - |
 | **O2-1** | TBox vs ABox와 다중 분류 계층 | 스키마와 인스턴스 분리, Java 단일 상속과 RDFS 다중 분류 비교 | O1-3 | 대기 | - |
@@ -55,11 +55,11 @@
 
 ### O1-1. AX에서 온톨로지가 필요한 이유: RDB/ORM vs Triple
 
-- 계획:
-- 예측:
-- 관찰 증거:
-- 실패와 복구:
-- 배운 점:
+- 계획: Python 표준 라이브러리 `set[tuple[str, str, str]]`으로 운영 사실(ABox)을 표현하고, 단일 조회(`find_objects`), 다중 홉 역방향 영향도 탐색(`find_impacted_assets`), 오타 predicate 실패 재현과 어휘 상수 복구를 구현한다.
+- 예측: 동일 triple을 `set`에 재추가해도 개수는 유지되고, `orders-pipeline` 장애 시 `ops:dependsOn`을 역방향으로 따라 올라가며, 새 홉을 추가해도 탐색 코드는 수정할 필요가 없다.
+- 관찰 증거: `build_ops_triples()` 6건, `find_objects(..., DEPENDS_ON)` → `['orders-pipeline']`, `find_objects(..., MITIGATED_BY)` → `['runbook-orders-backfill']`, `find_impacted_assets(..., 'orders-pipeline')` → `['billing-api', 'checkout-worker']` 확인. `tests/test_o1_1_rdb_vs_triple.py` 4건 포함 전체 테스트 통과.
+- 실패와 복구: (1) `"rdf:dependsOn"` 오타가 예외 없이 통과하는 현상과 `predicate="ops:dependOn"` 조회가 예외 없이 `[]`를 반환하는 조용한 실패(silent failure)를 재현했다. (2) `RDF_TYPE`, `DEPENDS_ON`, `MITIGATED_BY` 어휘 상수로 복구하고, `visited` 집합으로 순환 의존 무한 루프를 방지했다.
+- 배운 점: TBox(용어·스키마·규칙)와 ABox(개체·사실)의 경계, RDF(W3C 표준 SPO 그래프)가 스키마 변경 없이 새 관계를 덧붙일 수 있는 이유, 그리고 어휘 계약과 전역 식별자(IRI)가 필요한 이유를 코드로 확인했다.
 
 ### O1-2. IRI·Literal·Blank Node와 Turtle 직렬화
 
