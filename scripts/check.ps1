@@ -10,6 +10,7 @@ try {
         "CURRICULUM.md",
         "PROGRESS.md",
         "AGENTS.md",
+        "PYTHON_CHEATSHEET.md",
         "STUDY_ROADMAP.md",
         "pyproject.toml",
         "scripts/setup.sh",
@@ -50,8 +51,8 @@ try {
             Sort-Object -Unique
     )
 
-    if ($headingIds.Count -ne 24) {
-        throw "커리큘럼 소단원은 24개여야 합니다. 현재: $($headingIds.Count)"
+    if ($headingIds.Count -ne 27) {
+        throw "커리큘럼 소단원은 27개여야 합니다. 현재: $($headingIds.Count)"
     }
     if (($headingIds -join ",") -ne ($tableIds -join ",") -or ($headingIds -join ",") -ne ($progressIds -join ",")) {
         throw "CURRICULUM.md와 PROGRESS.md의 단원 ID가 일치하지 않습니다."
@@ -64,10 +65,10 @@ try {
     $inProgressCount = @(
         $progressLines | Where-Object { $_ -like '*| 진행 중 |*' }
     ).Count
-    if ($validStateCount -ne 24 -or $inProgressCount -gt 1) {
+    if ($validStateCount -ne 27 -or $inProgressCount -gt 1) {
         throw "진도 상태가 유효하지 않거나 진행 중인 단원이 둘 이상입니다."
     }
-    Write-Host "  [OK] 24 IDs and valid progress states"
+    Write-Host "  [OK] 27 IDs and valid progress states"
 
     Write-Host "==> roadmap checkpoints"
     foreach ($doc in @("README.md", "CURRICULUM.md", "PROGRESS.md")) {

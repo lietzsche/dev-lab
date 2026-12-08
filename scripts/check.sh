@@ -10,6 +10,7 @@ required_files=(
     CURRICULUM.md
     PROGRESS.md
     AGENTS.md
+    PYTHON_CHEATSHEET.md
     STUDY_ROADMAP.md
     pyproject.toml
     scripts/setup.sh
@@ -39,8 +40,8 @@ curriculum_heading_ids="$(sed -n 's/^### \[\(O[0-9]-[0-9]\)\].*/\1/p' CURRICULUM
 curriculum_table_ids="$(sed -n 's/^| \*\*\(O[0-9]-[0-9]\)\*\* |.*/\1/p' CURRICULUM.md | sort -u)"
 progress_ids="$(sed -n 's/^| \*\*\(O[0-9]-[0-9]\)\*\* |.*/\1/p' PROGRESS.md | sort -u)"
 
-if [ "$(printf '%s\n' "${curriculum_heading_ids}" | sed '/^$/d' | wc -l)" -ne 24 ]; then
-    printf '%s\n' '오류: 커리큘럼 소단원은 24개여야 합니다.' >&2
+if [ "$(printf '%s\n' "${curriculum_heading_ids}" | sed '/^$/d' | wc -l)" -ne 27 ]; then
+    printf '%s\n' '오류: 커리큘럼 소단원은 27개여야 합니다.' >&2
     exit 1
 fi
 if [ "${curriculum_heading_ids}" != "${curriculum_table_ids}" ] || [ "${curriculum_heading_ids}" != "${progress_ids}" ]; then
@@ -50,11 +51,11 @@ fi
 
 valid_state_count="$(grep -cE '^\| \*\*O[0-9]-[0-9]\*\* \|.*\| (대기|진행 중|완료) \|.*\|$' PROGRESS.md)"
 in_progress_count="$(grep -c '| 진행 중 |' PROGRESS.md || true)"
-if [ "${valid_state_count}" -ne 24 ] || [ "${in_progress_count}" -gt 1 ]; then
+if [ "${valid_state_count}" -ne 27 ] || [ "${in_progress_count}" -gt 1 ]; then
     printf '%s\n' '오류: 진도 상태가 유효하지 않거나 진행 중인 단원이 둘 이상입니다.' >&2
     exit 1
 fi
-printf '%s\n' '  [OK] 24 IDs and valid progress states'
+printf '%s\n' '  [OK] 27 IDs and valid progress states'
 
 printf '%s\n' '==> roadmap checkpoints'
 for document in README.md CURRICULUM.md PROGRESS.md; do
