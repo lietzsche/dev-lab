@@ -15,14 +15,13 @@ from ontology_lab.__main__ import main as run_cli
 
 
 class PackageEntrypointTest(unittest.TestCase):
-    def test_cli_prints_starter_examples(self) -> None:
+    def test_cli_runs_current_lesson(self) -> None:
         buffer = io.StringIO()
         with redirect_stdout(buffer):
             run_cli()
 
         output = buffer.getvalue()
-        self.assertIn("AX Ontology & OntoBricks Lab", output)
-        self.assertIn("o5_1_mini_ontobricks_pipeline.py", output)
+        self.assertIn("O1-1 AX에서 온톨로지가 필요한 이유: RDB/ORM vs Triple 시작", output)
 
 
 class RdbVsTripleExampleTest(unittest.TestCase):
