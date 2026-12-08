@@ -50,8 +50,8 @@ try {
             Sort-Object -Unique
     )
 
-    if ($headingIds.Count -ne 22) {
-        throw "커리큘럼 소단원은 22개여야 합니다. 현재: $($headingIds.Count)"
+    if ($headingIds.Count -ne 24) {
+        throw "커리큘럼 소단원은 24개여야 합니다. 현재: $($headingIds.Count)"
     }
     if (($headingIds -join ",") -ne ($tableIds -join ",") -or ($headingIds -join ",") -ne ($progressIds -join ",")) {
         throw "CURRICULUM.md와 PROGRESS.md의 단원 ID가 일치하지 않습니다."
@@ -64,15 +64,15 @@ try {
     $inProgressCount = @(
         $progressLines | Where-Object { $_ -like '*| 진행 중 |*' }
     ).Count
-    if ($validStateCount -ne 22 -or $inProgressCount -gt 1) {
+    if ($validStateCount -ne 24 -or $inProgressCount -gt 1) {
         throw "진도 상태가 유효하지 않거나 진행 중인 단원이 둘 이상입니다."
     }
-    Write-Host "  [OK] 22 IDs and valid progress states"
+    Write-Host "  [OK] 24 IDs and valid progress states"
 
     Write-Host "==> roadmap checkpoints"
     foreach ($doc in @("README.md", "CURRICULUM.md", "PROGRESS.md")) {
         $text = Get-Content -Raw -Encoding UTF8 $doc
-        if ($text -notmatch 'O1~O3' -or $text -notmatch 'O4~O5') {
+        if ($text -notmatch 'O0~O1' -or $text -notmatch 'O2~O3' -or $text -notmatch 'O4~O5') {
             throw "체크포인트 표기가 누락되었습니다: $doc"
         }
     }
