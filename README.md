@@ -1,134 +1,132 @@
-# Python Knowledge Lab
+# AX Ontology & OntoBricks Lab
 
-Python 문법을 외우는 데서 끝나지 않고, 하나의 **지식 노트 서비스**를 계속 확장하며 Python의 실행 모델과 백엔드·AI 생태계를 함께 익히는 학습 저장소다.
+AX(AI Transformation) 프로그래밍에서 온톨로지가 해결하는 문제를 실행 가능한 Python 예제로
+익히고, Databricks Labs 오픈소스 프로젝트인 **OntoBricks**(`databrickslabs/ontobricks`)의
+Context Factory 아키텍처까지 단계적으로 연결하는 독립 학습 브랜치다.
 
-Java, JavaScript, TypeScript 경험이 있는 개발자를 기준으로 프로그래밍 입문 설명은 줄이고, Python에서 특히 달라지는 아래 주제에 집중한다.
+이 브랜치는 `learn/ax-ontology` 전용이며 다른 과목 브랜치나 `main`으로 병합하지 않는다.
+저장소 전체의 과목 순서와 선택 기준은 [STUDY_ROADMAP.md](STUDY_ROADMAP.md)를 따른다.
 
-- 이름과 객체, mutability, identity
-- dynamic typing과 type hint의 실제 역할
-- iterable, iterator, generator와 lazy evaluation
-- exception, context manager, decorator
-- package, virtual environment, test와 정적 분석
-- thread, process, coroutine과 `asyncio`
-- HTTP API, MCP tool, LLM application의 경계
+## 대상과 선수지식
 
-## 학습 브랜치
+- **대상**: Java/Spring 백엔드 경력이 있고 Python·Databricks·LLM workflow로 역할을 확장 중인 개발자
+- **선수지식**: Python 기초(`main`의 객체 모델·SQLite·FastAPI·FastMCP 경험 권장), RDB/SQL 기본기
+- **핵심 차이**: 철학적 용어 암기보다 **RDB/ORM/JSON 스키마 vs RDF/OWL/SHACL/R2RML의 실행 모델 차이**를 코드와 출력으로 직접 관찰한다.
 
-이 저장소는 과목별 장기 브랜치로 학습 자료와 진도를 관리한다.
+## 최종적으로 만들 것: `AX Ops Context Lab`
 
-- `main`: Python
-- `learn/git-internals`: Git 내부 구조와 협업 워크플로우
-- 향후 다른 과목: `learn/<subject>`
-
-각 과목 브랜치는 독립된 학습 과정이며 서로 병합하지 않는다. 브랜치를 전환해 해당
-과목의 문서, 코드 및 진도를 이어서 관리한다.
-
-## 최종적으로 만들 것
-
-학습 중 만드는 코드는 버리지 않고 다음 형태로 성장시킨다.
+사내 서비스·데이터 파이프라인·Unity Catalog 테이블·장애(Incident)·담당 팀·런북을 다루는
+작은 운영 지식 그래프를 단계적으로 성장시킨다.
 
 ```text
-작은 함수와 자료구조
+표준 라이브러리 Triple 그래프 (O1)
     ↓
-지식 노트 CLI
+OWL/RDFS TBox와 OWA/CWA 경계 (O2)
     ↓
-파일·SQLite 저장소
+OWL 2 RL 추론 · SWRL 규칙 · SHACL 품질 검증 (O3)
     ↓
-동시성·비동기 작업
+SQLite/관계형 테이블 → R2RML 실체화 파이프라인 (O4)
     ↓
-FastAPI 지식 노트 API
+OntoBricks 4단계 Context Factory 로컬 에뮬레이션 & Databricks 배포 구조 (O5)
     ↓
-FastMCP 도구 서버
-    ↓
-LLM이 검색·요약·도구 호출을 수행하는 애플리케이션
+FastMCP · GraphQL/REST · Ontology-Grounded AX Agent (O6)
 ```
 
-최종 결과물의 가칭은 `Knowledge Lab`이다. 노트를 생성하고 태그와 키워드로 검색하며, 같은 application service를 CLI, HTTP, MCP가 서로 다른 adapter로 사용하게 만든다. 마지막에는 LLM이 MCP tool을 통해 노트를 찾고 출처가 포함된 답변을 생성하도록 확장한다.
+완성 시 AI Agent가 *"이 데이터 파이프라인이 실패하면 어떤 고객향 서비스와 팀이 영향받고,
+어느 런북을 따라야 하는가?"* 같은 질의에 **결정론적 추론 근거(triple provenance)**를 붙여
+답하고, 근거가 없으면 추측 대신 기권(abstention)하는 구조를 오프라인 테스트로 검증한다.
+
+## 로드맵 체크포인트
+
+- **O1~O3 — 온톨로지 핵심 모델·추론·검증 기반**: RDF triple, TBox/ABox, OWA/CWA, OWL 2 RL 추론, SWRL 규칙, SHACL 검증을 RDB/ORM과 비교해 설명하고 실행한다.
+- **O4~O5 — R2RML & OntoBricks Context Factory**: 관계형 테이블을 지식 그래프로 매핑하고, OntoBricks의 Unity Catalog·SQL Warehouse·Lakebase·GitOps·LLM 거버넌스 구조를 로컬에서 재현한다.
+- **O6 — AX Agent & MCP 서빙 통합**: 같은 시맨틱 코어를 FastMCP·API로 노출하고 Agent grounding·보안·회귀 평가를 완성한다.
 
 ## 학습 방식
 
-각 소단원 안에서도 개념을 한꺼번에 설명하거나 전체 과제를 먼저 던지지 않는다. 다음 짧은 주기를 한 개념씩 반복한다.
-
 ```text
 개념 하나 설명 + 대화 속 최소 예제
-→ 학습자가 같은 개념을 직접 구현
-→ 실행 결과와 코드를 확인
-→ 필요한 피드백과 수정
-→ 확인된 뒤 다음 개념
+  → 결과 예측
+  → 학습자 구현 및 실행
+  → triple·추론 diff·SHACL 리포트·MCP schema 관찰
+  → 실패 재현과 복구
+  → PROGRESS.md 기록 후 다음 개념
 ```
 
-소단원의 여러 개념을 모두 확인하면 마지막에 실제 프로젝트 코드로 연결하고 검증한다.
+한 번에 `O1-1` 같은 한 소단원만 진행하며, 사용자가 명시적으로 `넘어가자`고 요청하기 전에는
+다음 소단원을 시작하지 않는다.
 
-기본기 학습 코드는 소단원별 module로 분리한다. `__main__.py`에는 학습 내용을 쌓지 않고 현재 실행할 module을 import해 호출하는 조립 코드만 둔다. 학습이 실제 애플리케이션으로 성장하면 단계별 module의 코드를 `domain`, `application`, `adapters` 같은 역할 중심 module로 옮긴다.
+## 빠른 시작 (예제 바로 실행하기)
 
-처음부터 FastAPI나 LLM SDK를 사용하지 않는다. 동기 함수와 blocking I/O를 먼저 관찰한 뒤 `asyncio`를 도입하고, HTTP의 request/response 경계를 이해한 뒤 FastAPI를 사용한다. 일반 함수로 tool contract를 설계한 뒤 FastMCP로 노출한다.
+초기 예제(`O1`~`O2` 프리뷰와 미니 OntoBricks 파이프라인)는 **외부 의존성 없이 Python 3.12+ 표준 라이브러리만으로** 바로 실행할 수 있다.
 
-학습 과정에서는 아래 질문을 반복한다.
+```bash
+# Linux / macOS / WSL
+PYTHONPATH=src python3 -m ontology_lab
+PYTHONPATH=src python3 examples/o1_1_rdb_vs_triple.py
+PYTHONPATH=src python3 examples/o2_3_owa_vs_cwa.py
+PYTHONPATH=src python3 examples/o5_1_mini_ontobricks_pipeline.py
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
 
-1. 이 이름이 가리키는 객체는 어디에 있고 mutable한가?
-2. 상태는 누가 소유하고 변경하는가?
-3. 이 코드는 import 시점, 호출 시점, event loop, thread, process 중 어디에서 실행되는가?
-4. 실패는 exception, 반환값, HTTP 응답, MCP 오류 중 어느 경계로 전달되는가?
+```powershell
+# Windows PowerShell
+$env:PYTHONPATH = "src"
+python -m ontology_lab
+python examples/o1_1_rdb_vs_triple.py
+python examples/o2_3_owa_vs_cwa.py
+python examples/o5_1_mini_ontobricks_pipeline.py
+python -m unittest discover -s tests -v
+```
 
-한 번에 한 소단원만 진행한다. 과제와 피드백이 끝나면 완료 상태에서 멈추고, 학습자가 `넘어가자`고 요청하면 다음 단원을 시작한다.
-
-별도의 주관식 학습 일지나 실행 결과 문서는 작성하지 않는다. 이해 여부는 실행 결과와 대화로 확인하며, 소단원이 완료되면 관련 코드와 진도 문서를 검증·커밋하고 원격 저장소에 푸시한다.
-
-## 시작하기
-
-Python 3.12 이상을 권장한다. 저장소 루트에서 setup script를 실행하면 `.venv`를 만들고 package를 editable mode로 설치한다.
+가상환경과 단계별 선택 의존성(`rdflib`, `owlrl`, `pyshacl`, `fastapi`, `fastmcp`, `ruff`, `mypy`, `pytest`)은
+필요한 단계에 도달했을 때 설치한다.
 
 ```bash
 ./scripts/setup.sh
 source .venv/bin/activate
-python -m knowledge_lab
-pytest
+# O1-2 이후 시맨틱 웹 표준 라이브러리 도입 시:
+python -m pip install -e ".[semantic,quality,test]"
+# O6 서빙/MCP 단계 도입 시:
+python -m pip install -e ".[semantic,serving,quality,test]"
 ```
-
-직접 설정할 때는 다음 명령이 같은 작업을 수행한다.
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e ".[quality,test]"
-python -m knowledge_lab
-pytest
-```
-
-VS Code에서는 workspace를 WSL에서 열고 `.venv/bin/python`을 interpreter로 선택한다. editor와 terminal이 같은 interpreter를 사용하면 `src` layout의 `knowledge_lab` import도 동일하게 해석된다.
-
-설치하지 않고 확인할 때는 다음처럼 실행할 수 있다.
-
-```bash
-PYTHONPATH=src python3 -m knowledge_lab
-PYTHONPATH=src python3 -m pytest
-```
-
-현재 첫 단계와 다음 과제는 [PROGRESS.md](PROGRESS.md), 전체 순서는 [CURRICULUM.md](CURRICULUM.md)를 따른다.
 
 ## 저장소 구조
 
 ```text
 dev-lab/
-├── src/knowledge_lab/     # 단계가 진행될수록 성장하는 실제 패키지
-│   ├── __main__.py        # 실행할 학습 module을 조립하는 진입점
-│   └── lessons/           # 기본기 소단원별 학습 module
-├── tests/                 # 표준 unittest에서 시작해 pytest로 확장
-├── examples/              # 학습 과정에서 확인을 마친 재사용 가능한 예제
-├── scripts/setup.sh       # 가상환경 생성과 editable install 자동화
-├── AGENTS.md              # AI와 함께 공부할 때의 진행 규칙
-├── CURRICULUM.md          # 전체 학습 로드맵
-├── PROGRESS.md            # 현재 학습 위치
-└── pyproject.toml         # package와 tool 설정의 정본
+├── src/ontology_lab/        # 단계가 진행되며 성장하는 AX 온톨로지 패키지
+│   ├── __main__.py          # 현재 학습 모듈 실행 진입점
+│   └── lessons/             # 소단원별 학습 모듈 (단원 시작 시 생성)
+├── examples/                # 바로 실행해 볼 수 있는 핵심 개념·OntoBricks 프리뷰 예제
+├── tests/                   # 공개 behavior와 예제 회귀 검증 테스트
+├── scripts/
+│   ├── setup.sh             # 가상환경 및 editable install
+│   ├── check.sh             # Linux/WSL/macOS용 문서·ID·이식성·테스트 통합 검증
+│   └── check.ps1            # Windows PowerShell용 통합 검증
+├── AGENTS.md                # AI 페어 학습 규칙과 안전 경계
+├── CURRICULUM.md            # 6단계 22소단원 커리큘럼 (관찰·예제·실패·복구)
+├── PROGRESS.md              # 현재 학습 위치와 증거 기록
+├── STUDY_ROADMAP.md         # 저장소 전체 과목 로드맵
+└── pyproject.toml           # 패키지 및 단계별 optional dependency 정의
 ```
 
-처음에는 의도적으로 외부 runtime dependency가 없다. FastAPI, Pydantic, FastMCP, LLM SDK 등은 해당 단계에서 역할과 비용을 비교한 뒤 추가한다.
+## 안전 및 비용 경계
 
-## 현재 검증 명령
+- 모든 기본 실습은 로컬 SQLite, 로컬 Turtle/JSON fixture, deterministic fake LLM, in-process MCP로 100% 오프라인 재현한다.
+- 실제 Databricks Workspace, Unity Catalog, Lakebase(Postgres), 유료 LLM API 연동은 선택 사항이며 명시적 요청 없이 변경·호출하지 않는다.
+- API key, PAT, workspace secret은 저장소에 기록하지 않고 환경 변수로만 주입한다.
+
+## 검증 명령
 
 ```bash
+# Linux / macOS / WSL
 ./scripts/check.sh
 ```
 
-이 script는 source를 수정하지 않고 Ruff formatter, Ruff linter, mypy,
-pytest를 차례로 실행한다. 하나라도 실패하면 즉시 non-zero status로 종료한다.
+```powershell
+# Windows PowerShell
+./scripts/check.ps1
+```
+
+문서 존재, 22개 단원 ID 일치, 진도 상태 유효성, 머신 경로 하드코딩 금지, 예제/테스트 통과를 한 번에 검증한다.

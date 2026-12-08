@@ -67,6 +67,7 @@ Python 완료
 ```
 
 - `learn/data-pipelines`: 증분 처리, idempotency, backfill, lineage로 데이터 신뢰성을 다룬다.
+- `learn/ax-ontology`: AX 프로그래밍용 온톨로지(RDF/OWL/SHACL/R2RML)와 Databricks OntoBricks Context Factory·MCP grounding을 예제로 익힌다.
 - `learn/llm-systems`: evaluation, tracing, 비용, tool/agent reliability를 결과물로 만든다.
 - Java/Spring은 API나 transaction 경계가 필요한 실습 구현체로 계속 활용한다.
 

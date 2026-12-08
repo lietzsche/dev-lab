@@ -12,4 +12,5 @@ python_bin="${PYTHON_BIN:-python3}"
 echo
 echo "Development environment is ready."
 echo "Activate it with: source .venv/bin/activate"
-echo "For VS Code, select: ${venv_dir}/bin/python"
+echo "Optional semantic libraries (O1-2+): python -m pip install -e '.[semantic]'"
+echo "Optional serving/MCP libraries (O6+): python -m pip install -e '.[serving]'"

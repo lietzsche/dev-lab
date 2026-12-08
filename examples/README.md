@@ -1,12 +1,17 @@
-# Examples
+# 실행 가능한 스타터 예제
 
-각 소단원에서 처음 사용하는 문법과 표준 라이브러리 API의 최소 예제를 둔다.
+모든 예제는 추가 패키지 설치 없이 Python 3.12+ 표준 라이브러리만으로 실행할 수 있다.
 
-예제는 다음 조건을 지킨다.
+| 파일 | 연결 단원 | 직접 관찰하는 핵심 개념 |
+| :--- | :--- | :--- |
+| `o1_1_rdb_vs_triple.py` | `O1-1` | SQLite 테이블 vs SPO Triple 그래프, 다중 홉 영향도, predicate 오타 실패 |
+| `o2_3_owa_vs_cwa.py` | `O2-2`, `O2-3` | CWA 검증 vs OWA 해석, `rdfs:domain` 추론 함정과 `DisjointWith` 충돌 |
+| `o5_1_mini_ontobricks_pipeline.py` | `O5-1` | OntoBricks 4단계(Design → Map → Reason/Validate → Serve) 미니 Context Factory |
 
-- 실제 `Knowledge Lab` 과제와 독립적이다.
-- 완성 답안을 미리 제공하지 않는다.
-- 한 번에 한 개념만 관찰한다.
-- 실행 결과를 예측한 뒤 직접 실행할 수 있을 만큼 작다.
+실행 예시:
 
-P1-1을 시작할 때 첫 예제를 추가한다.
+```bash
+python3 examples/o1_1_rdb_vs_triple.py
+python3 examples/o2_3_owa_vs_cwa.py
+python3 examples/o5_1_mini_ontobricks_pipeline.py
+```
