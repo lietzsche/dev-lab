@@ -17,7 +17,7 @@ Context Factory 아키텍처까지 연결하는 독립 학습 브랜치다.
 ## 최종적으로 만들 것: `ShopOps Context Lab`
 
 ```text
-JSON · DB 테이블과 온톨로지 첫 만남 (O0)
+온톨로지 실습용 Python 최소 문법 복습 + JSON·DB 첫 만남 (O0)
     ↓
 표준 그래프(RDF)와 그래프 질의(SPARQL) (O1)
     ↓
@@ -38,7 +38,7 @@ FastMCP · REST/GraphQL · 근거 인용 AX AI 에이전트 (O6)
 
 ## 로드맵 체크포인트
 
-- **O0~O1 — 기초 감각 & 표준 그래프**: JSON·DB 테이블에서 그래프(RDF)·전역 ID·SPARQL 질의로 자연스럽게 넘어가기
+- **O0~O1 — Python 최소 문법 복습 · 기초 감각 & 표준 그래프**: JS/TS·Java 관점으로 Python 핵심 문법 7가지를 먼저 손에 익힌 뒤, JSON·DB에서 그래프(RDF)·전역 ID·SPARQL 질의로 자연스럽게 넘어가기
 - **O2~O3 — 설계도·추론·품질 검사**: OWL 추론(열린 세계)과 SHACL 검증(닫힌 세계)의 역할 구분
 - **O4~O5 — R2RML & OntoBricks Context Factory**: DB 테이블 → 지식 그래프 실체화와 OntoBricks 4단계 아키텍처 로컬 재현
 - **O6 — AX 에이전트 & MCP 서빙 통합**: FastMCP·API 단일 코어 공유, 근거 인용·기권·보안·Golden 평가
@@ -74,7 +74,8 @@ dev-lab/
 │   ├── check.sh             # Linux/WSL/macOS용 문서·ID·이식성·테스트 통합 검증
 │   └── check.ps1            # Windows PowerShell용 통합 검증
 ├── AGENTS.md                # "아는 것 → 모르는 것" AI 페어 학습 규칙
-├── CURRICULUM.md            # 7단계 24소단원 커리큘럼 (O0~O6)
+├── PYTHON_CHEATSHEET.md     # JS/TS·Java 개발자용 온톨로지 Python 최소 문법 치트시트
+├── CURRICULUM.md            # 7단계 27소단원 커리큘럼 (O0~O6)
 ├── PROGRESS.md              # 현재 학습 위치와 관찰 증거
 ├── STUDY_ROADMAP.md         # 저장소 전체 과목 로드맵
 └── pyproject.toml           # 패키지 및 단계별 optional dependency 정의

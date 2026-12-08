@@ -55,7 +55,7 @@
 
 ## 라이브러리 도입 원칙
 
-- `O0-1`, `O0-2`는 Python 표준 라이브러리(`dict`, `json`, `sqlite3`)만으로 JSON/DB와 그래프의 감각을 먼저 잡는다.
+- `O0-1`~`O0-5`는 Python 표준 라이브러리(`dict`, `set`, `json`, `dataclasses`, `sqlite3`)만으로 Python 핵심 문법 복습과 JSON/DB-그래프 감각을 먼저 잡는다.
 - `rdflib`는 `O1-1`, `owlrl`은 `O3-1`, `pyshacl`은 `O3-3`, `fastapi`/`fastmcp`는 `O6-1`처럼 실제 필요성이 생긴 시점에 도입한다.
 - 외부 LLM과 Databricks Workspace 호출은 비용과 비결정성이 있으므로 로컬 fixture·fake client·in-process MCP를 먼저 만들고 테스트한다.
 
