@@ -3,65 +3,55 @@
 ## 현재
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
-- 단계: O1-1. AX에서 온톨로지가 필요한 이유: RDB/ORM vs Triple
-- 상태: 완료
-- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O1-2`를 시작한다.
+- 단계: 시작 전 (`O0-1` 대기)
+- 상태: 대기
+- 다음 액션: 사용자가 `넘어가자` 또는 `O0-1 시작`을 요청하면 `O0-1`을 `진행 중`으로 바꾸고 시작한다.
 
-## 준비된 기반
+## 커리큘럼 조정 기록
 
-- 6단계 22소단원 커리큘럼 ([CURRICULUM.md](CURRICULUM.md))
-- `src/` layout 패키지 골격 (`src/ontology_lab/`) 및 `pyproject.toml`
-- 표준 라이브러리만으로 즉시 실행 가능한 핵심 비교·프리뷰 예제 3종
-  - `examples/o1_1_rdb_vs_triple.py` (RDB 테이블 vs SPO Triple 비교)
-  - `examples/o2_3_owa_vs_cwa.py` (OWA vs CWA 및 `domain`/`range` 추론 함정 관찰)
-  - `examples/o5_1_mini_ontobricks_pipeline.py` (OntoBricks 4단계 Context Factory 미니 파이프라인)
-- 공개 behavior 기반 회귀 테스트 (`tests/test_examples.py`)
-- 통합 품질 검증 스크립트 (`scripts/check.sh`, `scripts/check.ps1`)
+- 2026-12-08: 초기 `O1-1` 프로토타입을 한 차례 시도한 뒤, 낯선 온톨로지 약어와 백지 구현이 초반에 몰려 부담이 크다는 피드백을 반영해 커리큘럼과 교수 방식을 전면 보강했다.
+  - 변경 내용: `O0`(JSON·DB 테이블에서 출발하는 워밍업 2소단원) 신설, 총 7단계 24소단원(`O0-1`~`O6-4`)으로 재구성, 친숙한 이커머스·운영 도메인(`ShopOps`) 적용, **"아는 것 → 모르는 것" 순서 + 3단계 완만한 실습(실행·관찰 → 1~2줄 수정 → 작은 구현)** 원칙을 [AGENTS.md](AGENTS.md)에 고정.
+  - 이전 탐색 기록 보존: 초기 `O1-1` 프로토타입에서 SPO Triple `set` 중복 제거, 역방향 BFS 다중 홉 탐색, 오타 predicate 조용한 실패 재현을 경험함.
 
 ## 체크포인트 지도
 
-- **O1~O3**: 온톨로지 핵심 모델·추론·검증 기반
+- **O0~O1**: 기초 워밍업 & 표준 그래프(RDF · 전역 ID · SPARQL)
+- **O2~O3**: 설계도·추론·품질 검사(OWL · OWA/CWA · OWL 2 RL · 규칙 · SHACL)
 - **O4~O5**: R2RML & OntoBricks Context Factory 실전
-- **O6**: AX Agent · MCP · GraphQL 통합
+- **O6**: AX 에이전트 · MCP · API 통합
 
 ## 소단원 진도표
 
 | ID | 소단원 | 목표 | 선행 | 상태 | 완료 증거 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **O1-1** | AX에서 온톨로지가 필요한 이유: RDB/ORM vs Triple | 동일 운영 질문을 SQLite 테이블과 SPO triple로 비교 구현 | - | 완료 | `o1_1_rdb_vs_triple.py` 구현·다중 홉/오타 실패 재현·테스트 통과 |
-| **O1-2** | IRI·Literal·Blank Node와 Turtle 직렬화 | 전역 식별자(IRI)와 값 타입, Turtle 표현을 `rdflib`로 관찰 | O1-1 | 대기 | - |
-| **O1-3** | 그래프 탐색과 SPARQL 패턴 매칭 | BGP·OPTIONAL·FILTER·프로퍼티 경로로 다중 홉 영향도 질의 | O1-2 | 대기 | - |
-| **O2-1** | TBox vs ABox와 다중 분류 계층 | 스키마와 인스턴스 분리, Java 단일 상속과 RDFS 다중 분류 비교 | O1-3 | 대기 | - |
-| **O2-2** | ObjectProperty·DataProperty와 `domain`/`range` 추론 | `domain`/`range`가 검증 제약이 아니라 타입 추론 규칙임을 재현 | O2-1 | 대기 | - |
-| **O2-3** | Open World Assumption(OWA) vs Closed World Assumption(CWA) | 부재(absence)와 거짓(false)의 차이를 Java/SQL과 비교 검증 | O2-2 | 대기 | - |
-| **O2-4** | OWL 공리와 속성 특성 | `TransitiveProperty`, `InverseOf`, `DisjointWith`, `FunctionalProperty` 모델링 | O2-3 | 대기 | - |
-| **O3-1** | OWL 2 RL 추론 엔진과 Materialization | `owlrl`로 명시적 사실과 추론된 사실의 diff를 정량 관찰 | O2-4 | 대기 | - |
-| **O3-2** | 비즈니스 규칙(SWRL 스타일)과 결정 테이블 | 위험 등급·에스컬레이션 규칙을 프롬프트 대신 결정론적 규칙으로 분리 | O3-1 | 대기 | - |
-| **O3-3** | SHACL(`pyshacl`)로 Closed-World 데이터 품질 검증 | 필수 속성·카디널리티·값 범위를 Shape로 검증하고 위반 리포트 해석 | O3-2 | 대기 | - |
-| **O3-4** | 추론 실패와 운영 한계 진단 | 순환 의존·추론 폭발·불일치 공리를 재현하고 안전한 규칙 경계로 복구 | O3-3 | 대기 | - |
-| **O4-1** | 테이블-온톨로지 간극과 R2RML 구조 | `TriplesMap`, `LogicalTable`, `SubjectMap`, `PredicateObjectMap` 해석 | O3-4 | 대기 | - |
-| **O4-2** | 관계형 테이블 → RDF 실체화 파이프라인 | SQLite 운영 테이블을 결정론적 IRI 템플릿으로 RDF 그래프에 매핑 | O4-1 | 대기 | - |
-| **O4-3** | 증분 갱신(Incremental Materialization)과 Provenance | 소스 변경 시 named graph 단위 교체로 stale triple 제거 및 멱등 빌드 | O4-2 | 대기 | - |
-| **O5-1** | OntoBricks 4단계 아키텍처 해부 | Design(OWL) → Map(R2RML) → Reason/Validate → Serve 흐름 전체 조립 | O4-3 | 대기 | - |
-| **O5-2** | Unity Catalog · SQL Warehouse · Lakebase 상태 경계 | 메타데이터 소스, 빌드 연산, 그래프/감사 저장소의 소유권 분리 모델링 | O5-1 | 대기 | - |
-| **O5-3** | LLM 제안 · 인간 승인 온톨로지 거버넌스와 GitOps | 스키마 기반 LLM TBox/R2RML 초안 → SHACL/diff 검증 → 승인 커밋 루프 | O5-2 | 대기 | - |
-| **O5-4** | OntoBricks 로컬 에뮬레이션과 Databricks App/DABs 배포 | 로컬 Postgres/SQLite 에뮬레이션과 Databricks 선택 연동·드리프트 복구 | O5-3 | 대기 | - |
-| **O6-1** | 온톨로지 기반 MCP Tool 계약 설계 | 도메인 탐색·그래프 순회·SHACL 점검(`check_entity_shacl_facets`) MCP 도구화 | O5-4 | 대기 | - |
-| **O6-2** | GraphQL/REST와 MCP가 공유하는 Semantic Service | 동일 온톨로지 코어를 HTTP/GraphQL과 FastMCP 어댑터로 중복 없이 노출 | O6-1 | 대기 | - |
-| **O6-3** | Ontology-Grounded AX Agent와 Abstention | Vector RAG와 Graph/Ontology Grounding 비교, 인용 강제와 기권 경계 구현 | O6-2 | 대기 | - |
-| **O6-4** | AX 온톨로지 평가·보안·운영 게이트 | 프롬프트 인젝션·권한 분리·Golden 질의 회귀 테스트로 릴리스 게이트 완성 | O6-3 | 대기 | - |
+| **O0-1** | 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 | 익숙한 주문 JSON과 SQL 테이블을 3요소 문장(주어-관계-목적어)으로 바꿔 비교 | - | 대기 | - |
+| **O0-2** | 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행) | Java/TS 클래스·DB 스키마와 데이터 행의 분리를 온톨로지(TBox/ABox)로 연결 | O0-1 | 대기 | - |
+| **O1-1** | 왜 단순 문자열 대신 "전역 ID"와 "값 타입"이 필요할까? | 이름 충돌과 숫자/문자 혼동을 본 뒤 `rdflib`의 IRI(`URIRef`)와 `Literal`로 해결 | O0-2 | 대기 | - |
+| **O1-2** | 같은 그래프를 파일로 저장하기: Turtle과 익명 노드 | JSON처럼 읽기 쉬운 Turtle 포맷 관찰과 Blank Node(익명 노드) 함정 체험 | O1-1 | 대기 | - |
+| **O1-3** | SQL JOIN과 비교하며 배우는 그래프 질의(SPARQL) | 1홉 패턴 조회 → 누락 방지 `OPTIONAL` → 다중 홉 경로 `+` 비교 | O1-2 | 대기 | - |
+| **O2-1** | Java/TS 상속과 다른 "다중 분류" 계층 | 한 개체가 동시에 `VIP고객`이자 `기업고객`이 되는 계층을 TBox 파일로 분리 | O1-3 | 대기 | - |
+| **O2-2** | 검증이 아니라 추론: `domain`과 `range`의 반전 | DB 제약조건처럼 보이지만 실제로는 타입을 자동 추론하는 `domain`/`range` 재현 | O2-1 | 대기 | - |
+| **O2-3** | 없으면 틀린 것(DB) vs 아직 모르는 것(온톨로지) | 닫힌 세계(CWA)와 열린 세계(OWA) 차이를 주문·담당자 예제로 비교 | O2-2 | 대기 | - |
+| **O2-4** | 코드 없이 관계를 넓히는 4가지 OWL 규칙 | 전이(`Transitive`), 역관계(`Inverse`), 배타(`Disjoint`), 단일값(`Functional`) | O2-3 | 대기 | - |
+| **O3-1** | 추론기(`owlrl`) 돌려보기: 내가 넣은 사실 vs 추론된 사실 | `owlrl`로 자동 추론된 새 사실(diff)을 눈으로 확인하고 원본과 분리 저장 | O2-4 | 대기 | - |
+| **O3-2** | 프롬프트 대신 결정론적 비즈니스 규칙(SWRL 스타일) | VIP 주문 위험 판정·팀 알림 규칙을 프롬프트 대신 재현 가능한 규칙으로 분리 | O3-1 | 대기 | - |
+| **O3-3** | 진짜 데이터 검증기 SHACL(`pyshacl`) | DB `NOT NULL`/체크 제약처럼 필수 속성·값 범위를 Shape로 검사하고 리포트 해석 | O3-2 | 대기 | - |
+| **O3-4** | 추론이 망가지는 3가지 사고와 안전장치 | 순환 의존·추론 폭발·모순 공리를 재현하고 예산·순환·모순 차단기 구현 | O3-3 | 대기 | - |
+| **O4-1** | SQL 테이블을 그래프로 바꾸는 설계서: R2RML 읽기 | `orders`/`services` 테이블 컬럼이 그래프 문장으로 바뀌는 R2RML 구조 해석 | O3-4 | 대기 | - |
+| **O4-2** | SQLite 테이블 → RDF 자동 변환 파이프라인 | 테이블 행을 결정론적 IRI로 변환하고 공백·특수문자·NULL 안전 처리 | O4-1 | 대기 | - |
+| **O4-3** | 데이터가 수정·삭제될 때: 낡은 사실 정리와 증분 갱신 | 단순 추가 시 남는 유령 데이터를 named graph 단위 교체로 멱등 복구 | O4-2 | 대기 | - |
+| **O5-1** | OntoBricks 전체 그림: 4단계 Context Factory | Design(OWL) → Map(R2RML) → Reason/Validate → Serve 4단계 한 번에 조립 | O4-3 | 대기 | - |
+| **O5-2** | Unity Catalog · SQL Warehouse · Lakebase 역할 나누기 | 메타데이터·연산·그래프/감사 저장소 경계를 로컬 SQLite 어댑터로 모델링 | O5-1 | 대기 | - |
+| **O5-3** | AI가 초안을 만들고 사람이 승인하는 거버넌스 & GitOps | 스키마 기반 LLM 초안 생성 → 자동 SHACL/diff 검증 → 승인 커밋 루프 구현 | O5-2 | 대기 | - |
+| **O5-4** | 로컬 에뮬레이션과 Databricks App/DABs 배포·드리프트 복구 | 번들 설정 검증, Git 정본 vs 라이브 저장소 드리프트 감지 및 재동기화 | O5-3 | 대기 | - |
+| **O6-1** | AI 에이전트가 그래프를 읽는 창구: OntoBricks 스타일 MCP 도구 | 도메인 탐색·영향도 순회·SHACL 점검(`check_entity_shacl_facets`) 도구화 | O5-4 | 대기 | - |
+| **O6-2** | REST/GraphQL과 MCP가 같은 온톨로지 코어를 공유하기 | FastAPI와 FastMCP 어댑터가 중복 없이 동일한 `SemanticService` 호출 | O6-1 | 대기 | - |
+| **O6-3** | 일반 문서 검색(Vector RAG) vs 온톨로지 근거 답변 | 다중 홉 질문 비교, 출처(provenance) 인용 강제와 근거 부족 시 기권(abstention) | O6-2 | 대기 | - |
+| **O6-4** | 프롬프트 인젝션 방어·권한 경계·Golden 평가 게이트 | 쓰기 권한 분리, 인젝션 차단, Golden 질의 회귀 테스트로 운영 게이트 완성 | O6-3 | 대기 | - |
 
 ## 세부 기록
 
-### O1-1. AX에서 온톨로지가 필요한 이유: RDB/ORM vs Triple
-
-- 계획: Python 표준 라이브러리 `set[tuple[str, str, str]]`으로 운영 사실(ABox)을 표현하고, 단일 조회(`find_objects`), 다중 홉 역방향 영향도 탐색(`find_impacted_assets`), 오타 predicate 실패 재현과 어휘 상수 복구를 구현한다.
-- 예측: 동일 triple을 `set`에 재추가해도 개수는 유지되고, `orders-pipeline` 장애 시 `ops:dependsOn`을 역방향으로 따라 올라가며, 새 홉을 추가해도 탐색 코드는 수정할 필요가 없다.
-- 관찰 증거: `build_ops_triples()` 6건, `find_objects(..., DEPENDS_ON)` → `['orders-pipeline']`, `find_objects(..., MITIGATED_BY)` → `['runbook-orders-backfill']`, `find_impacted_assets(..., 'orders-pipeline')` → `['billing-api', 'checkout-worker']` 확인. `tests/test_o1_1_rdb_vs_triple.py` 4건 포함 전체 테스트 통과.
-- 실패와 복구: (1) `"rdf:dependsOn"` 오타가 예외 없이 통과하는 현상과 `predicate="ops:dependOn"` 조회가 예외 없이 `[]`를 반환하는 조용한 실패(silent failure)를 재현했다. (2) `RDF_TYPE`, `DEPENDS_ON`, `MITIGATED_BY` 어휘 상수로 복구하고, `visited` 집합으로 순환 의존 무한 루프를 방지했다.
-- 배운 점: TBox(용어·스키마·규칙)와 ABox(개체·사실)의 경계, RDF(W3C 표준 SPO 그래프)가 스키마 변경 없이 새 관계를 덧붙일 수 있는 이유, 그리고 어휘 계약과 전역 식별자(IRI)가 필요한 이유를 코드로 확인했다.
-
-### O1-2. IRI·Literal·Blank Node와 Turtle 직렬화
+### O0-1. 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남
 
 - 계획:
 - 예측:
@@ -69,7 +59,7 @@
 - 실패와 복구:
 - 배운 점:
 
-### O1-3. 그래프 탐색과 SPARQL 패턴 매칭
+### O0-2. 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행)
 
 - 계획:
 - 예측:
@@ -77,7 +67,7 @@
 - 실패와 복구:
 - 배운 점:
 
-### O2-1. TBox vs ABox와 다중 분류 계층
+### O1-1. 왜 단순 문자열 대신 "전역 ID"와 "값 타입"이 필요할까?
 
 - 계획:
 - 예측:
@@ -85,7 +75,7 @@
 - 실패와 복구:
 - 배운 점:
 
-### O2-2. ObjectProperty·DataProperty와 `domain`/`range` 추론
+### O1-2. 같은 그래프를 파일로 저장하기: Turtle과 익명 노드
 
 - 계획:
 - 예측:
@@ -93,7 +83,7 @@
 - 실패와 복구:
 - 배운 점:
 
-### O2-3. Open World Assumption(OWA) vs Closed World Assumption(CWA)
+### O1-3. SQL JOIN과 비교하며 배우는 그래프 질의(SPARQL)
 
 - 계획:
 - 예측:
@@ -101,7 +91,7 @@
 - 실패와 복구:
 - 배운 점:
 
-### O2-4. OWL 공리와 속성 특성
+### O2-1. Java/TS 상속과 다른 "다중 분류" 계층
 
 - 계획:
 - 예측:
@@ -109,7 +99,7 @@
 - 실패와 복구:
 - 배운 점:
 
-### O3-1. OWL 2 RL 추론 엔진과 Materialization
+### O2-2. 검증이 아니라 추론: `domain`과 `range`의 반전
 
 - 계획:
 - 예측:
@@ -117,7 +107,7 @@
 - 실패와 복구:
 - 배운 점:
 
-### O3-2. 비즈니스 규칙(SWRL 스타일)과 결정 테이블
+### O2-3. 없으면 틀린 것(DB) vs 아직 모르는 것(온톨로지)
 
 - 계획:
 - 예측:
@@ -125,7 +115,7 @@
 - 실패와 복구:
 - 배운 점:
 
-### O3-3. SHACL(`pyshacl`)로 Closed-World 데이터 품질 검증
+### O2-4. 코드 없이 관계를 넓히는 4가지 OWL 규칙
 
 - 계획:
 - 예측:
@@ -133,7 +123,7 @@
 - 실패와 복구:
 - 배운 점:
 
-### O3-4. 추론 실패와 운영 한계 진단
+### O3-1. 추론기(`owlrl`) 돌려보기: 내가 넣은 사실 vs 추론된 사실
 
 - 계획:
 - 예측:
@@ -141,7 +131,7 @@
 - 실패와 복구:
 - 배운 점:
 
-### O4-1. 테이블-온톨로지 간극과 R2RML 구조
+### O3-2. 프롬프트 대신 결정론적 비즈니스 규칙(SWRL 스타일)
 
 - 계획:
 - 예측:
@@ -149,7 +139,7 @@
 - 실패와 복구:
 - 배운 점:
 
-### O4-2. 관계형 테이블 → RDF 실체화 파이프라인
+### O3-3. 진짜 데이터 검증기 SHACL(`pyshacl`)
 
 - 계획:
 - 예측:
@@ -157,7 +147,7 @@
 - 실패와 복구:
 - 배운 점:
 
-### O4-3. 증분 갱신(Incremental Materialization)과 Provenance
+### O3-4. 추론이 망가지는 3가지 사고와 안전장치
 
 - 계획:
 - 예측:
@@ -165,7 +155,7 @@
 - 실패와 복구:
 - 배운 점:
 
-### O5-1. OntoBricks 4단계 아키텍처 해부
+### O4-1. SQL 테이블을 그래프로 바꾸는 설계서: R2RML 읽기
 
 - 계획:
 - 예측:
@@ -173,7 +163,7 @@
 - 실패와 복구:
 - 배운 점:
 
-### O5-2. Unity Catalog · SQL Warehouse · Lakebase 상태 경계
+### O4-2. SQLite 테이블 → RDF 자동 변환 파이프라인
 
 - 계획:
 - 예측:
@@ -181,7 +171,7 @@
 - 실패와 복구:
 - 배운 점:
 
-### O5-3. LLM 제안 · 인간 승인 온톨로지 거버넌스와 GitOps
+### O4-3. 데이터가 수정·삭제될 때: 낡은 사실 정리와 증분 갱신
 
 - 계획:
 - 예측:
@@ -189,7 +179,7 @@
 - 실패와 복구:
 - 배운 점:
 
-### O5-4. OntoBricks 로컬 에뮬레이션과 Databricks App/DABs 배포
+### O5-1. OntoBricks 전체 그림: 4단계 Context Factory
 
 - 계획:
 - 예측:
@@ -197,7 +187,7 @@
 - 실패와 복구:
 - 배운 점:
 
-### O6-1. 온톨로지 기반 MCP Tool 계약 설계
+### O5-2. Unity Catalog · SQL Warehouse · Lakebase 역할 나누기
 
 - 계획:
 - 예측:
@@ -205,7 +195,7 @@
 - 실패와 복구:
 - 배운 점:
 
-### O6-2. GraphQL/REST와 MCP가 공유하는 Semantic Service
+### O5-3. AI가 초안을 만들고 사람이 승인하는 거버넌스 & GitOps
 
 - 계획:
 - 예측:
@@ -213,7 +203,7 @@
 - 실패와 복구:
 - 배운 점:
 
-### O6-3. Ontology-Grounded AX Agent와 Abstention
+### O5-4. 로컬 에뮬레이션과 Databricks App/DABs 배포·드리프트 복구
 
 - 계획:
 - 예측:
@@ -221,7 +211,31 @@
 - 실패와 복구:
 - 배운 점:
 
-### O6-4. AX 온톨로지 평가·보안·운영 게이트
+### O6-1. AI 에이전트가 그래프를 읽는 창구: OntoBricks 스타일 MCP 도구
+
+- 계획:
+- 예측:
+- 관찰 증거:
+- 실패와 복구:
+- 배운 점:
+
+### O6-2. REST/GraphQL과 MCP가 같은 온톨로지 코어를 공유하기
+
+- 계획:
+- 예측:
+- 관찰 증거:
+- 실패와 복구:
+- 배운 점:
+
+### O6-3. 일반 문서 검색(Vector RAG) vs 온톨로지 근거 답변
+
+- 계획:
+- 예측:
+- 관찰 증거:
+- 실패와 복구:
+- 배운 점:
+
+### O6-4. 프롬프트 인젝션 방어·권한 경계·Golden 평가 게이트
 
 - 계획:
 - 예측:
@@ -231,4 +245,4 @@
 
 ## 진행 규칙
 
-한 번에 한 소단원만 진행한다. 소단원을 완료하면 관찰 증거와 실패·복구 기록을 남기고 `./scripts/check.sh`(또는 `./scripts/check.ps1`)를 통과한 뒤 커밋한다. 사용자가 `넘어가자`고 요청하기 전에는 다음 단원을 시작하지 않는다.
+한 번에 한 소단원만 진행한다. 소단원을 완료하면 관찰 증거와 실패·복구 기록을 남기고 `./scripts/check.sh`(또는 `./scripts/check.ps1`)를 통과한 뒤 역할별로 잘게 쪼개 커밋·푸시한다. 사용자가 `넘어가자`고 요청하기 전에는 다음 단원을 시작하지 않는다.
