@@ -21,7 +21,7 @@ class PackageEntrypointTest(unittest.TestCase):
             run_cli()
 
         output = buffer.getvalue()
-        self.assertIn("O0-1 Python 컬렉션 4종과 튜플 언패킹 시작", output)
+        self.assertIn("O0-2 Python Comprehension · sorted() · 집합 연산 시작", output)
 
 
 class RdbVsTripleExampleTest(unittest.TestCase):
