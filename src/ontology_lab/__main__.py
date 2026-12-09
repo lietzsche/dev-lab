@@ -1,11 +1,11 @@
 """Module entry point for ``python -m ontology_lab``."""
 
-from ontology_lab.lessons import o0_1_python_collections
+from ontology_lab.lessons import o0_2_comprehension_and_sets
 
 
 def main() -> None:
     """Run the current lesson module."""
-    o0_1_python_collections.run()
+    o0_2_comprehension_and_sets.run()
 
 
 if __name__ == "__main__":
