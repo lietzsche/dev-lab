@@ -3,9 +3,9 @@
 ## 현재
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
-- 단계: 시작 전 (`O0-1` 대기)
-- 상태: 대기
-- 다음 액션: 사용자가 `시작하자` 또는 `넘어가자`고 요청하면 `O0-1`(Python 컬렉션 4종과 튜플 언패킹)부터 시작한다.
+- 단계: O0-1. Python 컬렉션 4종(`list`·`tuple`·`set`·`dict`)과 튜플 언패킹
+- 상태: 완료
+- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O0-2`(Python Comprehension · `sorted()` · 집합 연산)를 시작한다.
 
 ## 커리큘럼 조정 기록
 
@@ -24,7 +24,7 @@
 
 | ID | 소단원 | 목표 | 선행 | 상태 | 완료 증거 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **O0-1** | Python 컬렉션 4종(`list`·`tuple`·`set`·`dict`)과 튜플 언패킹 | JS/TS·Java와 비교해 `{}` vs `set()`, `.add()` vs `.append()`, 튜플 꺼내기 복습 | - | 대기 | - |
+| **O0-1** | Python 컬렉션 4종(`list`·`tuple`·`set`·`dict`)과 튜플 언패킹 | JS/TS·Java와 비교해 `{}` vs `set()`, `.add()` vs `.append()`, 튜플 꺼내기 복습 | - | 완료 | `o0_1_python_collections.py` · `test_o0_1_python_collections.py` · `check.ps1` 통과 |
 | **O0-2** | Python Comprehension · `sorted()` · 집합 연산(`-`, `&`, `\|`) | `.filter().map()` 대체 문법, 일반 `for`와 차이, 추론 diff용 집합 연산 복습 | O0-1 | 대기 | - |
 | **O0-3** | Python `json` · `dataclass` · `with` · `sqlite3` 최소 패턴 | `dumps`/`loads`, `frozen=True` 값 객체, `with` 자원 정리와 메모리 SQLite 복습 | O0-2 | 대기 | - |
 | **O0-4** | 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 | 익숙한 주문 JSON과 SQL 테이블을 3요소 문장(주어-관계-목적어)으로 바꿔 비교 | O0-3 | 대기 | - |
@@ -56,11 +56,11 @@
 
 ### O0-1. Python 컬렉션 4종(`list`·`tuple`·`set`·`dict`)과 튜플 언패킹
 
-- 계획:
-- 예측:
-- 관찰 증거:
-- 실패와 복구:
-- 배운 점:
+- 계획: JS/TS·Java와 비교해 `list`·`tuple`·`set`·`dict` 및 튜플 언패킹 최소 예제를 실행·관찰하고, 1~2줄 수정과 `set` 대표 실패 2종을 재현·복구한 뒤 `collect_relations()` 함수를 구현한다.
+- 예측: (1) 중복 `"결제"`를 넣은 `set` 길이는 `2`, (2) 없는 키 `order.get('coupon')`은 에러 없이 `None`, (3) `{}`는 `dict` 타입, (4) `set("결제", "VIP")`는 성공할 것으로 예상.
+- 관찰 증거: `python -m ontology_lab` 실행으로 4종 컬렉션 타입·중복 제거(`len=3`)·`dict.get()`(`None`/`결제완료`)·튜플 언패킹·`collect_relations()` 출력(`['결제 서비스', '주문했다', '포함한다']`)을 확인하고 `scripts/check.ps1` 및 `unittest` 통과.
+- 실패와 복구: (1) `{}`에 `.add()` 호출 시 `AttributeError: 'dict' object has no attribute 'add'` → `set()`으로 복구, (2) `set("결제", "VIP")` 호출 시 `TypeError: set expected at most 1 argument, got 2` → `{"결제", "VIP"}`로 복구, (3) `for relation, _, _ in facts:`에서 1번째 칸(주어)이 뽑힌 실수 → `for _, relation, _ in facts:`로 2번째 칸(관계) 추출 복구.
+- 배운 점: `{}`는 빈 `dict`, `{"a", "b"}`는 `set`, 빈 `set`은 반드시 `set()`을 쓰며 `set(...)` 생성자는 iterable 1개만 받는다. 3요소 튜플 `(주어, 관계, 목적어)` 언패킹 시 안 쓰는 자리는 `_`로 생략하되 위치 순서를 정확히 맞춰야 한다.
 
 ### O0-2. Python Comprehension · `sorted()` · 집합 연산(`-`, `&`, `|`)
 
