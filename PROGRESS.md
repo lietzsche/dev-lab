@@ -3,9 +3,9 @@
 ## 현재
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
-- 단계: O0-1. Python 컬렉션 4종(`list`·`tuple`·`set`·`dict`)과 튜플 언패킹
+- 단계: O0-2. Python Comprehension · `sorted()` · 집합 연산(`-`, `&`, `|`)
 - 상태: 완료
-- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O0-2`(Python Comprehension · `sorted()` · 집합 연산)를 시작한다.
+- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O0-3`(Python `json` · `dataclass` · `with` · `sqlite3` 최소 패턴)을 시작한다.
 
 ## 커리큘럼 조정 기록
 
@@ -25,7 +25,7 @@
 | ID | 소단원 | 목표 | 선행 | 상태 | 완료 증거 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **O0-1** | Python 컬렉션 4종(`list`·`tuple`·`set`·`dict`)과 튜플 언패킹 | JS/TS·Java와 비교해 `{}` vs `set()`, `.add()` vs `.append()`, 튜플 꺼내기 복습 | - | 완료 | `o0_1_python_collections.py` · `test_o0_1_python_collections.py` · `check.ps1` 통과 |
-| **O0-2** | Python Comprehension · `sorted()` · 집합 연산(`-`, `&`, `\|`) | `.filter().map()` 대체 문법, 일반 `for`와 차이, 추론 diff용 집합 연산 복습 | O0-1 | 대기 | - |
+| **O0-2** | Python Comprehension · `sorted()` · 집합 연산(`-`, `&`, `\|`) | `.filter().map()` 대체 문법, 일반 `for`와 차이, 추론 diff용 집합 연산 복습 | O0-1 | 완료 | `o0_2_comprehension_and_sets.py` · `test_o0_2_comprehension_and_sets.py` · `check.ps1` 통과 |
 | **O0-3** | Python `json` · `dataclass` · `with` · `sqlite3` 최소 패턴 | `dumps`/`loads`, `frozen=True` 값 객체, `with` 자원 정리와 메모리 SQLite 복습 | O0-2 | 대기 | - |
 | **O0-4** | 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 | 익숙한 주문 JSON과 SQL 테이블을 3요소 문장(주어-관계-목적어)으로 바꿔 비교 | O0-3 | 대기 | - |
 | **O0-5** | 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행) | Java/TS 클래스·DB 스키마와 데이터 행의 분리를 온톨로지(TBox/ABox)로 연결 | O0-4 | 대기 | - |
@@ -64,11 +64,11 @@
 
 ### O0-2. Python Comprehension · `sorted()` · 집합 연산(`-`, `&`, `|`)
 
-- 계획:
-- 예측:
-- 관찰 증거:
-- 실패와 복구:
-- 배운 점:
+- 계획: 일반 `for+if`와 list comprehension을 비교하고, `sorted()` 반환 타입과 `set` 집합 연산(`-`, `&`, `|`)을 관찰한 뒤 대표 실패 2종을 재현·복구하고 `find_objects()`·`find_added_facts()` 함수를 구현한다.
+- 예측: (1) `sorted(tags)` 결과는 `set`일 것으로 예상, (2) `after - before`는 `after`에만 있고 `before`에 없는 항목, (3) 일반 `for ... if:`는 불가, (4) 정렬 없는 `set`은 순서가 달라 비교가 불안정.
+- 관찰 증거: `python -m ontology_lab`으로 `주문-102` 상품 조회(`['모니터', '키보드']`), `sorted(tags)` 타입 변환(`set` → `list`), `after - before` 2건(`['주문-101->알림팀', '주문-101->정산DB']`), `find_objects()`·`find_added_facts()` 출력을 확인하고 `scripts/check.ps1` 및 `unittest` 통과.
+- 실패와 복구: (1) 일반 `for` 문 뒤에 `if`를 붙인 코드 컴파일 시 `SyntaxError: invalid syntax` → `if`를 다음 줄로 들여쓰거나 `[o for ... if ...]` comprehension으로 복구, (2) `PYTHONHASHSEED` 변경 시 `list(tags)` 순서가 실행마다 달라짐(`['빠른배송', '결제', 'VIP']` vs `['VIP', '결제', '빠른배송']`) → `sorted(tags)`로 결정론적 `list` 복구.
+- 배운 점: `sorted()`는 `set` 같은 비순서 컬렉션을 받아도 항상 정렬된 새 `list`를 돌려준다. `for ... if ...` 한 줄 필터는 comprehension 전용이며, 추론 전후 비교(`after - before`)와 결정론적 테스트 출력을 위해 `set` 차집합과 `sorted()` 조합이 필수다.
 
 ### O0-3. Python `json` · `dataclass` · `with` · `sqlite3` 최소 패턴
 
