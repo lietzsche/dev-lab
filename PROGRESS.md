@@ -5,8 +5,8 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-1. Apache Jena 첫 걸음과 전역 ID(IRI)
 - 상태: 진행 중
-- 현재 스텝: 스텝 1 / 3 (`Model` · `Resource` · `Property`로 개체 간 문장 2개 추가 및 출력 — 코드 작성 대기)
-- 다음 액션: 학습자가 `java-lab/src/main/java/com/shopops/ontology/lessons/O11JenaAndGlobalId.java`의 `run()`에 스텝 1 코드를 작성·실행하면 출력을 확인하고 스텝 2(중복 방지 · 1홉 조회)로 넘어간다.
+- 현재 스텝: 스텝 2 / 3 (집합 중복 방지 확인 및 `listStatements(주어, 관계, null)` 1홉 조회 — 코드 작성 대기)
+- 다음 액션: 학습자가 `java-lab/src/main/java/com/shopops/ontology/lessons/O11JenaAndGlobalId.java`에 스텝 2(중복 추가 확인 + 1홉 조회)를 작성·실행하면 확인 후 스텝 3(네임스페이스 오타 실패·복구 + JUnit 테스트)으로 넘어간다.
 
 ## 커리큘럼 조정 기록
 
