@@ -1,0 +1,5 @@
+# Ubuntu(bash)와 Windows(PowerShell/cmd)에서 같은 저장소를 쓰기 위한 줄바꿈 규칙
+* text=auto
+*.sh text eol=lf
+java-lab/mvnw text eol=lf
+*.cmd text eol=crlf
