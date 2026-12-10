@@ -22,6 +22,6 @@ class SmokeTest {
         }
 
         String output = buffer.toString(StandardCharsets.UTF_8);
-        assertTrue(output.contains("O0-2 설계도(TBox) vs 실제 데이터(ABox) 시작"));
+        assertTrue(output.contains("O1-1 Apache Jena 첫 걸음과 전역 ID(IRI) 시작"));
     }
 }
