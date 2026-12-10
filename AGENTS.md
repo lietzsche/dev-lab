@@ -2,7 +2,8 @@
 
 ## 문서와 진도
 
-- 작업을 시작하기 전에 루트의 `README.md`, `CURRICULUM.md`, `PROGRESS.md`를 확인한다.
+- 작업을 시작하기 전에 루트의 `README.md`, `CURRICULUM.md`, `PROGRESS.md`를 확인한다. 현재 위치와 다음 할 일은 `PROGRESS.md`의 `## 현재` 섹션이 정본이다.
+- 새 머신이나 새 클론에서는 먼저 환경 준비 스크립트를 실행한다: Linux·macOS·WSL은 `./scripts/setup.sh`, Windows는 `powershell -ExecutionPolicy Bypass -File scripts/setup.ps1` (JDK 17 이상 필요, Maven은 Wrapper가 자동 설치).
 - 한 번에 `O0-1` 같은 한 소단원만 진행한다.
 - 소단원을 시작할 때 `PROGRESS.md` 상태를 `진행 중`으로 바꾸고, 완료 검증이 끝나면 `완료`로 기록한 뒤 멈춘다.
 - 사용자가 명시적으로 `넘어가자`고 요청하기 전에는 다음 소단원을 시작하지 않는다.
@@ -20,7 +21,7 @@
 3. **백문이 불여일타 — 참고 예제·설명 기반 직접 코딩 중심**:
    - ❌ 나쁜 방식: 학습 파일에 완성 코드를 AI가 미리 다 채워두고 읽기·분석·말로 답하는 퀴즈 위주로 진행한다.
    - ✅ 좋은 방식:
-     - 학습 파일에는 **최소 골격(파일 생성, `__main__.py` 연결, 빈 `run()`/함수 시그니처 정도)**만 준비한다.
+     - 학습 파일에는 **최소 골격(파일 생성, 진입점 연결, 빈 `run()`/함수 시그니처 정도)**만 준비한다. 진입점은 Java 구간(`O0`~`O4`)이면 `java-lab/.../Main.java`, Python 구간(`O5`~`O6`)이면 `src/ontology_lab/__main__.py`다.
      - 채팅에서 **짧은 설명 + 5~10줄 참고 예제 스니펫**을 먼저 보여주고, 학습자가 이를 토대로 **학습 파일에 직접 처음부터 코드를 작성·실행**하게 한다.
      - **Java-first → Python 전환 전략**: 온톨로지 핵심 개념(`O0`~`O4`, 16소단원)은 가장 익숙한 **Java 17 (`java-lab/`, Maven + Apache Jena 등)**로 1단원(`O0-1`)부터 처음부터 직접 코딩해 개념을 100% 체화한다. Java 구간이 끝난 뒤 `O5-1`(Python 전환 브릿지)부터 **Python (`src/ontology_lab/`)**으로 이어 붙여 OntoBricks·Databricks·MCP(`O5~O6`)를 완성한다.
      - 말로 답하는 예측 퀴즈는 생략하거나 꼭 필요한 경우에만 최소화하고, **코드를 직접 짜고 실행하며 체감**하게 한다.
@@ -47,7 +48,9 @@
 5. 대표 실패 1가지를 학습자가 직접 재현·확인하고 복구한 뒤 다음 미션으로 이동
 
 - 한 응답에 여러 새 개념이나 소단원 전체 과제를 한꺼번에 던지지 않는다.
-- 새 단원 시작 시 학습 파일은 완성 코드를 채우지 않고, **빈 골격(`run()` 스텁)과 `__main__.py` 연결**만 준비한다.
+- 새 단원 시작 시 학습 파일은 완성 코드를 채우지 않고, **빈 골격(`run()` 스텁)과 진입점(`Main.java` 또는 `__main__.py`) 연결**만 준비한다.
+- Java 학습 파일 이름 규칙: 소단원 `Ox-y`는 `java-lab/src/main/java/com/shopops/ontology/lessons/Oxy<주제>.java`(예: `O1-1` → `O11GlobalIdAndLiteral.java`), 테스트는 `java-lab/src/test/java/com/shopops/ontology/Oxy<주제>Test.java`로 둔다. `Main.main()`은 현재 소단원의 `run()`만 호출한다.
+- Java 실행·테스트는 `java-lab/`에서 `./mvnw -q compile exec:java` / `./mvnw -q test` (Windows는 `.\mvnw.cmd`)로 한다.
 - 첫 힌트 요청에는 방향, 두 번째에는 구체적 힌트, 명시적 요청 시 완성 코드와 해설을 제공한다.
 
 각 단원을 정리할 때 아래 4가지 질문으로 핵심을 되짚는다(초반에는 쉬운 말로 표현).
