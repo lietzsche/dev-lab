@@ -14,8 +14,13 @@ try {
         "STUDY_ROADMAP.md",
         "pyproject.toml",
         "scripts/setup.sh",
+        "scripts/setup.ps1",
         "scripts/check.sh",
         "scripts/check.ps1",
+        "java-lab/pom.xml",
+        "java-lab/mvnw",
+        "java-lab/mvnw.cmd",
+        "java-lab/.mvn/wrapper/maven-wrapper.properties",
         "src/ontology_lab/__main__.py",
         "examples/o1_1_rdb_vs_triple.py",
         "examples/o2_3_owa_vs_cwa.py",
@@ -123,12 +128,35 @@ try {
         $env:PYTHONPATH = $prevPythonPath
     }
 
-    if ((Test-Path "java-lab/pom.xml") -and (Get-Command mvn -ErrorAction SilentlyContinue)) {
-        Write-Host "==> java-lab maven test"
-        & mvn -f java-lab/pom.xml -q test
-        if ($LASTEXITCODE -ne 0) { throw "java-lab maven test 실패" }
-        Write-Host "  [OK] java-lab tests passed"
+    $venvRuff = Join-Path $projectRoot ".venv/Scripts/ruff.exe"
+    if (Test-Path $venvRuff) {
+        Write-Host "==> ruff"
+        & $venvRuff format --check src examples tests
+        if ($LASTEXITCODE -ne 0) { throw "ruff format 검사 실패" }
+        & $venvRuff check src examples tests
+        if ($LASTEXITCODE -ne 0) { throw "ruff check 실패" }
     }
+    # PowerShell 5.1에서 네이티브 명령의 stderr 리디렉션은 Stop 모드에서 예외가 되므로,
+    # mypy 설치 여부는 실행 파일 존재로 판단한다.
+    if (Test-Path (Join-Path $projectRoot ".venv/Scripts/mypy.exe")) {
+        Write-Host "==> mypy"
+        & $venvPython -m mypy
+        if ($LASTEXITCODE -ne 0) { throw "mypy 실패" }
+    }
+
+    Write-Host "==> java-lab maven test (Maven Wrapper)"
+    if (-not (Get-Command java -ErrorAction SilentlyContinue)) {
+        throw "JDK 17 이상이 필요합니다. (예: winget install EclipseAdoptium.Temurin.17.JDK)"
+    }
+    Push-Location "java-lab"
+    try {
+        & .\mvnw.cmd -q -B test
+        if ($LASTEXITCODE -ne 0) { throw "java-lab maven test 실패" }
+    }
+    finally {
+        Pop-Location
+    }
+    Write-Host "  [OK] java-lab tests passed"
 
     git diff --check
     if ($LASTEXITCODE -ne 0) { throw "git diff --check 실패" }

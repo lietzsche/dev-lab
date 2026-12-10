@@ -14,8 +14,13 @@ required_files=(
     STUDY_ROADMAP.md
     pyproject.toml
     scripts/setup.sh
+    scripts/setup.ps1
     scripts/check.sh
     scripts/check.ps1
+    java-lab/pom.xml
+    java-lab/mvnw
+    java-lab/mvnw.cmd
+    java-lab/.mvn/wrapper/maven-wrapper.properties
     src/ontology_lab/__main__.py
     examples/o1_1_rdb_vs_triple.py
     examples/o2_3_owa_vs_cwa.py
@@ -97,11 +102,13 @@ if [ -x "${project_root}/.venv/bin/python" ] && "${project_root}/.venv/bin/pytho
     "${project_root}/.venv/bin/python" -m mypy
 fi
 
-if [ -f "java-lab/pom.xml" ] && command -v mvn >/dev/null 2>&1; then
-    printf '%s\n' '==> java-lab maven test'
-    mvn -f java-lab/pom.xml -q test
-    printf '%s\n' '  [OK] java-lab tests passed'
+printf '%s\n' '==> java-lab maven test (Maven Wrapper)'
+if ! command -v java >/dev/null 2>&1; then
+    printf '%s\n' '오류: JDK 17 이상이 필요합니다. (Ubuntu: sudo apt install openjdk-17-jdk)' >&2
+    exit 1
 fi
+(cd java-lab && sh ./mvnw -q -B test)
+printf '%s\n' '  [OK] java-lab tests passed'
 
 git diff --check
 printf '%s\n' '[SUCCESS] AX Ontology & OntoBricks Lab checks passed'
