@@ -45,21 +45,30 @@ FastMCP · REST/GraphQL · 근거 인용 AX AI 에이전트 (O6, Python)
 
 ## 빠른 시작
 
-```powershell
-# Windows PowerShell — Java-first (O0 ~ O4)
-mvn -f java-lab/pom.xml -q compile exec:java
-mvn -f java-lab/pom.xml -q test
+### 사전 준비 (공통)
 
-# 통합 검증 (Python + Java + 문서)
-powershell -ExecutionPolicy Bypass -File scripts/check.ps1
-```
+- **JDK 17 이상** (`java -version`으로 확인). Maven은 따로 설치하지 않는다 — `java-lab/mvnw`(Maven Wrapper)가 첫 실행 때 Maven 3.9.16을 사용자 홈의 `.m2/wrapper` 아래에 자동으로 내려받는다.
+  - Ubuntu: `sudo apt install openjdk-17-jdk`
+  - Windows: `winget install EclipseAdoptium.Temurin.17.JDK`
+- **Python 3.12 이상** (통합 검증과 `O5`~`O6` Python 구간용)
+- Apache Jena는 JDK 17 호환 마지막 계열인 **5.x**(`5.6.0`)를 쓴다. Jena 6.x는 Java 21 이상이 필요하다.
+
+### Ubuntu / macOS / WSL (bash)
 
 ```bash
-# Linux / macOS / WSL
-./scripts/setup.sh
-source .venv/bin/activate
-python -m ontology_lab
-./scripts/check.sh
+./scripts/setup.sh                       # JDK 확인 → Maven·Jena 의존성 준비 → .venv 생성
+cd java-lab && ./mvnw -q compile exec:java   # 현재 소단원 실행 (O0~O4)
+./mvnw -q test                           # JUnit 5 테스트
+cd .. && ./scripts/check.sh              # 통합 검증 (문서 + Python + Java)
+```
+
+### Windows (PowerShell)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/setup.ps1
+cd java-lab; .\mvnw.cmd -q compile exec:java
+.\mvnw.cmd -q test
+cd ..; powershell -ExecutionPolicy Bypass -File scripts/check.ps1
 ```
 
 ## 저장소 구조
@@ -67,7 +76,8 @@ python -m ontology_lab
 ```text
 dev-lab/
 ├── java-lab/                # Java 17 (Maven) 온톨로지 핵심 실습 프로젝트 (O0~O4)
-│   ├── pom.xml              # JDK 17 · JUnit 5 · (O1부터) Apache Jena
+│   ├── pom.xml              # JDK 17 · JUnit 5 · Apache Jena 5.x (O1부터 사용)
+│   ├── mvnw / mvnw.cmd      # Maven Wrapper (Linux·macOS / Windows, 전역 mvn 설치 불필요)
 │   └── src/main/java/com/shopops/ontology/
 ├── src/ontology_lab/        # Python 전환 & OntoBricks 실습 패키지 (O5~O6)
 │   ├── __main__.py          # Python 구간 실행 진입점
@@ -75,7 +85,8 @@ dev-lab/
 ├── examples/                # 미리 실행해 볼 수 있는 핵심 개념·OntoBricks 프리뷰 예제
 ├── tests/                   # 공개 behavior와 예제 회귀 검증 테스트
 ├── scripts/
-│   ├── setup.sh             # 가상환경 및 editable install
+│   ├── setup.sh             # Linux/WSL/macOS용 JDK 확인·Maven Wrapper 의존성·가상환경 준비
+│   ├── setup.ps1            # Windows PowerShell용 동일 환경 준비
 │   ├── check.sh             # Linux/WSL/macOS용 문서·ID·이식성·Python/Java 통합 검증
 │   └── check.ps1            # Windows PowerShell용 통합 검증
 ├── AGENTS.md                # "아는 것 → 모르는 것" AI 페어 학습 규칙

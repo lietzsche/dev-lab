@@ -62,6 +62,7 @@
 - **Java-first 핵심 구간 (`java-lab/`, Maven · JDK 17)**:
   - `O0-1`~`O0-2`는 외부 라이브러리 없이 표준 Java(`record`, `Set`, `Map`, `List`)만으로 JSON/DB-그래프 감각과 TBox/ABox 분리를 익힌다.
   - `O1-1`부터 `org.apache.jena:apache-jena-libs`(RDF · Turtle · SPARQL · OWL 추론 · SHACL)를 단계별로 도입하고, `O4`에서 JDBC SQLite를 연결한다.
+  - Jena는 JDK 17 호환 마지막 계열인 `5.x`를 쓴다(6.x는 Java 21 필요). Maven은 전역 설치 대신 `java-lab/mvnw`(Linux·macOS) / `java-lab/mvnw.cmd`(Windows) Maven Wrapper로 실행한다.
 - **Python 전환 및 OntoBricks 구간 (`src/ontology_lab/`)**:
   - Java 핵심 구간(`O0`~`O4`)이 끝난 뒤 `O5-1`(Java→Python 문법·`rdflib` 전환 브릿지)부터 `O6-4`(OntoBricks Context Factory · `rdflib` · `owlrl` · `pyshacl` · `fastapi` · `fastmcp`)로 이어 붙여 Python 문법과 생태계를 연결한다.
 - 외부 LLM과 Databricks Workspace 호출은 비용과 비결정성이 있으므로 로컬 fixture·fake client·in-process MCP를 먼저 만들고 테스트한다.

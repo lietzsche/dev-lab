@@ -104,36 +104,36 @@
 ## O1. 표준 그래프로 한 걸음씩 (RDF · Turtle · SPARQL)
 
 - **관찰 축**: 일반 문자열 vs 전역 ID(IRI)와 값 타입(Literal), Turtle 포맷, SQL JOIN vs SPARQL
-- **실습 방식**: 여기서 처음 `rdflib`를 사용하며, 먼저 실행해 눈으로 본 뒤 1~2줄씩 확장한다.
+- **실습 방식**: 여기서 처음 Apache Jena(`org.apache.jena:apache-jena-libs` 5.x, JDK 17 호환)를 `java-lab/pom.xml`에 두고 사용하며, 먼저 실행해 눈으로 본 뒤 1~2줄씩 확장한다.
 - **핵심 실패**: 같은 이름(`"order-1"`) 충돌, 숫자 `1`과 문자 `"1"` 혼동, 익명 노드 ID 변경, `OPTIONAL` 누락
 
 ### [O1-1] 왜 단순 문자열 대신 "전역 ID"와 "값 타입"이 필요할까?
 
 - 이해할 것: 서로 다른 두 시스템의 `"service-1"`이 충돌하지 않도록 웹 주소 형태의 **전역 ID(IRI)**를 쓰는 이유와, 숫자 `1`과 문자열 `"1"`을 구분하기 위해 값에 **데이터 타입(Literal + XSD)**을 붙이는 이유를 이해한다.
-- 직접 관찰: `rdflib.Graph`에 전역 ID(`URIRef`)와 타입 있는 값(`Literal`)을 넣고 각 노드의 타입과 그래프 크기를 눈으로 확인한다.
-- 예제·실습: 돌아가는 `ShopOps` 그래프에 새 상품/서비스의 가격(`정수`)과 한국어 이름(`lang="ko"`)을 1~2줄 추가해 본다.
-- 실패 실험과 복구: (1) `Literal(1, datatype=XSD.integer)`와 `Literal("1")`이 서로 다른 노드로 중복 저장되는 현상, (2) 서로 다른 네임스페이스/오타 ID로 인해 연결이 끊기는 실패를 재현하고 공통 `Namespace`로 복구한다.
-- 완료 기준: 개체(`URIRef`)는 주어·목적어 모두 가능하고 값(`Literal`)은 목적어만 가능하다는 경계를 출력으로 설명한다.
+- 직접 관찰: Jena `Model`(`ModelFactory.createDefaultModel()`)에 전역 ID(`Resource`, `model.createResource(iri)`)와 타입 있는 값(`Literal`)을 넣고 각 노드의 종류(`isURIResource()`/`isLiteral()`)와 그래프 크기(`model.size()`)를 눈으로 확인한다.
+- 예제·실습: 돌아가는 `ShopOps` 그래프에 새 상품/서비스의 가격(`XSDDatatype.XSDinteger` 정수)과 한국어 이름(`model.createLiteral("결제 API", "ko")`)을 1~2줄 추가해 본다.
+- 실패 실험과 복구: (1) 정수 리터럴(`model.createTypedLiteral("1", XSDDatatype.XSDinteger)`)과 문자열 리터럴(`model.createLiteral("1")`)이 서로 다른 노드로 중복 저장되는 현상, (2) 서로 다른 네임스페이스/오타 ID로 인해 연결이 끊기는 실패를 재현하고 공통 네임스페이스 상수(`ShopOps.NS` + `model.setNsPrefix`)로 복구한다.
+- 완료 기준: 개체(`Resource`)는 주어·목적어 모두 가능하고 값(`Literal`)은 목적어만 가능하다는 경계(Jena API에서 `Literal`은 `addProperty`의 주어가 될 수 없음)를 출력과 JUnit 테스트로 설명한다.
 
 ### [O1-2] 같은 그래프를 파일로 저장하기: Turtle과 익명 노드
 
-- 이해할 것: 메모리에 만든 `rdflib.Graph`를 사람이 읽기 쉬운 **Turtle(`.ttl`)**이나 JSON-LD 파일로 저장·불러오기 하는 방법과, 이름 없는 임시 노드인 **익명 노드(Blank Node)**의 성질을 이해한다.
-- 직접 관찰: 똑같은 그래프를 Turtle(`.ttl`), N-Triples(`.nt`), JSON-LD 세 형식으로 출력해 보고, 포맷이 달라도 그래프 안의 사실 개수는 똑같음을 확인한다.
-- 예제·실습: Turtle 문자열을 `graph.parse()`로 다시 읽어 원래 그래프와 내용이 같은지 비교한다.
-- 실패 실험과 복구: 익명 노드(`BNode`)로 만든 주소/런북 노드를 파일로 저장했다 다시 읽으면 내부 ID가 바뀌어 외부 참조가 끊기는 현상을 재현하고, 결정론적 전역 ID(`URIRef`)로 복구한다.
+- 이해할 것: 메모리에 만든 Jena `Model`을 사람이 읽기 쉬운 **Turtle(`.ttl`)**이나 JSON-LD 파일로 저장·불러오기 하는 방법과, 이름 없는 임시 노드인 **익명 노드(Blank Node)**의 성질을 이해한다.
+- 직접 관찰: 똑같은 그래프를 `RDFDataMgr.write(..., RDFFormat.TURTLE / NTRIPLES / JSONLD)`로 Turtle(`.ttl`), N-Triples(`.nt`), JSON-LD 세 형식으로 출력해 보고, 포맷이 달라도 그래프 안의 사실 개수는 똑같음을 확인한다.
+- 예제·실습: Turtle 문자열을 `RDFParser.fromString(ttl, Lang.TURTLE).parse(model)`로 다시 읽어 원래 그래프와 내용이 같은지(`model.isIsomorphicWith(other)`) 비교한다.
+- 실패 실험과 복구: 익명 노드(`model.createResource()`, 이름 없는 `Resource`)로 만든 주소/런북 노드를 파일로 저장했다 다시 읽으면 내부 ID가 바뀌어 외부 참조가 끊기는 현상을 재현하고, 결정론적 전역 ID(`model.createResource(NS + "runbook/payment-api")`)로 복구한다. 임시 파일은 JUnit `@TempDir`에서만 만든다.
 - 완료 기준: Turtle 문법의 접두사(`@prefix`), `;`, `.` 표기를 읽을 수 있고 익명 노드 대신 고정 ID를 써야 할 때를 설명한다.
 
 ### [O1-3] SQL JOIN과 비교하며 배우는 그래프 질의(SPARQL)
 
 - 이해할 것: SQL의 `SELECT ... JOIN`에 해당하는 그래프 질의 언어 **SPARQL**의 기본 패턴, `LEFT JOIN`에 해당하는 `OPTIONAL`, 그리고 재귀 CTE를 한 글자로 줄여주는 경로 연산자(`+`)를 이해한다.
 - 직접 관찰: 같은 질문("주문 파이프라인에 의존하는 모든 서비스와 담당 팀, 그리고 있으면 매뉴얼까지")을 SQL 관점과 SPARQL 결과로 나란히 비교한다.
-- 예제·실습: 제공된 1홉 SPARQL 쿼리에 `OPTIONAL` 1줄과 `+` 경로 연산자를 붙여 다중 홉 결과를 관찰한다.
+- 예제·실습: Jena ARQ(`QueryExecution.model(model).query(sparql).select()`)로 1홉 SPARQL 쿼리를 실행한 뒤, `OPTIONAL` 1줄과 `+` 경로 연산자를 붙여 다중 홉 결과를 관찰한다.
 - 실패 실험과 복구: 매뉴얼이 없는 서비스가 필수 패턴 때문에 결과에서 통째로 사라지는 실패를 재현하고 `OPTIONAL`로 복구한다.
 - 완료 기준: `OPTIONAL`과 `+` 경로 연산자가 다중 홉 탐색에서 누락 없이 동작함을 테스트로 검증한다.
 
 ### O1 단계 결과물
 
-- `rdflib` 기반 `ShopOps` 그래프 + Turtle 직렬화 + SPARQL 영향도 질의 모듈 (`O0~O1` 체크포인트 완료).
+- Apache Jena 기반 `ShopOps` 그래프 + Turtle 직렬화 + SPARQL(ARQ) 영향도 질의 모듈과 JUnit 5 테스트 (`O0~O1` 체크포인트 완료).
 
 ---
 
@@ -162,7 +162,7 @@
 ### [O2-3] 없으면 틀린 것(DB) vs 아직 모르는 것(온톨로지)
 
 - 이해할 것: RDB·Java는 **닫힌 세계 가정(CWA: 기록이 없으면 거짓/누락 오류)**이지만, OWL 온톨로지는 **열린 세계 가정(OWA: 기록이 없으면 아직 모를 뿐, 다른 시스템에 있을 수 있음)**을 따른다는 차이를 이해한다.
-- 직접 관찰: `examples/o2_3_owa_vs_cwa.py`를 실행해 "매뉴얼이 안 적힌 서비스"를 DB 관점(CWA)과 온톨로지 관점(OWA)이 어떻게 다르게 판정하는지 비교한다.
+- 직접 관찰: "매뉴얼이 안 적힌 서비스"를 DB 관점(CWA, SQL `IS NULL` 스타일 검사)과 온톨로지 관점(OWA, Jena 그래프 조회)이 어떻게 다르게 판정하는지 Java로 나란히 구현해 비교한다. (`examples/o2_3_owa_vs_cwa.py`는 같은 개념의 Python 프리뷰로 참고만 한다.)
 - 예제·실습: `ShopOps` 데이터에서 "담당 팀이 아직 안 적힌 서비스"에 대해 CWA 검사와 OWA 해석 결과를 출력해 본다.
 - 실패 실험과 복구: "필수 값 누락 차단"을 OWL 설계도만으로 해결하려다 통과해 버리는 실패를 재현하고, 추론(OWL)과 검사(SHACL)의 역할 분리를 정리한다.
 - 완료 기준: 어떤 요구사항은 OWL로, 어떤 요구사항은 SHACL로 풀어야 하는지 기준을 말할 수 있다.
@@ -184,29 +184,29 @@
 ## O3. 자동 추론과 품질 검사 (OWL 2 RL · 규칙 · SHACL)
 
 - **관찰 축**: 내가 넣은 사실(asserted) vs 추론된 사실(inferred), 규칙 발화 근거, SHACL 위반 리포트
-- **실습 방식**: `owlrl`과 `pyshacl`을 도입해 실행 결과를 diff와 표 형태로 직접 확인한다.
+- **실습 방식**: Jena 추론기(`ReasonerRegistry`, `InfModel`)와 Jena SHACL(`org.apache.jena.shacl`)을 도입해 실행 결과를 diff와 표 형태로 직접 확인한다. (Python `owlrl`·`pyshacl`은 `O5`에서 같은 개념으로 다시 연결한다.)
 - **핵심 실패**: 원본 그래프를 덮어써 추론 내역을 잃어버리는 문제, 추론 전 검증으로 인한 누락, 순환·폭발 사고
 
-### [O3-1] 추론기(`owlrl`) 돌려보기: 내가 넣은 사실 vs 추론된 사실
+### [O3-1] 추론기 돌려보기: 내가 넣은 사실 vs 추론된 사실
 
-- 이해할 것: OntoBricks가 채택한 실용 추론 프로파일 **OWL 2 RL**을 `owlrl`로 실행해, 사람이 직접 넣은 사실(`asserted`)과 컴퓨터가 자동으로 이끌어낸 사실(`inferred`)을 분리 관찰한다.
+- 이해할 것: OntoBricks가 채택한 실용 추론 프로파일 **OWL 2 RL**과 같은 계열인 Jena 규칙 기반 OWL 추론기(`ReasonerRegistry.getOWLMicroReasoner()`)를 실행해, 사람이 직접 넣은 사실(`asserted`)과 컴퓨터가 자동으로 이끌어낸 사실(`inferred`, `InfModel.getDeductionsModel()`)을 분리 관찰한다.
 - 직접 관찰: 추론 전후 triple 개수와 `새로 추가된 사실(inferred - asserted)` 목록을 출력한다.
-- 예제·실습: `O0`/`O1`에서 직접 큐로 짰던 2홉 `dependsOn` 탐색이 `owlrl` 추론기에서는 코드 없이 자동으로 생겨나는 것을 확인한다.
-- 실패 실험과 복구: 원본 그래프를 그대로(in-place) 추론해 원본과 추론 사실이 뒤섞이는 문제를 재현하고, 그래프 복제 후 분리 저장 패턴으로 복구한다.
+- 예제·실습: `O0`/`O1`에서 직접 큐로 짰던 2홉 `dependsOn` 탐색이 Jena 추론기에서는 코드 없이 자동으로 생겨나는 것을 확인한다.
+- 실패 실험과 복구: 추론 결과를 원본 `Model`에 그대로 `add`해 원본과 추론 사실이 뒤섞이는 문제를 재현하고, 원본 보존 + 추론분(deductions) 분리 저장 패턴으로 복구한다.
 - 완료 기준: asserted/inferred diff를 테스트로 검증하고 실체화(materialization)의 장단점을 설명한다.
 
 ### [O3-2] 프롬프트 대신 결정론적 비즈니스 규칙(SWRL 스타일)
 
 - 이해할 것: *"핵심(Tier-1) 결제 서비스가 의존하는 파이프라인에 SEV-1 장애가 나면 위험 등급을 HighRisk로 판정"* 같은 규칙을 LLM 프롬프트가 아니라 **항상 같은 답이 나오는 결정론적 규칙(OntoBricks의 SWRL/결정 테이블 레이어)**으로 빼는 이유를 이해한다.
 - 직접 관찰: 규칙 실행 결과와 함께 "어떤 조건 사실 때문에 이 결론이 났는지" 발화 근거(provenance)를 출력한다.
-- 예제·실습: SPARQL `CONSTRUCT` 또는 Python 규칙 함수로 위험 판정 규칙과 결정 테이블(심각도 × 서비스 등급 → 에스컬레이션 단계)을 구현한다.
+- 예제·실습: SPARQL `CONSTRUCT` 또는 Jena 규칙 엔진(`GenericRuleReasoner` + `Rule.parseRules`)으로 위험 판정 규칙과 결정 테이블(심각도 × 서비스 등급 → 에스컬레이션 단계)을 구현한다.
 - 실패 실험과 복구: 프롬프트 문구 변화에 따라 판정이 흔들리는 비결정적 실패와 비교해, 결정론적 규칙이 100% 재현됨을 테스트로 확인한다.
 - 완료 기준: 고정 입력에 대해 동일한 결론과 발화 근거가 항상 반환됨을 검증한다.
 
-### [O3-3] 진짜 데이터 검증기 SHACL(`pyshacl`)
+### [O3-3] 진짜 데이터 검증기 SHACL
 
 - 이해할 것: RDB의 `NOT NULL`·`CHECK` 제약에 해당하는 W3C 검증 표준 **SHACL**(`sh:NodeShape`, `sh:minCount`, `sh:maxCount`, `sh:datatype`, `sh:class`)로 닫힌 세계 품질 게이트를 만든다.
-- 직접 관찰: `pyshacl.validate()`가 반환하는 `conforms`(통과 여부)와 위반 노드·속성·메시지 리포트를 구조화해 출력한다.
+- 직접 관찰: Jena SHACL(`ShaclValidator.get().validate(shapesGraph, dataGraph)`)이 반환하는 `ValidationReport.conforms()`(통과 여부)와 `getEntries()`의 위반 노드·속성·메시지 리포트를 구조화해 출력한다.
 - 예제·실습: `shopops_shapes.ttl`을 작성해 "모든 핵심 서비스는 담당 팀 1개 이상, 등급은 1~3 정수여야 한다"는 품질 규칙을 검증한다.
 - 실패 실험과 복구: (1) 추론을 돌리기 전에 SHACL을 검사해 상위 클래스 누락으로 오탐이 나는 경우를 재현하고 "추론 후 검증" 순서로 복구, (2) 위반 데이터를 고쳐 `conforms=True`를 확인한다.
 - 완료 기준: SHACL 위반 시 구조화된 오류 리포트로 배포/서빙을 차단함을 테스트로 증명한다.
@@ -233,15 +233,15 @@
 
 ### [O4-1] SQL 테이블을 그래프로 바꾸는 설계서: R2RML 읽기
 
-- 이해할 것: OntoBricks가 테이블과 온톨로지를 연결할 때 임의의 Python ETL 대신 W3C 표준 **R2RML**(`TriplesMap`, `LogicalTable`, `SubjectMap`, `PredicateObjectMap`)을 쓰는 이유를 이해한다.
+- 이해할 것: OntoBricks가 테이블과 온톨로지를 연결할 때 임의의 ETL 코드 대신 W3C 표준 **R2RML**(`TriplesMap`, `LogicalTable`, `SubjectMap`, `PredicateObjectMap`)을 쓰는 이유를 이해한다.
 - 직접 관찰: SQLite `services`/`orders` 테이블 스키마와 대응하는 R2RML 선언을 나란히 두고 어떤 컬럼이 ID(IRI)와 값(Literal)으로 바뀌는지 추적한다.
-- 예제·실습: 제공된 R2RML 선언에 새 컬럼(`tier`, `owner_team`) 매핑을 1~2개 추가해 파싱 결과를 확인한다.
+- 예제·실습: R2RML 선언(Turtle)을 Jena로 읽어 `TriplesMap` 구조를 출력하고, 새 컬럼(`tier`, `owner_team`) 매핑을 1~2개 추가해 파싱 결과를 확인한다.
 - 실패 실험과 복구: 외래 키 컬럼을 IRI가 아닌 단순 문자열 Literal로 매핑해 두 노드가 연결되지 않는 실패를 재현하고 IRI 템플릿 매핑으로 복구한다.
 - 완료 기준: R2RML의 핵심 구성요소와 외래 키의 IRI 연결 원리를 설명한다.
 
 ### [O4-2] SQLite 테이블 → RDF 자동 변환 파이프라인
 
-- 이해할 것: SQLite 테이블 행을 R2RML 선언에 따라 `rdflib.Graph`로 자동 실체화하고, 직후 SHACL 품질 게이트(`O3-3`)를 통과시키는 파이프라인을 구성한다.
+- 이해할 것: SQLite 테이블 행을 JDBC(`org.xerial:sqlite-jdbc`)로 읽어 R2RML 선언에 따라 Jena `Model`로 자동 실체화하고, 직후 SHACL 품질 게이트(`O3-3`)를 통과시키는 파이프라인을 구성한다.
 - 직접 관찰: 테이블 행 수, 생성된 triple 수, 변환된 IRI 목록, NULL 컬럼 생략 로그를 확인한다.
 - 예제·실습: 변환 파이프라인에서 URL 인코딩과 NULL 건너뛰기를 적용해 `ShopOps` 테이블을 그래프로 변환한다.
 - 실패 실험과 복구: 공백/슬래시가 든 이름(`billing/v2 api`)이 잘못된 IRI를 만드는 실패와 NULL 값이 빈 문자열 triple을 만드는 실패를 재현·복구한다.
@@ -251,7 +251,7 @@
 
 - 이해할 것: 소스 DB에서 행이 바뀌거나 삭제됐을 때, 그래프에 그냥 덧붙이기(append)만 하면 옛날 사실(유령 triple)이 남는 문제를 **Named Graph(출처별 그래프 분리)** 단위 교체로 해결한다.
 - 직접 관찰: 장애 행 1건을 삭제한 뒤 단순 append 방식과 named graph 교체 방식의 diff를 비교한다.
-- 예제·실습: `urn:source:services`, `urn:source:orders`, `urn:inferred:shopops`로 그래프를 분리해 멱등 재빌드를 구현한다.
+- 예제·실습: Jena `Dataset`(`DatasetFactory.createTxnMem()`)에서 `urn:source:services`, `urn:source:orders`, `urn:inferred:shopops`로 그래프를 분리하고 `replaceNamedModel`로 멱등 재빌드를 구현한다.
 - 실패 실험과 복구: 해결된 장애가 유령 triple로 남아 계속 위험 경보를 울리는 사고를 재현하고, named graph 원자적 교체로 복구한다.
 - 완료 기준: 삽입·수정·삭제 후 몇 번을 재실행해도 항상 동일한 그래프가 나오는 멱등성 테스트를 통과한다.
 
