@@ -64,9 +64,7 @@ def detect_disjoint_conflicts(
     for entity, types in sorted(types_by_entity.items()):
         for left, right in disjoint_pairs:
             if left in types and right in types:
-                conflicts.append(
-                    f"{entity} has disjoint types: {left} and {right}"
-                )
+                conflicts.append(f"{entity} has disjoint types: {left} and {right}")
     return conflicts
 
 
@@ -81,8 +79,12 @@ def main() -> None:
         ("team-billing", DEPENDS_ON, "orders-pipeline"),
     }
 
-    print(f"[CWA/SHACL 관점] billing-api 런북 검사: {check_runbook_cwa(triples, 'billing-api')}")
-    print(f"[OWA/OWL 관점]   billing-api 런북 검사: {check_runbook_owa(triples, 'billing-api')}")
+    print(
+        f"[CWA/SHACL 관점] billing-api 런북 검사: {check_runbook_cwa(triples, 'billing-api')}"
+    )
+    print(
+        f"[OWA/OWL 관점]   billing-api 런북 검사: {check_runbook_owa(triples, 'billing-api')}"
+    )
 
     # 2) rdfs:domain/range는 입력 거부가 아니라 타입 추론을 수행한다!
     axioms = [

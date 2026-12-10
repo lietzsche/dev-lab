@@ -114,7 +114,9 @@ def main() -> None:
     print(f"SQLite 재귀 CTE 영향 자산: {sql_impacted}")
     print(f"Triple 그래프 영향 자산:   {graph_impacted}")
     print(f"동일 결과 여부:            {sql_impacted == graph_impacted}")
-    print(f"오타 predicate 탐색 결과:  {typo_impacted}  <-- 어휘(Vocabulary) 계약이 필요한 이유")
+    print(
+        f"오타 predicate 탐색 결과:  {typo_impacted}  <-- 어휘(Vocabulary) 계약이 필요한 이유"
+    )
 
     runbooks = sorted(
         obj

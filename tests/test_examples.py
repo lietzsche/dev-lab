@@ -56,8 +56,12 @@ class OwaVsCwaExampleTest(unittest.TestCase):
             ("team-billing", o2_3_owa_vs_cwa.DEPENDS_ON, "orders-pipeline"),
         }
 
-        self.assertIn("VIOLATION", o2_3_owa_vs_cwa.check_runbook_cwa(triples, "billing-api"))
-        self.assertIn("UNKNOWN", o2_3_owa_vs_cwa.check_runbook_owa(triples, "billing-api"))
+        self.assertIn(
+            "VIOLATION", o2_3_owa_vs_cwa.check_runbook_cwa(triples, "billing-api")
+        )
+        self.assertIn(
+            "UNKNOWN", o2_3_owa_vs_cwa.check_runbook_owa(triples, "billing-api")
+        )
 
         inferred = o2_3_owa_vs_cwa.infer_domain_range(
             triples,
@@ -69,7 +73,9 @@ class OwaVsCwaExampleTest(unittest.TestCase):
                 )
             ],
         )
-        self.assertIn(("team-billing", o2_3_owa_vs_cwa.RDF_TYPE, "ops:Service"), inferred)
+        self.assertIn(
+            ("team-billing", o2_3_owa_vs_cwa.RDF_TYPE, "ops:Service"), inferred
+        )
 
         conflicts = o2_3_owa_vs_cwa.detect_disjoint_conflicts(
             triples | inferred,
@@ -89,7 +95,9 @@ class MiniOntoBricksPipelineTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Fail-closed gate"):
             o5_1_mini_ontobricks_pipeline.serve_impact_tool(broken, "orders-pipeline")
 
-    def test_healthy_build_infers_transitive_high_risk_and_serves_provenance(self) -> None:
+    def test_healthy_build_infers_transitive_high_risk_and_serves_provenance(
+        self,
+    ) -> None:
         healthy = o5_1_mini_ontobricks_pipeline.build_context_factory(
             include_billing_runbook=True
         )
@@ -99,13 +107,16 @@ class MiniOntoBricksPipelineTest(unittest.TestCase):
             healthy, "orders-pipeline"
         )
         billing_iri = o5_1_mini_ontobricks_pipeline.entity_iri("asset", "billing-api")
-        checkout_iri = o5_1_mini_ontobricks_pipeline.entity_iri("asset", "checkout-worker")
+        checkout_iri = o5_1_mini_ontobricks_pipeline.entity_iri(
+            "asset", "checkout-worker"
+        )
 
         self.assertEqual([billing_iri, checkout_iri], payload["impacted_services"])
         self.assertEqual([billing_iri, checkout_iri], payload["high_risk_services"])
         self.assertTrue(payload["shacl_conforms"])
-        self.assertTrue(isinstance(payload["provenance"], list))
-        self.assertEqual(2, len(payload["provenance"]))
+        provenance = payload["provenance"]
+        assert isinstance(provenance, list)  # mypy 타입 좁히기 겸 런타임 검사
+        self.assertEqual(2, len(provenance))
 
 
 if __name__ == "__main__":

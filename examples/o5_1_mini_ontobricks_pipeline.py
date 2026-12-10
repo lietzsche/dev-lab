@@ -141,7 +141,9 @@ def map_tables_to_triples(conn: sqlite3.Connection) -> set[Triple]:
     for _, target_asset_id, severity in conn.execute(
         "SELECT incident_id, target_asset_id, severity FROM uc_incidents"
     ):
-        triples.add((asset_iris[str(target_asset_id)], HAS_INCIDENT_SEVERITY, str(severity)))
+        triples.add(
+            (asset_iris[str(target_asset_id)], HAS_INCIDENT_SEVERITY, str(severity))
+        )
 
     return triples
 
@@ -191,9 +193,7 @@ def run_reasoning_and_rules(
     tier1_services = {
         s
         for s, p, o in working
-        if p == RDF_TYPE
-        and o == f"{NS}Service"
-        and (s, HAS_TIER, "1") in working
+        if p == RDF_TYPE and o == f"{NS}Service" and (s, HAS_TIER, "1") in working
     }
     for svc in sorted(tier1_services):
         for target in sorted(sev1_targets):
@@ -212,9 +212,7 @@ def validate_shacl_style(materialized: set[Triple]) -> ShaclReport:
     tier1_services = sorted(
         s
         for s, p, o in materialized
-        if p == RDF_TYPE
-        and o == f"{NS}Service"
-        and (s, HAS_TIER, "1") in materialized
+        if p == RDF_TYPE and o == f"{NS}Service" and (s, HAS_TIER, "1") in materialized
     )
     for svc in tier1_services:
         has_owner = any(s == svc and p == OWNED_BY for s, p, _ in materialized)
@@ -252,7 +250,9 @@ def build_context_factory(*, include_billing_runbook: bool) -> FactoryBuildResul
     )
 
 
-def serve_impact_tool(build: FactoryBuildResult, failed_asset_id: str) -> dict[str, object]:
+def serve_impact_tool(
+    build: FactoryBuildResult, failed_asset_id: str
+) -> dict[str, object]:
     """4단계(Serve): SHACL을 통과한 그래프만 MCP/Agent 도구 응답으로 노출한다."""
     if not build.shacl_report.conforms:
         raise ValueError(
@@ -262,12 +262,8 @@ def serve_impact_tool(build: FactoryBuildResult, failed_asset_id: str) -> dict[s
 
     target_iri = entity_iri("asset", failed_asset_id)
     triples = build.materialized_triples
-    impacted = sorted(
-        s for s, p, o in triples if p == DEPENDS_ON and o == target_iri
-    )
-    high_risk = sorted(
-        s for s in impacted if (s, IMPACT_STATUS, "HighRisk") in triples
-    )
+    impacted = sorted(s for s, p, o in triples if p == DEPENDS_ON and o == target_iri)
+    high_risk = sorted(s for s in impacted if (s, IMPACT_STATUS, "HighRisk") in triples)
     return {
         "failed_asset": target_iri,
         "impacted_services": impacted,
