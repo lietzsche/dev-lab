@@ -3,9 +3,9 @@
 ## 현재
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
-- 단계: O0-1. 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 (Java)
+- 단계: O0-2. 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행) (Java)
 - 상태: 완료
-- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O0-2`(설계도 vs 실제 데이터 — TBox/ABox, Java)를 시작한다.
+- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O1-1`(왜 단순 문자열 대신 전역 ID와 값 타입이 필요할까? — Apache Jena 도입)을 시작한다.
 
 ## 커리큘럼 조정 기록
 
@@ -25,7 +25,7 @@
 | ID | 소단원 | 목표 | 선행 | 상태 | 완료 증거 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **O0-1** | 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 (Java) | 익숙한 주문 JSON과 SQL 테이블을 Java `Triple` 3요소 문장(주어-관계-목적어)으로 바꿔 비교 | - | 완료 | `O01JsonVsTriple.java` · `O01JsonVsTripleTest.java` · `check.ps1` 통과 |
-| **O0-2** | 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행) (Java) | Java 클래스·DB 스키마와 데이터 행의 분리를 온톨로지(TBox/ABox)로 연결 | O0-1 | 대기 | - |
+| **O0-2** | 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행) (Java) | Java 클래스·DB 스키마와 데이터 행의 분리를 온톨로지(TBox/ABox)로 연결 | O0-1 | 완료 | `O02SchemaVsData.java` · `O02SchemaVsDataTest.java` · `check.ps1` 통과 |
 | **O1-1** | 왜 단순 문자열 대신 "전역 ID"와 "값 타입"이 필요할까? | 이름 충돌과 숫자/문자 혼동을 본 뒤 Apache Jena의 IRI(`Resource`)와 `Literal`로 해결 | O0-2 | 대기 | - |
 | **O1-2** | 같은 그래프를 파일로 저장하기: Turtle과 익명 노드 | JSON처럼 읽기 쉬운 Turtle 포맷 관찰과 Blank Node(익명 노드) 함정 체험 | O1-1 | 대기 | - |
 | **O1-3** | SQL JOIN과 비교하며 배우는 그래프 질의(SPARQL) | 1홉 패턴 조회 → 누락 방지 `OPTIONAL` → 다중 홉 경로 `+` 비교 | O1-2 | 대기 | - |
@@ -61,10 +61,10 @@
 
 ### O0-2. 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행) (Java)
 
-- 계획:
-- 관찰 증거:
-- 실패와 복구:
-- 배운 점:
+- 계획: 설계도(TBox)와 실제 데이터(ABox)를 별도 `Set<Triple>`로 분리하고, 다단계 `SUBCLASS_OF` 계층 추론(`findAllTypes`)을 직접 구현한 뒤, 혼재 저장소 초기화 사고를 `OntologyStore`로 복구한다.
+- 관찰 증거: `Main` 실행으로 `박지성 → [VIP고객, VVIP고객, 고객, 사용자]`, 혼재 초기화 시 `이영희 → [VVIP고객]`, 분리 저장소(`OntologyStore.replaceData`) 복구 후 `이영희 → [VIP고객, VVIP고객, 고객, 사용자]`를 확인하고 `O02SchemaVsDataTest` 및 `scripts/check.ps1` 통과.
+- 실패와 복구: (1) 1단계 스트림 조회에서 부모 타입만 남고 직접 타입이 빠진 문제 → `Deque` 기반 BFS(`findAllTypes`)로 직접 타입과 모든 상위 타입을 함께 추론하도록 개선, (2) `tbox`와 `abox`를 한 `HashSet`에 섞고 `.clear()` 호출 시 설계도까지 삭제되어 추론이 깨진 문제 → `OntologyStore`에서 `Set.copyOf(tbox)`(불변)와 `new HashSet<>(abox)`(가변)로 분리 복구.
+- 배운 점: TBox(Terminological Box, 개념·관계 설계도)와 ABox(Assertional Box, 실제 데이터)는 둘 다 Triple로 표현되지만 수명 주기가 다르다. TBox는 불변 설계도로 보호하고 ABox만 교체 가능하게 분리해야 데이터 재적재 시 추론 규칙이 손상되지 않는다.
 
 ### O1-1. 왜 단순 문자열 대신 "전역 ID"와 "값 타입"이 필요할까?
 
