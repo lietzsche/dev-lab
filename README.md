@@ -12,24 +12,24 @@ Context Factory 아키텍처까지 연결하는 독립 학습 브랜치다.
 
 - **어려운 약어부터 던지지 않는다**: JSON, SQL 테이블, Java/TS 클래스에서 출발해 문제를 눈으로 본 뒤, 마지막에 온톨로지 용어(한 번에 1~2개)를 붙인다.
 - **친숙한 도메인 (`ShopOps`)**: 고객(`Customer`), 주문(`Order`), 상품(`Product`), 결제 서비스(`Service`), 주문 집계 파이프라인(`DataPipeline`), 담당 팀(`Team`)으로 끝까지 확장한다.
-- **완만한 3단계 실습**: `돌아가는 최소 예제 실행·관찰` → `1~2줄 수정해보기` → `익숙해지면 작은 함수 직접 쓰기`.
+- **백문이 불여일타 (Java-first → Python 전환)**: 핵심 온톨로지(`O0`~`O4`)는 가장 익숙한 **Java 17 (`java-lab/`, Maven + Apache Jena)**로 처음부터 직접 코딩하며 개념을 100% 체화한 뒤, `O5`~`O6`에서 **Python (`src/ontology_lab/`)**으로 이어 붙여 OntoBricks·FastMCP까지 완성한다.
 
 ## 최종적으로 만들 것: `ShopOps Context Lab`
 
 ```text
-온톨로지 실습용 Python 최소 문법 복습 + JSON·DB 첫 만남 (O0)
+온톨로지 첫 만남: JSON·DB 테이블 vs 3요소 트리플 & 설계도/데이터 분리 (O0, Java)
     ↓
-표준 그래프(RDF)와 그래프 질의(SPARQL) (O1)
+표준 그래프(RDF)와 그래프 질의(SPARQL) (O1, Java · Apache Jena)
     ↓
-설계도(OWL)와 열린 세계 vs 닫힌 세계 (O2)
+설계도(OWL)와 열린 세계 vs 닫힌 세계 (O2, Java · Apache Jena)
     ↓
-자동 추론(OWL 2 RL · 규칙)과 품질 검사(SHACL) (O3)
+자동 추론(OWL 2 RL · 규칙)과 품질 검사(SHACL) (O3, Java · Apache Jena)
     ↓
-SQLite/관계형 테이블 → R2RML 매핑 파이프라인 (O4)
+SQLite/관계형 테이블 → R2RML 매핑 파이프라인 (O4, Java · JDBC/Jena)
     ↓
-OntoBricks 4단계 Context Factory 로컬 에뮬레이션 & Databricks 배포 구조 (O5)
+Python 전환 브릿지 & OntoBricks 4단계 Context Factory (O5, Python)
     ↓
-FastMCP · REST/GraphQL · 근거 인용 AX AI 에이전트 (O6)
+FastMCP · REST/GraphQL · 근거 인용 AX AI 에이전트 (O6, Python)
 ```
 
 완성 시 AI 에이전트가 *"주문 집계 파이프라인에 장애가 나면 어떤 결제 서비스와 VIP 주문이 영향받고,
@@ -38,17 +38,19 @@ FastMCP · REST/GraphQL · 근거 인용 AX AI 에이전트 (O6)
 
 ## 로드맵 체크포인트
 
-- **O0~O1 — Python 최소 문법 복습 · 기초 감각 & 표준 그래프**: JS/TS·Java 관점으로 Python 핵심 문법 7가지를 먼저 손에 익힌 뒤, JSON·DB에서 그래프(RDF)·전역 ID·SPARQL 질의로 자연스럽게 넘어가기
-- **O2~O3 — 설계도·추론·품질 검사**: OWL 추론(열린 세계)과 SHACL 검증(닫힌 세계)의 역할 구분
-- **O4~O5 — R2RML & OntoBricks Context Factory**: DB 테이블 → 지식 그래프 실체화와 OntoBricks 4단계 아키텍처 로컬 재현
-- **O6 — AX 에이전트 & MCP 서빙 통합**: FastMCP·API 단일 코어 공유, 근거 인용·기권·보안·Golden 평가
+- **O0~O1 — 온톨로지 첫 만남 & 표준 그래프 (Java)**: 익숙한 Java/JSON/DB에서 3요소 그래프(RDF)·전역 ID·Turtle·SPARQL 질의로 자연스럽게 넘어가기
+- **O2~O3 — 설계도·추론·품질 검사 (Java)**: OWL 추론(열린 세계)과 SHACL 검증(닫힌 세계)의 역할 구분
+- **O4~O5 — R2RML (Java) → Python 전환 & OntoBricks Context Factory (Python)**: DB 테이블 → 지식 그래프 실체화 후 Python으로 이어 붙여 OntoBricks 4단계 아키텍처 로컬 재현
+- **O6 — AX 에이전트 & MCP 서빙 통합 (Python)**: FastMCP·API 단일 코어 공유, 근거 인용·기권·보안·Golden 평가
 
 ## 빠른 시작
 
 ```powershell
-# Windows PowerShell
-.venv\Scripts\python.exe -m ontology_lab
-.venv\Scripts\python.exe -m unittest discover -s tests -v
+# Windows PowerShell — Java-first (O0 ~ O4)
+mvn -f java-lab/pom.xml -q compile exec:java
+mvn -f java-lab/pom.xml -q test
+
+# 통합 검증 (Python + Java + 문서)
 powershell -ExecutionPolicy Bypass -File scripts/check.ps1
 ```
 
@@ -64,18 +66,21 @@ python -m ontology_lab
 
 ```text
 dev-lab/
-├── src/ontology_lab/        # 단계가 진행되며 성장하는 온톨로지 패키지
-│   ├── __main__.py          # 현재 학습 모듈 실행 진입점
-│   └── lessons/             # 소단원별 학습 모듈 (단원 시작 시 생성)
+├── java-lab/                # Java 17 (Maven) 온톨로지 핵심 실습 프로젝트 (O0~O4)
+│   ├── pom.xml              # JDK 17 · JUnit 5 · (O1부터) Apache Jena
+│   └── src/main/java/com/shopops/ontology/
+├── src/ontology_lab/        # Python 전환 & OntoBricks 실습 패키지 (O5~O6)
+│   ├── __main__.py          # Python 구간 실행 진입점
+│   └── lessons/             # Python 전환 이후 소단원 모듈
 ├── examples/                # 미리 실행해 볼 수 있는 핵심 개념·OntoBricks 프리뷰 예제
 ├── tests/                   # 공개 behavior와 예제 회귀 검증 테스트
 ├── scripts/
 │   ├── setup.sh             # 가상환경 및 editable install
-│   ├── check.sh             # Linux/WSL/macOS용 문서·ID·이식성·테스트 통합 검증
+│   ├── check.sh             # Linux/WSL/macOS용 문서·ID·이식성·Python/Java 통합 검증
 │   └── check.ps1            # Windows PowerShell용 통합 검증
 ├── AGENTS.md                # "아는 것 → 모르는 것" AI 페어 학습 규칙
-├── PYTHON_CHEATSHEET.md     # JS/TS·Java 개발자용 온톨로지 Python 최소 문법 치트시트
-├── CURRICULUM.md            # 7단계 27소단원 커리큘럼 (O0~O6)
+├── PYTHON_CHEATSHEET.md     # O5 Python 전환 시 참고할 최소 문법 치트시트
+├── CURRICULUM.md            # 7단계 25소단원 커리큘럼 (O0~O6)
 ├── PROGRESS.md              # 현재 학습 위치와 관찰 증거
 ├── STUDY_ROADMAP.md         # 저장소 전체 과목 로드맵
 └── pyproject.toml           # 패키지 및 단계별 optional dependency 정의

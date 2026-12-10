@@ -19,10 +19,10 @@
 ## 설계 기준
 
 - **아는 것 → 모르는 것**: 모든 단원은 JSON/DB/Java·TS 비교에서 시작하고, 새 용어는 한 번에 1~2개만 도입한다.
-- **완만한 3단계 실습**: `돌아가는 최소 예제 실행·관찰` → `1~2줄 수정해보기` → `익숙해지면 작은 함수 작성`.
-- **실패와 복구 필수**: 모든 소단원은 대표 실패 1가지를 눈으로 확인하고 안전하게 복구한다.
+- **백문이 불여일타 (Java-first → Python 전환)**: 핵심 온톨로지(`O0`~`O4`, 16소단원)는 가장 익숙한 **Java 17 (`java-lab/`, Maven + Apache Jena)**로 1단원부터 처음부터 직접 코딩하며 개념을 100% 체화한다. Java 구간이 끝난 뒤 `O5-1`(Python 전환 브릿지)부터 **Python**으로 이어 붙여 OntoBricks와 MCP 에이전트(`O5`~`O6`, 9소단원)를 완성한다.
+- **실패와 복구 필수**: 모든 소단원은 대표 실패 1가지를 직접 재현해 눈으로 확인하고 안전하게 복구한다.
 - **통일된 친숙 도메인 (`ShopOps`)**: 고객(`Customer`), 주문(`Order`), 상품(`Product`), 결제 서비스(`Service`), 주문 집계 파이프라인(`DataPipeline`), 담당 팀(`Team`).
-- **전체 범위**: 7단계(`O0`~`O6`), 27소단원 (Python 최소 문법 복습 3소단원 + 온톨로지·OntoBricks 24소단원).
+- **전체 범위**: 7단계(`O0`~`O6`), 25소단원 (Java 온톨로지 핵심 16소단원 + Python 전환·OntoBricks·AX 에이전트 9소단원).
 
 ## 로드맵 체크포인트
 
@@ -35,97 +35,69 @@
 
 | 단계 | 주제 | 단원 수 | 핵심 결과물 |
 | :--- | :--- | ---: | :--- |
-| **O0** | 워밍업: Python 최소 문법 복습 & 온톨로지 첫 만남 | 5 | 온톨로지용 Python 핵심 문법 7종 복습, JSON·SQLite와 트리플 비교, 설계도-데이터 분리 |
-| **O1** | 표준 그래프로 한 걸음씩 (RDF · Turtle · SPARQL) | 3 | `rdflib` 기반 전역 ID·값 타입 그래프, Turtle 직렬화, SPARQL 질의 |
-| **O2** | 설계도와 추론의 규칙 (RDFS · OWL) | 4 | `shopops_tbox.ttl` 설계 및 다중 분류·`domain`/`range`·OWA/CWA 관찰 |
-| **O3** | 자동 추론과 품질 검사 (OWL 2 RL · 규칙 · SHACL) | 4 | `owlrl` 추론 diff, 결정론적 비즈니스 규칙, `pyshacl` 품질 게이트 |
-| **O4** | DB 테이블을 지식 그래프로 (R2RML 매핑) | 3 | SQLite 이커머스/운영 테이블 → R2RML 실체화·증분 갱신 파이프라인 |
-| **O5** | OntoBricks 아키텍처와 Context Factory | 4 | 로컬 미니 OntoBricks 4단계 엔진, LLM 제안-인간 승인 거버넌스, DABs 구조 |
-| **O6** | AX 프로그래밍 완성 (MCP · API · AI 에이전트) | 4 | FastMCP + API 단일 코어 서빙, 근거 인용·기권 에이전트, Golden 평가 게이트 |
+| **O0** | 온톨로지 첫 만남 (Java 17) | 2 | JSON·SQLite와 3요소 트리플 비교, 설계도(TBox)-데이터(ABox) 분리 |
+| **O1** | 표준 그래프로 한 걸음씩 (RDF · Turtle · SPARQL, Java/Jena) | 3 | Apache Jena 기반 전역 ID·값 타입 그래프, Turtle 직렬화, SPARQL 질의 |
+| **O2** | 설계도와 추론의 규칙 (RDFS · OWL, Java/Jena) | 4 | `shopops_tbox.ttl` 설계 및 다중 분류·`domain`/`range`·OWA/CWA 관찰 |
+| **O3** | 자동 추론과 품질 검사 (OWL 추론 · 규칙 · SHACL, Java/Jena) | 4 | OWL 추론 diff, 결정론적 비즈니스 규칙, Jena SHACL 품질 게이트 |
+| **O4** | DB 테이블을 지식 그래프로 (R2RML 매핑, Java/JDBC) | 3 | SQLite 이커머스/운영 테이블 → R2RML 실체화·증분 갱신 파이프라인 |
+| **O5** | Python 전환 & OntoBricks Context Factory (Python) | 5 | Java→Python(`rdflib`) 전환 브릿지, 로컬 미니 OntoBricks 4단계 엔진, 승인 거버넌스, DABs 구조 |
+| **O6** | AX 프로그래밍 완성 (MCP · API · AI 에이전트, Python) | 4 | FastMCP + API 단일 코어 서빙, 근거 인용·기권 에이전트, Golden 평가 게이트 |
 
 ## 소단원 지도
 
 | ID | 소단원 | 목표 | 선행 |
 | :--- | :--- | :--- | :--- |
-| **O0-1** | Python 컬렉션 4종(`list`·`tuple`·`set`·`dict`)과 튜플 언패킹 | JS/TS·Java와 비교해 `{}` vs `set()`, `.add()` vs `.append()`, 튜플 꺼내기 복습 | - |
-| **O0-2** | Python Comprehension · `sorted()` · 집합 연산(`-`, `&`, `\|`) | `.filter().map()` 대체 문법, 일반 `for`와 차이, 추론 diff용 집합 연산 복습 | O0-1 |
-| **O0-3** | Python `json` · `dataclass` · `with` · `sqlite3` 최소 패턴 | `dumps`/`loads`, `frozen=True` 값 객체, `with` 자원 정리와 메모리 SQLite 복습 | O0-2 |
-| **O0-4** | 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 | 익숙한 주문 JSON과 SQL 테이블을 3요소 문장(주어-관계-목적어)으로 바꿔 비교 | O0-3 |
-| **O0-5** | 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행) | Java/TS 클래스·DB 스키마와 데이터 행의 분리를 온톨로지(TBox/ABox)로 연결 | O0-4 |
-| **O1-1** | 왜 단순 문자열 대신 "전역 ID"와 "값 타입"이 필요할까? | 이름 충돌과 숫자/문자 혼동을 본 뒤 `rdflib`의 IRI(`URIRef`)와 `Literal`로 해결 | O0-5 |
+| **O0-1** | 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 (Java) | 익숙한 주문 JSON과 SQL 테이블을 Java `Triple` 3요소 문장(주어-관계-목적어)으로 바꿔 비교 | - |
+| **O0-2** | 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행) (Java) | Java 클래스·DB 스키마와 데이터 행의 분리를 온톨로지(TBox/ABox)로 연결 | O0-1 |
+| **O1-1** | 왜 단순 문자열 대신 "전역 ID"와 "값 타입"이 필요할까? | 이름 충돌과 숫자/문자 혼동을 본 뒤 Apache Jena의 IRI(`Resource`)와 `Literal`로 해결 | O0-2 |
 | **O1-2** | 같은 그래프를 파일로 저장하기: Turtle과 익명 노드 | JSON처럼 읽기 쉬운 Turtle 포맷 관찰과 Blank Node(익명 노드) 함정 체험 | O1-1 |
 | **O1-3** | SQL JOIN과 비교하며 배우는 그래프 질의(SPARQL) | 1홉 패턴 조회 → 누락 방지 `OPTIONAL` → 다중 홉 경로 `+` 비교 | O1-2 |
 | **O2-1** | Java/TS 상속과 다른 "다중 분류" 계층 | 한 개체가 동시에 `VIP고객`이자 `기업고객`이 되는 계층을 TBox 파일로 분리 | O1-3 |
 | **O2-2** | 검증이 아니라 추론: `domain`과 `range`의 반전 | DB 제약조건처럼 보이지만 실제로는 타입을 자동 추론하는 `domain`/`range` 재현 | O2-1 |
 | **O2-3** | 없으면 틀린 것(DB) vs 아직 모르는 것(온톨로지) | 닫힌 세계(CWA)와 열린 세계(OWA) 차이를 주문·담당자 예제로 비교 | O2-2 |
 | **O2-4** | 코드 없이 관계를 넓히는 4가지 OWL 규칙 | 전이(`Transitive`), 역관계(`Inverse`), 배타(`Disjoint`), 단일값(`Functional`) | O2-3 |
-| **O3-1** | 추론기(`owlrl`) 돌려보기: 내가 넣은 사실 vs 추론된 사실 | `owlrl`로 자동 추론된 새 사실(diff)을 눈으로 확인하고 원본과 분리 저장 | O2-4 |
+| **O3-1** | 추론기 돌려보기: 내가 넣은 사실 vs 추론된 사실 | OWL 추론기로 자동 추론된 새 사실(diff)을 눈으로 확인하고 원본과 분리 저장 | O2-4 |
 | **O3-2** | 프롬프트 대신 결정론적 비즈니스 규칙(SWRL 스타일) | VIP 주문 위험 판정·팀 알림 규칙을 프롬프트 대신 재현 가능한 규칙으로 분리 | O3-1 |
-| **O3-3** | 진짜 데이터 검증기 SHACL(`pyshacl`) | DB `NOT NULL`/체크 제약처럼 필수 속성·값 범위를 Shape로 검사하고 리포트 해석 | O3-2 |
+| **O3-3** | 진짜 데이터 검증기 SHACL | DB `NOT NULL`/체크 제약처럼 필수 속성·값 범위를 Shape로 검사하고 리포트 해석 | O3-2 |
 | **O3-4** | 추론이 망가지는 3가지 사고와 안전장치 | 순환 의존·추론 폭발·모순 공리를 재현하고 예산·순환·모순 차단기 구현 | O3-3 |
 | **O4-1** | SQL 테이블을 그래프로 바꾸는 설계서: R2RML 읽기 | `orders`/`services` 테이블 컬럼이 그래프 문장으로 바뀌는 R2RML 구조 해석 | O3-4 |
 | **O4-2** | SQLite 테이블 → RDF 자동 변환 파이프라인 | 테이블 행을 결정론적 IRI로 변환하고 공백·특수문자·NULL 안전 처리 | O4-1 |
 | **O4-3** | 데이터가 수정·삭제될 때: 낡은 사실 정리와 증분 갱신 | 단순 추가 시 남는 유령 데이터를 named graph 단위 교체로 멱등 복구 | O4-2 |
-| **O5-1** | OntoBricks 전체 그림: 4단계 Context Factory | Design(OWL) → Map(R2RML) → Reason/Validate → Serve 4단계 한 번에 조립 | O4-3 |
-| **O5-2** | Unity Catalog · SQL Warehouse · Lakebase 역할 나누기 | 메타데이터·연산·그래프/감사 저장소 경계를 로컬 SQLite 어댑터로 모델링 | O5-1 |
-| **O5-3** | AI가 초안을 만들고 사람이 승인하는 거버넌스 & GitOps | 스키마 기반 LLM 초안 생성 → 자동 SHACL/diff 검증 → 승인 커밋 루프 구현 | O5-2 |
-| **O5-4** | 로컬 에뮬레이션과 Databricks App/DABs 배포·드리프트 복구 | 번들 설정 검증, Git 정본 vs 라이브 저장소 드리프트 감지 및 재동기화 | O5-3 |
-| **O6-1** | AI 에이전트가 그래프를 읽는 창구: OntoBricks 스타일 MCP 도구 | 도메인 탐색·영향도 순회·SHACL 점검(`check_entity_shacl_facets`) 도구화 | O5-4 |
+| **O5-1** | Java 온톨로지 개념을 Python으로 옮기기 (Python 전환 브릿지) | Java로 체화한 `record`·`Set`·Jena·SQLite 패턴을 Python(`dataclass`·`json`·`sqlite3`·`rdflib`)으로 옮기기 | O4-3 |
+| **O5-2** | OntoBricks 전체 그림: 4단계 Context Factory | Design(OWL) → Map(R2RML) → Reason/Validate → Serve 4단계 한 번에 조립 | O5-1 |
+| **O5-3** | Unity Catalog · SQL Warehouse · Lakebase 역할 나누기 | 메타데이터·연산·그래프/감사 저장소 경계를 로컬 SQLite 어댑터로 모델링 | O5-2 |
+| **O5-4** | AI가 초안을 만들고 사람이 승인하는 거버넌스 & GitOps | 스키마 기반 LLM 초안 생성 → 자동 SHACL/diff 검증 → 승인 커밋 루프 구현 | O5-3 |
+| **O5-5** | 로컬 에뮬레이션과 Databricks App/DABs 배포·드리프트 복구 | 번들 설정 검증, Git 정본 vs 라이브 저장소 드리프트 감지 및 재동기화 | O5-4 |
+| **O6-1** | AI 에이전트가 그래프를 읽는 창구: OntoBricks 스타일 MCP 도구 | 도메인 탐색·영향도 순회·SHACL 점검(`check_entity_shacl_facets`) 도구화 | O5-5 |
 | **O6-2** | REST/GraphQL과 MCP가 같은 온톨로지 코어를 공유하기 | FastAPI와 FastMCP 어댑터가 중복 없이 동일한 `SemanticService` 호출 | O6-1 |
 | **O6-3** | 일반 문서 검색(Vector RAG) vs 온톨로지 근거 답변 | 다중 홉 질문 비교, 출처(provenance) 인용 강제와 근거 부족 시 기권(abstention) | O6-2 |
 | **O6-4** | 프롬프트 인젝션 방어·권한 경계·Golden 평가 게이트 | 쓰기 권한 분리, 인젝션 차단, Golden 질의 회귀 테스트로 운영 게이트 완성 | O6-3 |
 
 ---
 
-## O0. 워밍업: Python 최소 문법 복습 & 온톨로지 첫 만남
+## O0. 온톨로지 첫 만남 (Java 17)
 
-- **관찰 축**: JS/TS·Java ↔ Python 핵심 문법 7종, 익숙한 JSON/SQL 테이블 ↔ 3요소 문장(Triple), 설계도 vs 실제 데이터
-- **실습 방식**: 새 라이브러리 설치 없이 Python 표준 라이브러리(`set`, `json`, `dataclasses`, `sqlite3`)만으로 눈으로 보고 1~2줄 바꿔보며 손에 익힌다. ([PYTHON_CHEATSHEET.md](PYTHON_CHEATSHEET.md) 참고)
-- **핵심 실패**: `{}`를 빈 `set`으로 착각, `for ... if ...:` 문법 오류, 잘못된 JSON 파싱, 관계 이름 오타, 설계도-데이터 혼재
+- **관찰 축**: 익숙한 Java DTO·JSON·SQL 테이블 ↔ 3요소 문장(Triple), 설계도(TBox) vs 실제 데이터(ABox)
+- **실습 방식**: 외부 라이브러리 없이 표준 **Java 17**(`record`, `Set`, `Map`, `List`, Stream)으로 처음부터 직접 코딩하며 온톨로지 핵심 감각을 잡는다.
+- **핵심 실패**: 관계 이름 오타로 인한 조용한 빈 결과, 설계도와 실제 데이터 혼재
 
-### [O0-1] Python 컬렉션 4종(`list`·`tuple`·`set`·`dict`)과 튜플 언패킹
+### [O0-1] 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 (Java)
 
-- 이해할 것: 온톨로지 실습에서 가장 자주 쓰는 `list`, `tuple`, `set`, `dict`의 차이와 튜플 언패킹(`for a, b, c in ...`)을 JS/TS·Java와 비교해 손에 익힌다.
-- 직접 관찰: 돌아가는 최소 예제에서 4종 컬렉션의 타입(`type()`), 중복 제거(`set`), `for s, r, o in ...` 언패킹 결과를 눈으로 확인한다.
-- 예제·실습: 돌아가는 코드에 `set.add()`, `dict` 키 조회, 3요소 튜플 1줄을 추가해 출력을 확인한다.
-- 실패 실험과 복구: (1) 빈 `set`을 `{}`로 만들어 `.add()` 호출 시 `AttributeError`가 나는 실패, (2) `set(a, b)`처럼 인자를 여러 개 넘길 때 `TypeError`가 나는 실패를 재현하고 `set()` 및 `{a, b}`로 복구한다.
-- 완료 기준: 빈 `set()` vs `{}`, `.add()` vs `.append()`, 튜플 언패킹을 헷갈리지 않고 작성한다.
+- 이해할 것: 평소 쓰는 주문 DTO/JSON이나 DB 테이블로 관계를 표현할 때, 새 관계가 계속 늘어날 때 생기는 불편함과 모든 관계를 `(주어, 관계, 목적어)` 한 가지 형태(`Triple`)로 통일하는 아이디어를 이해한다.
+- 직접 코딩: `Triple` record와 `Set<Triple>`을 직접 작성해 `주문 → 상품 → 결제서비스 → 담당팀` 사실을 표현하고, 1홉 조회와 2홉 연결 조회 메서드를 구현한다.
+- 실패 실험과 복구: 관계 이름에 오타를 넣었을 때 컴파일·런타임 예외 없이 빈 결과가 나오는 조용한 실패를 직접 확인하고, 관계 이름 상수(`enum` 또는 `static final`)로 복구한다.
+- 완료 기준: "테이블/DTO가 편한 경우"와 "3요소 그래프(Triple)가 편한 경우"를 자신의 Java 코드와 실행 결과로 설명한다.
 
-### [O0-2] Python Comprehension · `sorted()` · 집합 연산(`-`, `&`, `|`)
+### [O0-2] 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행) (Java)
 
-- 이해할 것: JS의 `.filter().map()`에 해당하는 list comprehension(`[o for ... if ...]`), 원본을 유지하며 정렬하는 `sorted(...)`, 그리고 추론 전후 비교(diff)에 단골로 쓰는 집합 연산(`-`, `&`, `|`)을 익힌다.
-- 직접 관찰: 같은 필터 작업을 일반 `for`+`if` 문과 comprehension 한 줄로 실행하고, `after - before` 차집합으로 새로 추가된 항목만 뽑아내는 출력을 확인한다.
-- 예제·실습: 돌아가는 코드에서 조건을 1줄 수정해 특정 주문의 상품만 `sorted(...)`로 뽑고, 두 `set`의 차집합·교집합을 계산해 본다.
-- 실패 실험과 복구: (1) 일반 `for` 문 뒤에 `if`를 붙여 나는 `SyntaxError`와 comprehension의 차이를 확인하고, (2) 정렬하지 않은 `set` 순회 결과를 `sorted(...)`로 결정론적 리스트로 복구한다.
-- 완료 기준: comprehension과 일반 `for` 문의 경계, `sorted()` 반환 타입, `after - before` 차집합의 의미를 설명한다.
-
-### [O0-3] Python `json` · `dataclass` · `with` · `sqlite3` 최소 패턴
-
-- 이해할 것: `json.dumps`/`json.loads`(`ensure_ascii=False`), Java `record`/TS `interface`에 해당하는 `@dataclass(frozen=True)`, Java `try-with-resources`에 해당하는 `with` 문과 메모리 `sqlite3` 조회 10줄 패턴을 복습한다.
-- 직접 관찰: 주문 딕셔너리를 JSON 문자열로 왕복 변환하고, `Order` dataclass 생성·비교와 `sqlite3.connect(":memory:")` 조회 결과를 확인한다.
-- 예제·실습: 돌아가는 예제에 새 필드 1개와 SQLite 행 1건을 추가해 JSON·dataclass·SQLite 출력을 비교한다.
-- 실패 실험과 복구: (1) 깨진 JSON 문자열 파싱 시 `json.JSONDecodeError`, (2) `frozen=True` dataclass 속성 수정 시 `FrozenInstanceError`를 눈으로 확인하고 안전하게 처리한다.
-- 완료 기준: 온톨로지·OntoBricks 실습에서 쓰이는 `json`, `dataclass`, `with`, `sqlite3` 기본 패턴을 막힘 없이 읽고 수정한다.
-
-### [O0-4] 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남
-
-- 이해할 것: 평소 쓰는 주문 JSON이나 DB 테이블로 관계를 표현할 때, 새 관계가 계속 늘어날 때 생기는 불편함과 모든 관계를 `(주어, 관계, 목적어)` 한 가지 형태로 통일하는 아이디어를 이해한다.
-- 직접 관찰: 돌아가는 최소 예제에서 `주문 → 상품 → 결제서비스 → 담당팀` 데이터를 JSON과 3요소 문장(Triple) 집합으로 나란히 출력해 비교한다.
-- 예제·실습: 예제에 새 관계 1줄을 추가해 보고, 1홉 조회와 2홉 연결 조회 결과가 어떻게 바뀌는지 확인한다.
-- 실패 실험과 복구: 관계 이름에 오타를 넣었을 때 예외 없이 빈 결과가 나오는 조용한 실패를 확인하고, 관계 이름 상수로 복구한다.
-- 완료 기준: "테이블/JSON이 편한 경우"와 "3요소 그래프가 편한 경우"를 자기 말과 실행 결과로 설명한다.
-
-### [O0-5] 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행)
-
-- 이해할 것: Java/TS의 `class Order` / DB `CREATE TABLE`(설계도)과 `new Order()` / `INSERT INTO`(실제 데이터)의 구분이 온톨로지에서는 어떻게 그대로 이어지는지 이해한다. (마지막에 용어 이름표로 **TBox = 설계도**, **ABox = 실제 데이터** 딱 2개만 연결한다.)
-- 직접 관찰: 설계도 문장(예: "VIP고객은 고객의 한 종류다")과 실제 데이터 문장(예: "김철수는 VIP고객이다")을 분리해 출력하고, 두 목록을 합쳤을 때 어떤 새 사실을 알 수 있는지 눈으로 본다.
-- 예제·실습: 돌아가는 코드에서 새 하위 개념(`새벽배송주문`은 `주문`의 한 종류) 1줄과 인스턴스 1줄을 추가해 결과를 확인한다.
-- 실패 실험과 복구: 설계도 문장과 실제 데이터 문장을 한 통에 섞었을 때 "실제 고객만 초기화"하려다 설계도까지 같이 날아가는 문제를 재현하고, 두 저장소 분리로 복구한다.
+- 이해할 것: Java의 `class Order` / DB `CREATE TABLE`(설계도)과 `new Order()` / `INSERT INTO`(실제 데이터)의 구분이 온톨로지에서는 어떻게 그대로 이어지는지 이해한다. (마지막에 용어 이름표로 **TBox = 설계도**, **ABox = 실제 데이터** 딱 2개만 연결한다.)
+- 직접 코딩: 설계도 문장(예: `VIP고객`은 `고객`의 하위 개념)과 실제 데이터 문장(예: `김민수`는 `VIP고객`이다)을 분리된 `Set<Triple>`로 작성하고, 두 집합을 합쳐 상위 타입을 이끌어내는 미니 추론 함수를 구현한다.
+- 실패 실험과 복구: 설계도 문장과 실제 데이터 문장을 한 통(`Set`)에 섞었을 때 "실제 고객 데이터만 초기화"하려다 설계도까지 같이 날아가는 문제를 직접 재현하고, 두 저장소 분리로 복구한다.
 - 완료 기준: 임의의 문장을 보고 "이건 설계도(TBox)다 / 실제 데이터(ABox)다"를 헷갈리지 않고 구분한다.
 
 ### O0 단계 결과물
 
-- 온톨로지 실습용 Python 핵심 문법 7종 복습 완료 + JSON/DB와 온톨로지 큰 그림 워밍업 코드·테스트.
+- 표준 Java 17 기반 JSON/DB vs Triple 비교, 2홉 연결 탐색, TBox/ABox 분리 모듈 및 JUnit 5 테스트.
 
 ---
 
@@ -289,13 +261,20 @@
 
 ---
 
-## O5. OntoBricks 아키텍처와 Context Factory
+## O5. Python 전환 & OntoBricks Context Factory (Python)
 
-- **관찰 축**: OntoBricks 4단계(설계 → 매핑 → 추론·검증 → 서빙), Unity Catalog·SQL Warehouse·Lakebase·GitOps 경계, LLM 초안 승인 흐름
-- **실습 방식**: `examples/o5_1_mini_ontobricks_pipeline.py` 프리뷰를 실제 `rdflib`·`owlrl`·`pyshacl`·SQLite 기반 로컬 미니 OntoBricks로 발전시킨다.
-- **핵심 실패**: SHACL 실패 그래프가 서빙에 새는 사고, LLM 환각 초안의 무검증 반영, Git 정본과 라이브 저장소 드리프트
+- **관찰 축**: Java 개념 ↔ Python(`rdflib`·`owlrl`·`pyshacl`·`sqlite3`) 매핑, OntoBricks 4단계(설계 → 매핑 → 추론·검증 → 서빙), Unity Catalog·SQL Warehouse·Lakebase·GitOps 경계, LLM 초안 승인 흐름
+- **실습 방식**: Java로 체화한 온톨로지 개념을 Python으로 옮기는 브릿지(`O5-1`)로 시작한 뒤, `examples/o5_1_mini_ontobricks_pipeline.py` 프리뷰를 실제 `rdflib`·`owlrl`·`pyshacl`·SQLite 기반 로컬 미니 OntoBricks로 발전시킨다. ([PYTHON_CHEATSHEET.md](PYTHON_CHEATSHEET.md) 참고)
+- **핵심 실패**: `{}` vs `set()` 혼동, SHACL 실패 그래프가 서빙에 새는 사고, LLM 환각 초안의 무검증 반영, Git 정본과 라이브 저장소 드리프트
 
-### [O5-1] OntoBricks 전체 그림: 4단계 Context Factory
+### [O5-1] Java 온톨로지 개념을 Python으로 옮기기 (Python 전환 브릿지)
+
+- 이해할 것: `O0~O4`에서 Java로 체화한 `record`·`Set`·`Map`·`Stream`·JDBC SQLite·Apache Jena 패턴이 Python의 `@dataclass(frozen=True)`·`set`·comprehension·`json`·`with`·`sqlite3`·`rdflib`으로 어떻게 1:1 대응되는지 익힌다.
+- 직접 코딩: Java로 만들었던 `ShopOps` 트리플 조회·추론 diff(`after - before`)·메모리 `sqlite3` 조회와 `rdflib.Graph` 로딩을 Python으로 직접 옮겨 구현한다.
+- 실패 실험과 복구: (1) `{}`를 빈 `set`으로 써서 나는 `AttributeError`, (2) `frozen=True` dataclass 속성 수정 시 `FrozenInstanceError`, (3) 깨진 JSON 파싱 시 `json.JSONDecodeError`를 재현하고 복구한다.
+- 완료 기준: Java로 익힌 온톨로지 코어 로직을 Python 문법과 `rdflib`로 막힘 없이 옮겨 테스트로 검증한다.
+
+### [O5-2] OntoBricks 전체 그림: 4단계 Context Factory
 
 - 이해할 것: `databrickslabs/ontobricks`의 4단계(**1. Design OWL → 2. Map R2RML → 3. Reason/Validate → 4. Serve GraphQL·MCP**)가 앞에서 배운 `O1~O4` 부품과 1:1로 어떻게 맞물리는지 이해한다.
 - 직접 관찰: `examples/o5_1_mini_ontobricks_pipeline.py`와 실제 `rdflib`/`pyshacl` 기반 `ContextFactory` 실행 리포트(원본/추론 triple 수, SHACL 통과 여부)를 관찰한다.
@@ -303,7 +282,7 @@
 - 실패 실험과 복구: 3단계(SHACL) 실패 시 4단계(서빙)에 깨진 그래프가 노출되는 버그를 재현하고, fail-closed 승격 게이트로 차단한다.
 - 완료 기준: OntoBricks 4단계 파이프라인이 로컬에서 end-to-end로 동작하고 실패 시 서빙을 막음을 테스트로 검증한다.
 
-### [O5-2] Unity Catalog · SQL Warehouse · Lakebase 역할 나누기
+### [O5-3] Unity Catalog · SQL Warehouse · Lakebase 역할 나누기
 
 - 이해할 것: 실제 Databricks에서 OntoBricks가 사용하는 3대 인프라의 책임 경계를 이해한다.
   - **Unity Catalog**: 거버넌스 테이블 메타데이터와 원천 데이터
@@ -314,7 +293,7 @@
 - 실패 실험과 복구: 원천 테이블 컬럼명이 바뀌어 빌드가 실패했을 때 기존 활성 서빙 버전이 손상되지 않고 그대로 유지됨을 재현·검증한다.
 - 완료 기준: 메타데이터·연산·상태 저장소가 분리되고 빌드 실패 시 서빙 무결성이 보존됨을 테스트로 증명한다.
 
-### [O5-3] AI가 초안을 만들고 사람이 승인하는 거버넌스 & GitOps
+### [O5-4] AI가 초안을 만들고 사람이 승인하는 거버넌스 & GitOps
 
 - 이해할 것: OntoBricks의 핵심 철학인 **"LLM이 초안을 제안하고, 자동 검증기와 사람이 승인한다(AI-assisted, human-governed)"** 워크플로우와 Git 미러링(OWL/R2RML/SHACL 파일 버전 관리)을 이해한다.
 - 직접 관찰: Fake LLM이 테이블 메타데이터에서 만든 정상 초안 vs 환각 초안의 자동 검증 diff와 상태 전이(`DRAFT → VALIDATED → APPROVED → PUBLISHED`)를 관찰한다.
@@ -322,7 +301,7 @@
 - 실패 실험과 복구: LLM이 없는 컬럼(`customer_ssn`)을 R2RML에 끼워 넣은 환각 초안을 자동 검증에서 `REJECTED`로 차단하고, 수정 후 승인되는 흐름을 확인한다.
 - 완료 기준: 무검증 LLM 초안이 운영 그래프로 직행할 수 없음을 상태 머신 테스트로 증명한다.
 
-### [O5-4] 로컬 에뮬레이션과 Databricks App/DABs 배포·드리프트 복구
+### [O5-5] 로컬 에뮬레이션과 Databricks App/DABs 배포·드리프트 복구
 
 - 이해할 것: OntoBricks가 **Databricks Asset Bundles(DABs)**와 **Databricks App**으로 배포될 때 필요한 구성(앱 매니페스트, 환경 변수/시크릿, Lakebase 연결, MCP 서버 동반 실행)과 라이브 저장소-Git 간 드리프트(어긋남) 복구를 이해한다.
 - 직접 관찰: 도메인 번들 체크섬 비교로 Git 파일과 라이브 레지스트리의 일치/불일치를 출력한다.

@@ -22,7 +22,7 @@
    - ✅ 좋은 방식:
      - 학습 파일에는 **최소 골격(파일 생성, `__main__.py` 연결, 빈 `run()`/함수 시그니처 정도)**만 준비한다.
      - 채팅에서 **짧은 설명 + 5~10줄 참고 예제 스니펫**을 먼저 보여주고, 학습자가 이를 토대로 **학습 파일에 직접 처음부터 코드를 작성·실행**하게 한다.
-     - **Java-first → Python 전환 전략**: 온톨로지 핵심 개념(`O0-4`~`O4`)은 가장 익숙한 **Java 17 (`java-lab/`, Maven + Apache Jena 등)**로 먼저 처음부터 직접 코딩해 개념을 100% 체화한다. 개념이 잡힌 뒤 OntoBricks·Databricks·MCP 구간(`O5~O6`) 또는 복습 시점에 **Python (`src/ontology_lab/`)**으로 옮기며 Python 문법·생태계를 익힌다.
+     - **Java-first → Python 전환 전략**: 온톨로지 핵심 개념(`O0`~`O4`, 16소단원)은 가장 익숙한 **Java 17 (`java-lab/`, Maven + Apache Jena 등)**로 1단원(`O0-1`)부터 처음부터 직접 코딩해 개념을 100% 체화한다. Java 구간이 끝난 뒤 `O5-1`(Python 전환 브릿지)부터 **Python (`src/ontology_lab/`)**으로 이어 붙여 OntoBricks·Databricks·MCP(`O5~O6`)를 완성한다.
      - 말로 답하는 예측 퀴즈는 생략하거나 꼭 필요한 경우에만 최소화하고, **코드를 직접 짜고 실행하며 체감**하게 한다.
      - 대표 실패 실험도 학습자가 직접 실패 코드를 작성하거나 일부러 깨뜨려 에러를 확인한 뒤 복구한다.
 4. **친숙한 도메인 우선**:
@@ -60,10 +60,10 @@
 ## 라이브러리 도입 원칙
 
 - **Java-first 핵심 구간 (`java-lab/`, Maven · JDK 17)**:
-  - `O0-4`~`O0-5`는 외부 라이브러리 없이 표준 Java(`record`, `Set`, `Map`, `List`)만으로 JSON/DB-그래프 감각과 TBox/ABox 분리를 익힌다.
+  - `O0-1`~`O0-2`는 외부 라이브러리 없이 표준 Java(`record`, `Set`, `Map`, `List`)만으로 JSON/DB-그래프 감각과 TBox/ABox 분리를 익힌다.
   - `O1-1`부터 `org.apache.jena:apache-jena-libs`(RDF · Turtle · SPARQL · OWL 추론 · SHACL)를 단계별로 도입하고, `O4`에서 JDBC SQLite를 연결한다.
 - **Python 전환 및 OntoBricks 구간 (`src/ontology_lab/`)**:
-  - 개념을 Java로 체화한 뒤 `O0-3` 및 `O5~O6`(OntoBricks Context Factory · `rdflib` · `owlrl` · `pyshacl` · `fastapi` · `fastmcp`)으로 확장하며 Python 문법과 생태계를 연결한다.
+  - Java 핵심 구간(`O0`~`O4`)이 끝난 뒤 `O5-1`(Java→Python 문법·`rdflib` 전환 브릿지)부터 `O6-4`(OntoBricks Context Factory · `rdflib` · `owlrl` · `pyshacl` · `fastapi` · `fastmcp`)로 이어 붙여 Python 문법과 생태계를 연결한다.
 - 외부 LLM과 Databricks Workspace 호출은 비용과 비결정성이 있으므로 로컬 fixture·fake client·in-process MCP를 먼저 만들고 테스트한다.
 
 ## 안전·격리·이식성 규칙
