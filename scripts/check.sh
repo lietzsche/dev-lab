@@ -97,5 +97,11 @@ if [ -x "${project_root}/.venv/bin/python" ] && "${project_root}/.venv/bin/pytho
     "${project_root}/.venv/bin/python" -m mypy
 fi
 
+if [ -f "java-lab/pom.xml" ] && command -v mvn >/dev/null 2>&1; then
+    printf '%s\n' '==> java-lab maven test'
+    mvn -f java-lab/pom.xml -q test
+    printf '%s\n' '  [OK] java-lab tests passed'
+fi
+
 git diff --check
 printf '%s\n' '[SUCCESS] AX Ontology & OntoBricks Lab checks passed'

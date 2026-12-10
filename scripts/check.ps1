@@ -1,4 +1,4 @@
-﻿Set-StrictMode -Version Latest
+Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
@@ -85,7 +85,7 @@ try {
     Write-Host "==> machine-specific path check"
     $forbidden = '(/mnt/[a-z]/|/home/[^/]+/|(^|\s)[A-Za-z]:[/\\])'
     $filesToScan = Get-ChildItem -Recurse -File | Where-Object {
-        $_.FullName -notmatch '([\\/]\.git[\\/]|[\\/]\.venv[\\/]|[\\/]__pycache__[\\/])' -and
+        $_.FullName -notmatch '([\\/]\.git[\\/]|[\\/]\.venv[\\/]|[\\/]__pycache__[\\/]|[\\/]target[\\/])' -and
         $_.Name -notin @("check.sh", "check.ps1")
     }
     $hits = @()
@@ -121,6 +121,13 @@ try {
     }
     finally {
         $env:PYTHONPATH = $prevPythonPath
+    }
+
+    if ((Test-Path "java-lab/pom.xml") -and (Get-Command mvn -ErrorAction SilentlyContinue)) {
+        Write-Host "==> java-lab maven test"
+        & mvn -f java-lab/pom.xml -q test
+        if ($LASTEXITCODE -ne 0) { throw "java-lab maven test 실패" }
+        Write-Host "  [OK] java-lab tests passed"
     }
 
     git diff --check
