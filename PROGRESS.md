@@ -3,15 +3,16 @@
 ## 현재
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
-- 단계: O0-2. Python Comprehension · `sorted()` · 집합 연산(`-`, `&`, `|`)
-- 상태: 완료
-- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O0-3`(Python `json` · `dataclass` · `with` · `sqlite3` 최소 패턴)을 시작한다.
+- 단계: O0-4. 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 (Java-first)
+- 상태: 진행 중
+- 다음 액션: `java-lab/`에서 `O0-4` 미션 1(주문 데이터를 3요소 Triple `record`로 표현) → 미션 2(1홉·2홉 연결 탐색) → 미션 3(관계 이름 오타 조용한 실패 재현·복구)을 Java로 직접 작성·실행한다.
 
 ## 커리큘럼 조정 기록
 
 - 2026-12-08 (1차): 초기 `O1-1` 프로토타입 이후, **"아는 것 → 모르는 것" 순서 + 3단계 완만한 실습** 원칙과 `ShopOps` 도메인, `O0` 워밍업을 도입했다.
 - 2026-12-08 (2차): 이전 `O0-1`(JSON vs Triple 첫 만남)을 먼저 경험한 뒤, 온톨로지 실습에 자주 쓰이는 Python 문법(`set`, comprehension, `json`, `dataclass`, `with`, `sqlite3`)을 먼저 가볍게 복습하고 온톨로지를 처음부터 다시 밟는 편이 훨씬 매끄럽다는 요청에 따라 **`O0-1`~`O0-3`에 Python 최소 문법 복습 3소단원**을 배치하고 총 7단계 27소단원(`O0-1`~`O6-4`)으로 정비했다. ([PYTHON_CHEATSHEET.md](PYTHON_CHEATSHEET.md) 추가)
   - 이전 탐색 기록 보존: JSON과 3요소 트리플 비교, 2단계 연결(`주문-101 → 결제서비스 → 결제팀`), 오타 관계 빈 결과 확인을 완료한 경험이 있으며 `O0-4`에서 깔끔하게 재정리한다.
+- 2026-12-10 (3차): 가장 익숙한 **Java 17 (`java-lab/`, Maven)**로 온톨로지 핵심 개념(`O0-4`~`O4`)을 처음부터 직접 코딩하며 언어 장벽 없이 먼저 체화하고, 개념이 잡힌 뒤 `O0-3` 및 `O5~O6`에서 **Python**으로 옮기며 Python 문법·OntoBricks 생태계를 익히는 **Java-first → Python 전환** 방식으로 확정했다. (`O0-3`은 Python 전환 시점까지 `대기`로 두고 `O0-4`부터 Java로 진행)
 
 ## 체크포인트 지도
 
@@ -27,7 +28,7 @@
 | **O0-1** | Python 컬렉션 4종(`list`·`tuple`·`set`·`dict`)과 튜플 언패킹 | JS/TS·Java와 비교해 `{}` vs `set()`, `.add()` vs `.append()`, 튜플 꺼내기 복습 | - | 완료 | `o0_1_python_collections.py` · `test_o0_1_python_collections.py` · `check.ps1` 통과 |
 | **O0-2** | Python Comprehension · `sorted()` · 집합 연산(`-`, `&`, `\|`) | `.filter().map()` 대체 문법, 일반 `for`와 차이, 추론 diff용 집합 연산 복습 | O0-1 | 완료 | `o0_2_comprehension_and_sets.py` · `test_o0_2_comprehension_and_sets.py` · `check.ps1` 통과 |
 | **O0-3** | Python `json` · `dataclass` · `with` · `sqlite3` 최소 패턴 | `dumps`/`loads`, `frozen=True` 값 객체, `with` 자원 정리와 메모리 SQLite 복습 | O0-2 | 대기 | - |
-| **O0-4** | 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 | 익숙한 주문 JSON과 SQL 테이블을 3요소 문장(주어-관계-목적어)으로 바꿔 비교 | O0-3 | 대기 | - |
+| **O0-4** | 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 | 익숙한 주문 JSON과 SQL 테이블을 3요소 문장(주어-관계-목적어)으로 바꿔 비교 | O0-3 | 진행 중 | - |
 | **O0-5** | 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행) | Java/TS 클래스·DB 스키마와 데이터 행의 분리를 온톨로지(TBox/ABox)로 연결 | O0-4 | 대기 | - |
 | **O1-1** | 왜 단순 문자열 대신 "전역 ID"와 "값 타입"이 필요할까? | 이름 충돌과 숫자/문자 혼동을 본 뒤 `rdflib`의 IRI(`URIRef`)와 `Literal`로 해결 | O0-5 | 대기 | - |
 | **O1-2** | 같은 그래프를 파일로 저장하기: Turtle과 익명 노드 | JSON처럼 읽기 쉬운 Turtle 포맷 관찰과 Blank Node(익명 노드) 함정 체험 | O1-1 | 대기 | - |
