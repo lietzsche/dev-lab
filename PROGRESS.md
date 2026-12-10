@@ -12,6 +12,7 @@
 - 2026-12-08 (1차): 초기 `O1-1` 프로토타입 이후, **"아는 것 → 모르는 것"** 원칙과 `ShopOps` 도메인, `O0` 워밍업을 도입했다.
 - 2026-12-08 (2차): Python 최소 문법 복습 3소단원(`O0-1`~`O0-3`)을 앞단에 배치해 컬렉션·comprehension 기초를 먼저 점검했다.
 - 2026-12-10 (3차): 가장 익숙한 **Java 17 (`java-lab/`, Maven + Apache Jena)**로 온톨로지 핵심 개념(`O0-1`~`O4-3`, 16소단원)을 **1단원부터 처음부터 직접 코딩**하며 언어 장벽 없이 체화하고, Java 구간이 끝난 뒤 **`O5-1`(Python 전환 브릿지)부터 Python으로 이어 붙여** OntoBricks·FastMCP(`O5`~`O6`, 9소단원)까지 완성하는 **총 7단계 25소단원** 구조로 깔끔하게 재정비했다. (기존 Python 워밍업 파일은 정리하고 1단원부터 새 출발)
+- 2026-12-10 (환경 정비): `O1-1` 착수 전에 `CURRICULUM.md` O1~O4 세부 설명에 남아 있던 Python(`rdflib`·`owlrl`·`pyshacl`) 표기를 Apache Jena 기준(`Model`·`Resource`·`Literal`·`XSDDatatype`·ARQ·`InfModel`·Jena SHACL·`Dataset`)으로 맞췄다. 전역 Maven 없이 Ubuntu·Windows 양쪽에서 돌도록 Maven Wrapper(`mvnw`/`mvnw.cmd`, Maven 3.9.16)와 `scripts/setup.ps1`, `.gitattributes`(줄바꿈 규칙)를 추가하고, `pom.xml`에 Apache Jena `5.6.0`(JDK 17 호환)을 등록했다. 통합 검증 스크립트는 Java 테스트를 건너뛰지 않고 반드시 실행한다.
 
 ## 체크포인트 지도
 
