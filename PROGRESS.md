@@ -4,8 +4,8 @@
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O0-1. 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 (Java)
-- 상태: 진행 중
-- 다음 액션: `java-lab/`의 `O01JsonVsTriple.java`에서 미션 1(Triple `record` + 1홉 조회) → 미션 2(2홉 연결 탐색) → 미션 3(관계 오타 실패 재현·복구)을 Java로 처음부터 직접 작성·실행한다.
+- 상태: 완료
+- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O0-2`(설계도 vs 실제 데이터 — TBox/ABox, Java)를 시작한다.
 
 ## 커리큘럼 조정 기록
 
@@ -24,7 +24,7 @@
 
 | ID | 소단원 | 목표 | 선행 | 상태 | 완료 증거 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **O0-1** | 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 (Java) | 익숙한 주문 JSON과 SQL 테이블을 Java `Triple` 3요소 문장(주어-관계-목적어)으로 바꿔 비교 | - | 진행 중 | - |
+| **O0-1** | 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 (Java) | 익숙한 주문 JSON과 SQL 테이블을 Java `Triple` 3요소 문장(주어-관계-목적어)으로 바꿔 비교 | - | 완료 | `O01JsonVsTriple.java` · `O01JsonVsTripleTest.java` · `check.ps1` 통과 |
 | **O0-2** | 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행) (Java) | Java 클래스·DB 스키마와 데이터 행의 분리를 온톨로지(TBox/ABox)로 연결 | O0-1 | 대기 | - |
 | **O1-1** | 왜 단순 문자열 대신 "전역 ID"와 "값 타입"이 필요할까? | 이름 충돌과 숫자/문자 혼동을 본 뒤 Apache Jena의 IRI(`Resource`)와 `Literal`로 해결 | O0-2 | 대기 | - |
 | **O1-2** | 같은 그래프를 파일로 저장하기: Turtle과 익명 노드 | JSON처럼 읽기 쉬운 Turtle 포맷 관찰과 Blank Node(익명 노드) 함정 체험 | O1-1 | 대기 | - |
@@ -54,10 +54,10 @@
 
 ### O0-1. 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 (Java)
 
-- 계획:
-- 관찰 증거:
-- 실패와 복구:
-- 배운 점:
+- 계획: DTO/테이블 대신 Java `record Triple`로 ShopOps 사실을 표현하고 1홉(`findTargets`)·2홉(`findTwoHopTargets`) 탐색을 직접 구현한 뒤, 문자열 관계 이름 오타의 조용한 실패를 `enum Relation`으로 복구한다.
+- 관찰 증거: `com.shopops.ontology.Main` 실행으로 1홉(`주문-101 → 결제API`, `결제API → 결제팀`)과 2홉(`주문-101 → 결제팀`, `결제API → 데이터팀`) 탐색 결과를 확인하고 `O01JsonVsTripleTest` 및 `scripts/check.ps1` 통과.
+- 실패와 복구: 관계를 단순 `String`으로 두면 `"결제서비스"` vs `"결제 서비스"` 오타 시 예외 없이 빈 리스트 `[]`가 반환되는 조용한 실패가 발생함 → `enum Relation`으로 관계 타입을 잠가 컴파일 시점에 오타를 차단하도록 복구.
+- 배운 점: 고정된 스키마의 대량 정형 데이터는 DTO/RDB 테이블이 편하지만, 관계 종류가 계속 늘어나고 다중 홉으로 연결되는 영역은 `(주어, 관계, 목적어)` Triple 구조가 클래스 수정 없이 유연하게 확장된다. 단, 관계 어휘(Predicate)를 정해진 타입/표준으로 통제해야 오타로 인한 누락을 막을 수 있다.
 
 ### O0-2. 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행) (Java)
 
