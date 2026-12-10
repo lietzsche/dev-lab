@@ -3,9 +3,10 @@
 ## 현재
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
-- 단계: O0-2. 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행) (Java)
-- 상태: 완료
-- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O1-1`(왜 단순 문자열 대신 전역 ID와 값 타입이 필요할까? — Apache Jena 도입)을 시작한다.
+- 단계: O1-1. Apache Jena 첫 걸음과 전역 ID(IRI)
+- 상태: 진행 중
+- 현재 스텝: 스텝 1 / 3 (`Model` · `Resource` · `Property`로 개체 간 문장 2개 추가 및 출력 — 코드 작성 대기)
+- 다음 액션: 학습자가 `java-lab/src/main/java/com/shopops/ontology/lessons/O11JenaAndGlobalId.java`의 `run()`에 스텝 1 코드를 작성·실행하면 출력을 확인하고 스텝 2(중복 방지 · 1홉 조회)로 넘어간다.
 
 ## 커리큘럼 조정 기록
 
@@ -13,12 +14,13 @@
 - 2026-12-08 (2차): Python 최소 문법 복습 3소단원(`O0-1`~`O0-3`)을 앞단에 배치해 컬렉션·comprehension 기초를 먼저 점검했다.
 - 2026-12-10 (3차): 가장 익숙한 **Java 17 (`java-lab/`, Maven + Apache Jena)**로 온톨로지 핵심 개념(`O0-1`~`O4-3`, 16소단원)을 **1단원부터 처음부터 직접 코딩**하며 언어 장벽 없이 체화하고, Java 구간이 끝난 뒤 **`O5-1`(Python 전환 브릿지)부터 Python으로 이어 붙여** OntoBricks·FastMCP(`O5`~`O6`, 9소단원)까지 완성하는 **총 7단계 25소단원** 구조로 깔끔하게 재정비했다. (기존 Python 워밍업 파일은 정리하고 1단원부터 새 출발)
 - 2026-12-10 (환경 정비): `O1-1` 착수 전에 `CURRICULUM.md` O1~O4 세부 설명에 남아 있던 Python(`rdflib`·`owlrl`·`pyshacl`) 표기를 Apache Jena 기준(`Model`·`Resource`·`Literal`·`XSDDatatype`·ARQ·`InfModel`·Jena SHACL·`Dataset`)으로 맞췄다. 전역 Maven 없이 Ubuntu·Windows 양쪽에서 돌도록 Maven Wrapper(`mvnw`/`mvnw.cmd`, Maven 3.9.16)와 `scripts/setup.ps1`, `.gitattributes`(줄바꿈 규칙)를 추가하고, `pom.xml`에 Apache Jena `5.6.0`(JDK 17 호환)을 등록했다. 통합 검증 스크립트는 Java 테스트를 건너뛰지 않고 반드시 실행한다.
+- 2026-12-10 (4차 — 전수검사 및 미세 스텝 분할): `O1-1` 시작 시 새 라이브러리(Apache Jena) API와 개념(IRI·Literal·XSD·언어 태그)이 한 단원에 과밀하게 몰리는 문제를 발견해 커리큘럼 전체(`O1`~`O6`)를 전수검사했다. 새 문법·API가 몰린 6개 단원을 각각 2개로 분리해 **총 7단계 31소단원**(Java 핵심 21 + Python/OntoBricks/AX 10)으로 조정했다(`O1` 3→6, `O2` 4→5, `O3` 4→5, `O5` 5→6). 또한 `AGENTS.md`에 **한 턴당 새 API·문법 2~3개 제한**과 **1:1 대응표 우선** 규칙을 추가하고, `CURRICULUM.md`의 모든 미완료 소단원(`O1-1`~`O6-4`)에 **`스텝 분해`(3~4개 미세 스텝)**를 명시해 어느 머신·세션에서 이어받아도 차근차근 진행할 수 있게 했다. (`O0-1`~`O0-2` 완료 기록은 그대로 유지)
 
 ## 체크포인트 지도
 
-- **O0~O1 (Java)**: 온톨로지 첫 만남 & 표준 그래프(RDF · 전역 ID · Turtle · SPARQL)
+- **O0~O1 (Java)**: 온톨로지 첫 만남 & 표준 그래프(RDF · 전역 ID · Literal · Turtle · Blank Node · SPARQL)
 - **O2~O3 (Java)**: 설계도·추론·품질 검사(OWL · OWA/CWA · OWL 2 RL · 규칙 · SHACL)
-- **O4~O5 (Java → Python)**: R2RML (Java) → Python 전환 브릿지 & OntoBricks Context Factory (Python)
+- **O4~O5 (Java → Python)**: R2RML (Java) → 표준 Python·`rdflib` 전환 브릿지 & OntoBricks Context Factory (Python)
 - **O6 (Python)**: AX 에이전트 · MCP · API 통합
 
 ## 소단원 진도표
@@ -27,26 +29,32 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **O0-1** | 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 (Java) | 익숙한 주문 JSON과 SQL 테이블을 Java `Triple` 3요소 문장(주어-관계-목적어)으로 바꿔 비교 | - | 완료 | `O01JsonVsTriple.java` · `O01JsonVsTripleTest.java` · `check.ps1` 통과 |
 | **O0-2** | 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행) (Java) | Java 클래스·DB 스키마와 데이터 행의 분리를 온톨로지(TBox/ABox)로 연결 | O0-1 | 완료 | `O02SchemaVsData.java` · `O02SchemaVsDataTest.java` · `check.ps1` 통과 |
-| **O1-1** | 왜 단순 문자열 대신 "전역 ID"와 "값 타입"이 필요할까? | 이름 충돌과 숫자/문자 혼동을 본 뒤 Apache Jena의 IRI(`Resource`)와 `Literal`로 해결 | O0-2 | 대기 | - |
-| **O1-2** | 같은 그래프를 파일로 저장하기: Turtle과 익명 노드 | JSON처럼 읽기 쉬운 Turtle 포맷 관찰과 Blank Node(익명 노드) 함정 체험 | O1-1 | 대기 | - |
-| **O1-3** | SQL JOIN과 비교하며 배우는 그래프 질의(SPARQL) | 1홉 패턴 조회 → 누락 방지 `OPTIONAL` → 다중 홉 경로 `+` 비교 | O1-2 | 대기 | - |
-| **O2-1** | Java/TS 상속과 다른 "다중 분류" 계층 | 한 개체가 동시에 `VIP고객`이자 `기업고객`이 되는 계층을 TBox 파일로 분리 | O1-3 | 대기 | - |
-| **O2-2** | 검증이 아니라 추론: `domain`과 `range`의 반전 | DB 제약조건처럼 보이지만 실제로는 타입을 자동 추론하는 `domain`/`range` 재현 | O2-1 | 대기 | - |
-| **O2-3** | 없으면 틀린 것(DB) vs 아직 모르는 것(온톨로지) | 닫힌 세계(CWA)와 열린 세계(OWA) 차이를 주문·담당자 예제로 비교 | O2-2 | 대기 | - |
-| **O2-4** | 코드 없이 관계를 넓히는 4가지 OWL 규칙 | 전이(`Transitive`), 역관계(`Inverse`), 배타(`Disjoint`), 단일값(`Functional`) | O2-3 | 대기 | - |
-| **O3-1** | 추론기 돌려보기: 내가 넣은 사실 vs 추론된 사실 | OWL 추론기로 자동 추론된 새 사실(diff)을 눈으로 확인하고 원본과 분리 저장 | O2-4 | 대기 | - |
-| **O3-2** | 프롬프트 대신 결정론적 비즈니스 규칙(SWRL 스타일) | VIP 주문 위험 판정·팀 알림 규칙을 프롬프트 대신 재현 가능한 규칙으로 분리 | O3-1 | 대기 | - |
-| **O3-3** | 진짜 데이터 검증기 SHACL | DB `NOT NULL`/체크 제약처럼 필수 속성·값 범위를 Shape로 검사하고 리포트 해석 | O3-2 | 대기 | - |
-| **O3-4** | 추론이 망가지는 3가지 사고와 안전장치 | 순환 의존·추론 폭발·모순 공리를 재현하고 예산·순환·모순 차단기 구현 | O3-3 | 대기 | - |
-| **O4-1** | SQL 테이블을 그래프로 바꾸는 설계서: R2RML 읽기 | `orders`/`services` 테이블 컬럼이 그래프 문장으로 바뀌는 R2RML 구조 해석 | O3-4 | 대기 | - |
-| **O4-2** | SQLite 테이블 → RDF 자동 변환 파이프라인 | 테이블 행을 결정론적 IRI로 변환하고 공백·특수문자·NULL 안전 처리 | O4-1 | 대기 | - |
-| **O4-3** | 데이터가 수정·삭제될 때: 낡은 사실 정리와 증분 갱신 | 단순 추가 시 남는 유령 데이터를 named graph 단위 교체로 멱등 복구 | O4-2 | 대기 | - |
-| **O5-1** | Java 온톨로지 개념을 Python으로 옮기기 (Python 전환 브릿지) | Java로 체화한 `record`·`Set`·Jena·SQLite 패턴을 Python(`dataclass`·`json`·`sqlite3`·`rdflib`)으로 옮기기 | O4-3 | 대기 | - |
-| **O5-2** | OntoBricks 전체 그림: 4단계 Context Factory | Design(OWL) → Map(R2RML) → Reason/Validate → Serve 4단계 한 번에 조립 | O5-1 | 대기 | - |
-| **O5-3** | Unity Catalog · SQL Warehouse · Lakebase 역할 나누기 | 메타데이터·연산·그래프/감사 저장소 경계를 로컬 SQLite 어댑터로 모델링 | O5-2 | 대기 | - |
-| **O5-4** | AI가 초안을 만들고 사람이 승인하는 거버넌스 & GitOps | 스키마 기반 LLM 초안 생성 → 자동 SHACL/diff 검증 → 승인 커밋 루프 구현 | O5-3 | 대기 | - |
-| **O5-5** | 로컬 에뮬레이션과 Databricks App/DABs 배포·드리프트 복구 | 번들 설정 검증, Git 정본 vs 라이브 저장소 드리프트 감지 및 재동기화 | O5-4 | 대기 | - |
-| **O6-1** | AI 에이전트가 그래프를 읽는 창구: OntoBricks 스타일 MCP 도구 | 도메인 탐색·영향도 순회·SHACL 점검(`check_entity_shacl_facets`) 도구화 | O5-5 | 대기 | - |
+| **O1-1** | Apache Jena 첫 걸음과 전역 ID(IRI) | `O0`의 `Set<Triple>`을 Jena `Model`·`Resource`·`Property`로 옮기고 네임스페이스 오타 연결 끊김 복구 | O0-2 | 진행 중 | - |
+| **O1-2** | 개체(`Resource`)와 값(`Literal` · 데이터 타입) 구분하기 | XSD 정수·언어 태그 `Literal`을 붙이고, 숫자 `1` vs 문자 `"1"` 중복과 주어 불가 경계 확인 | O1-1 | 대기 | - |
+| **O1-3** | 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱) | Turtle 문법(`@prefix`, `;`, `.`)을 읽고 쓰며 `RDFDataMgr`·`RDFParser`·`isIsomorphicWith` 왕복 검증 | O1-2 | 대기 | - |
+| **O1-4** | 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID | 익명 노드 저장·재로드 시 내부 ID 변경으로 참조가 끊기는 현상을 체험하고 결정론적 IRI로 복구 | O1-3 | 대기 | - |
+| **O1-5** | SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본) | Jena ARQ `QueryExecution`으로 `PREFIX`·`SELECT`·1~2홉 기본 패턴 조회와 변수 오타 실패 확인 | O1-4 | 대기 | - |
+| **O1-6** | 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`) | `LEFT JOIN`에 해당하는 `OPTIONAL`과 재귀 CTE를 대체하는 경로 연산자 `+`로 다중 홉 탐색 | O1-5 | 대기 | - |
+| **O2-1** | Java/TS 상속과 다른 "다중 분류" 계층 | 한 개체가 동시에 `VIP고객`이자 `기업고객`이 되는 계층을 TBox/ABox `.ttl` 파일로 분리 | O1-6 | 대기 | - |
+| **O2-2** | 검증이 아니라 추론: `domain`과 `range`의 반전 | DB 제약조건처럼 보이지만 실제로는 타입을 자동 추론하는 `domain`/`range`를 `RDFSModel`로 재현 | O2-1 | 대기 | - |
+| **O2-3** | 없으면 틀린 것(DB/CWA) vs 아직 모르는 것(온톨로지/OWA) | 닫힌 세계(CWA)와 열린 세계(OWA) 차이를 담당 팀 미기재 서비스 예제로 비교 | O2-2 | 대기 | - |
+| **O2-4** | 관계를 자동으로 늘려주는 OWL 규칙 (`Transitive` · `Inverse`) | 전이(`TransitiveProperty`)와 역관계(`inverseOf`)로 코드 없이 다중 홉·역방향 관계 확장 | O2-3 | 대기 | - |
+| **O2-5** | 논리 충돌을 선언하는 OWL 규칙 (`Disjoint` · `Functional`) | 배타 클래스(`disjointWith`)와 단일값(`FunctionalProperty`)으로 논리 모순 재현·복구 | O2-4 | 대기 | - |
+| **O3-1** | 추론기 돌려보기: 내가 넣은 사실 vs 추론된 사실 | Jena OWL 추론기로 자동 추론된 새 사실(diff)을 눈으로 확인하고 원본과 분리 저장 | O2-5 | 대기 | - |
+| **O3-2** | 프롬프트 대신 결정론적 비즈니스 규칙 (`SPARQL CONSTRUCT` · 결정 테이블) | VIP 주문 위험 판정·팀 알림 규칙을 프롬프트 대신 재현 가능한 규칙과 발화 근거로 분리 | O3-1 | 대기 | - |
+| **O3-3** | SHACL 첫 걸음: 필수 값(`minCount`)과 타입 검사하기 | `sh:NodeShape`·`sh:minCount`·`sh:datatype`으로 닫힌 세계 품질 규칙을 작성하고 리포트 해석 | O3-2 | 대기 | - |
+| **O3-4** | 추론과 SHACL의 결합 순서 & 값 범위 제약 | `sh:class`·값 범위 제약 추가 및 "추론 전 검증 오탐"을 "추론 → 검증" 순서로 복구 | O3-3 | 대기 | - |
+| **O3-5** | 추론이 망가지는 3가지 사고와 안전장치 | 순환 의존·추론 폭발·배타 모순을 재현하고 예산·순환·모순 차단기 구현 | O3-4 | 대기 | - |
+| **O4-1** | SQL 테이블을 그래프로 바꾸는 설계서: R2RML 읽기 | `orders`/`services` 테이블 컬럼이 그래프 문장으로 바뀌는 R2RML 구조 해석 및 외래 키 IRI 연결 | O3-5 | 대기 | - |
+| **O4-2** | SQLite 테이블 → RDF 자동 변환 파이프라인 | JDBC SQLite 행을 결정론적 IRI로 변환하고 공백·특수문자·NULL 안전 처리 후 SHACL 통과 | O4-1 | 대기 | - |
+| **O4-3** | 데이터가 수정·삭제될 때: 낡은 사실 정리와 증분 갱신 | 단순 추가 시 남는 유령 데이터를 Jena `Dataset` named graph 단위 교체로 멱등 복구 | O4-2 | 대기 | - |
+| **O5-1** | Java 온톨로지 코어를 표준 Python으로 옮기기 (문법 브릿지) | Java로 체화한 `record`·`Set`·`Map`·JDBC 패턴을 표준 Python(`dataclass`·`set`·`json`·`sqlite3`)으로 전환 | O4-3 | 대기 | - |
+| **O5-2** | Apache Jena 개념을 Python `rdflib`·`owlrl`·`pyshacl`로 연결하기 | 이미 아는 Jena `Model`·`InfModel`·`ShaclValidator`를 Python 온톨로지 3종 라이브러리에 1:1 매핑 | O5-1 | 대기 | - |
+| **O5-3** | OntoBricks 전체 그림: 4단계 Context Factory | Design(OWL) → Map(R2RML) → Reason/Validate → Serve 4단계 한 번에 조립 및 fail-closed 차단 | O5-2 | 대기 | - |
+| **O5-4** | Unity Catalog · SQL Warehouse · Lakebase 역할 나누기 | 메타데이터·연산·그래프/감사 저장소 경계를 로컬 SQLite 어댑터와 빌드 롤백으로 모델링 | O5-3 | 대기 | - |
+| **O5-5** | AI가 초안을 만들고 사람이 승인하는 거버넌스 & GitOps | 스키마 기반 LLM 초안 생성 → 자동 SHACL/diff 검증 → 승인 커밋 루프 구현 | O5-4 | 대기 | - |
+| **O5-6** | 로컬 에뮬레이션과 Databricks App/DABs 배포·드리프트 복구 | 번들 설정 검증, Git 정본 vs 라이브 저장소 드리프트 감지 및 재동기화 | O5-5 | 대기 | - |
+| **O6-1** | AI 에이전트가 그래프를 읽는 창구: OntoBricks 스타일 MCP 도구 | 도메인 탐색·영향도 순회·SHACL 점검(`check_entity_shacl_facets`) 도구화 | O5-6 | 대기 | - |
 | **O6-2** | REST/GraphQL과 MCP가 같은 온톨로지 코어를 공유하기 | FastAPI와 FastMCP 어댑터가 중복 없이 동일한 `SemanticService` 호출 | O6-1 | 대기 | - |
 | **O6-3** | 일반 문서 검색(Vector RAG) vs 온톨로지 근거 답변 | 다중 홉 질문 비교, 출처(provenance) 인용 강제와 근거 부족 시 기권(abstention) | O6-2 | 대기 | - |
 | **O6-4** | 프롬프트 인젝션 방어·권한 경계·Golden 평가 게이트 | 쓰기 권한 분리, 인젝션 차단, Golden 질의 회귀 테스트로 운영 게이트 완성 | O6-3 | 대기 | - |
@@ -67,21 +75,42 @@
 - 실패와 복구: (1) 1단계 스트림 조회에서 부모 타입만 남고 직접 타입이 빠진 문제 → `Deque` 기반 BFS(`findAllTypes`)로 직접 타입과 모든 상위 타입을 함께 추론하도록 개선, (2) `tbox`와 `abox`를 한 `HashSet`에 섞고 `.clear()` 호출 시 설계도까지 삭제되어 추론이 깨진 문제 → `OntologyStore`에서 `Set.copyOf(tbox)`(불변)와 `new HashSet<>(abox)`(가변)로 분리 복구.
 - 배운 점: TBox(Terminological Box, 개념·관계 설계도)와 ABox(Assertional Box, 실제 데이터)는 둘 다 Triple로 표현되지만 수명 주기가 다르다. TBox는 불변 설계도로 보호하고 ABox만 교체 가능하게 분리해야 데이터 재적재 시 추론 규칙이 손상되지 않는다.
 
-### O1-1. 왜 단순 문자열 대신 "전역 ID"와 "값 타입"이 필요할까?
+### O1-1. Apache Jena 첫 걸음과 전역 ID(IRI)
+
+- 계획: `O0`의 `Set<Triple>`을 Apache Jena `Model`·`Resource`·`Property`로 1:1 옮겨 개체 간 연결(스텝 1) → 집합 중복 방지·1홉 조회(스텝 2) → 네임스페이스 오타 연결 끊김 재현 및 상수/`setNsPrefix` 복구 + JUnit 테스트(스텝 3) 순서로 진행한다.
+- 관찰 증거:
+- 실패와 복구:
+- 배운 점:
+
+### O1-2. 개체(`Resource`)와 값(`Literal` · 데이터 타입) 구분하기
 
 - 계획:
 - 관찰 증거:
 - 실패와 복구:
 - 배운 점:
 
-### O1-2. 같은 그래프를 파일로 저장하기: Turtle과 익명 노드
+### O1-3. 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱)
 
 - 계획:
 - 관찰 증거:
 - 실패와 복구:
 - 배운 점:
 
-### O1-3. SQL JOIN과 비교하며 배우는 그래프 질의(SPARQL)
+### O1-4. 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID
+
+- 계획:
+- 관찰 증거:
+- 실패와 복구:
+- 배운 점:
+
+### O1-5. SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본)
+
+- 계획:
+- 관찰 증거:
+- 실패와 복구:
+- 배운 점:
+
+### O1-6. 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`)
 
 - 계획:
 - 관찰 증거:
@@ -102,14 +131,21 @@
 - 실패와 복구:
 - 배운 점:
 
-### O2-3. 없으면 틀린 것(DB) vs 아직 모르는 것(온톨로지)
+### O2-3. 없으면 틀린 것(DB/CWA) vs 아직 모르는 것(온톨로지/OWA)
 
 - 계획:
 - 관찰 증거:
 - 실패와 복구:
 - 배운 점:
 
-### O2-4. 코드 없이 관계를 넓히는 4가지 OWL 규칙
+### O2-4. 관계를 자동으로 늘려주는 OWL 규칙 (`Transitive` · `Inverse`)
+
+- 계획:
+- 관찰 증거:
+- 실패와 복구:
+- 배운 점:
+
+### O2-5. 논리 충돌을 선언하는 OWL 규칙 (`Disjoint` · `Functional`)
 
 - 계획:
 - 관찰 증거:
@@ -123,21 +159,28 @@
 - 실패와 복구:
 - 배운 점:
 
-### O3-2. 프롬프트 대신 결정론적 비즈니스 규칙(SWRL 스타일)
+### O3-2. 프롬프트 대신 결정론적 비즈니스 규칙 (`SPARQL CONSTRUCT` · 결정 테이블)
 
 - 계획:
 - 관찰 증거:
 - 실패와 복구:
 - 배운 점:
 
-### O3-3. 진짜 데이터 검증기 SHACL
+### O3-3. SHACL 첫 걸음: 필수 값(`minCount`)과 타입 검사하기
 
 - 계획:
 - 관찰 증거:
 - 실패와 복구:
 - 배운 점:
 
-### O3-4. 추론이 망가지는 3가지 사고와 안전장치
+### O3-4. 추론과 SHACL의 결합 순서 & 값 범위 제약
+
+- 계획:
+- 관찰 증거:
+- 실패와 복구:
+- 배운 점:
+
+### O3-5. 추론이 망가지는 3가지 사고와 안전장치
 
 - 계획:
 - 관찰 증거:
@@ -165,35 +208,42 @@
 - 실패와 복구:
 - 배운 점:
 
-### O5-1. Java 온톨로지 개념을 Python으로 옮기기 (Python 전환 브릿지)
+### O5-1. Java 온톨로지 코어를 표준 Python으로 옮기기 (문법 브릿지)
 
 - 계획:
 - 관찰 증거:
 - 실패와 복구:
 - 배운 점:
 
-### O5-2. OntoBricks 전체 그림: 4단계 Context Factory
+### O5-2. Apache Jena 개념을 Python `rdflib`·`owlrl`·`pyshacl`로 연결하기
 
 - 계획:
 - 관찰 증거:
 - 실패와 복구:
 - 배운 점:
 
-### O5-3. Unity Catalog · SQL Warehouse · Lakebase 역할 나누기
+### O5-3. OntoBricks 전체 그림: 4단계 Context Factory
 
 - 계획:
 - 관찰 증거:
 - 실패와 복구:
 - 배운 점:
 
-### O5-4. AI가 초안을 만들고 사람이 승인하는 거버넌스 & GitOps
+### O5-4. Unity Catalog · SQL Warehouse · Lakebase 역할 나누기
 
 - 계획:
 - 관찰 증거:
 - 실패와 복구:
 - 배운 점:
 
-### O5-5. 로컬 에뮬레이션과 Databricks App/DABs 배포·드리프트 복구
+### O5-5. AI가 초안을 만들고 사람이 승인하는 거버넌스 & GitOps
+
+- 계획:
+- 관찰 증거:
+- 실패와 복구:
+- 배운 점:
+
+### O5-6. 로컬 에뮬레이션과 Databricks App/DABs 배포·드리프트 복구
 
 - 계획:
 - 관찰 증거:
@@ -230,4 +280,4 @@
 
 ## 진행 규칙
 
-한 번에 한 소단원만 진행한다. 소단원을 완료하면 관찰 증거와 실패·복구 기록을 남기고 `./scripts/check.sh`(또는 `./scripts/check.ps1`)를 통과한 뒤 역할별로 잘게 쪼개 커밋·푸시한다. 사용자가 `넘어가자`고 요청하기 전에는 다음 단원을 시작하지 않는다.
+한 번에 한 소단원, 그 안에서도 `CURRICULUM.md`의 `스텝 분해`에 따라 한 턴에 1개 스텝씩 진행한다. 소단원을 완료하면 관찰 증거와 실패·복구 기록을 남기고 `./scripts/check.sh`(또는 `./scripts/check.ps1`)를 통과한 뒤 역할별로 잘게 쪼개 커밋·푸시한다. 사용자가 `넘어가자`고 요청하기 전에는 다음 단원을 시작하지 않는다.

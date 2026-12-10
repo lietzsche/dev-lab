@@ -91,7 +91,7 @@ dev-lab/
 │   └── check.ps1            # Windows PowerShell용 통합 검증
 ├── AGENTS.md                # "아는 것 → 모르는 것" AI 페어 학습 규칙
 ├── PYTHON_CHEATSHEET.md     # O5 Python 전환 시 참고할 최소 문법 치트시트
-├── CURRICULUM.md            # 7단계 25소단원 커리큘럼 (O0~O6)
+├── CURRICULUM.md            # 7단계 31소단원 커리큘럼 (O0~O6, 미세 스텝 분해 포함)
 ├── PROGRESS.md              # 현재 학습 위치와 관찰 증거
 ├── STUDY_ROADMAP.md         # 저장소 전체 과목 로드맵
 └── pyproject.toml           # 패키지 및 단계별 optional dependency 정의
