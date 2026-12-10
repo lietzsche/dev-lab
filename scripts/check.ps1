@@ -60,10 +60,10 @@ try {
 
     $validStateCount = @(
         $progressLines |
-            Where-Object { $_ -match '^\| \*\*O[0-9]-[0-9]\*\* \|.*\| (대기|진행 중|완료) \|.*\|$' }
+            Where-Object { $_ -match '^\| \*\*O[0-9]-[0-9]\*\* \|.*\| (\uB300\uAE30|\uC9C4\uD589 \uC911|\uC644\uB8CC) \|.*\|$' }
     ).Count
     $inProgressCount = @(
-        $progressLines | Where-Object { $_ -like '*| 진행 중 |*' }
+        $progressLines | Where-Object { $_ -match '\| \uC9C4\uD589 \uC911 \|' }
     ).Count
     if ($validStateCount -ne 25 -or $inProgressCount -gt 1) {
         throw "진도 상태가 유효하지 않거나 진행 중인 단원이 둘 이상입니다."
