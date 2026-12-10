@@ -22,6 +22,6 @@ class SmokeTest {
         }
 
         String output = buffer.toString(StandardCharsets.UTF_8);
-        assertTrue(output.contains("O0-1 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 시작"));
+        assertTrue(output.contains("O0-2 설계도(TBox) vs 실제 데이터(ABox) 시작"));
     }
 }
