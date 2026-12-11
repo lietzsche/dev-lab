@@ -4,9 +4,9 @@
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-1. Apache Jena 첫 걸음과 전역 ID(IRI)
-- 상태: 진행 중
-- 현재 스텝: 스텝 3 / 3 (네임스페이스 오타 연결 끊김 실패 재현 → 공통 상수 `NS` + `setNsPrefix` 복구 + JUnit 테스트)
-- 다음 액션: 학습자가 `O11JenaAndGlobalId.java`에 스텝 3(네임스페이스 오타 연결 끊김 실패·복구)을 작성·실행하면 JUnit 테스트 작성 및 `check.ps1` 검증 후 `O1-1`을 완료한다.
+- 상태: 완료
+- 현재 스텝: 완료 (3 / 3)
+- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O1-2`(개체 `Resource`와 값 `Literal` · 데이터 타입 구분하기)를 시작한다.
 
 ## 커리큘럼 조정 기록
 
@@ -29,7 +29,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **O0-1** | 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 (Java) | 익숙한 주문 JSON과 SQL 테이블을 Java `Triple` 3요소 문장(주어-관계-목적어)으로 바꿔 비교 | - | 완료 | `O01JsonVsTriple.java` · `O01JsonVsTripleTest.java` · `check.ps1` 통과 |
 | **O0-2** | 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행) (Java) | Java 클래스·DB 스키마와 데이터 행의 분리를 온톨로지(TBox/ABox)로 연결 | O0-1 | 완료 | `O02SchemaVsData.java` · `O02SchemaVsDataTest.java` · `check.ps1` 통과 |
-| **O1-1** | Apache Jena 첫 걸음과 전역 ID(IRI) | `O0`의 `Set<Triple>`을 Jena `Model`·`Resource`·`Property`로 옮기고 네임스페이스 오타 연결 끊김 복구 | O0-2 | 진행 중 | - |
+| **O1-1** | Apache Jena 첫 걸음과 전역 ID(IRI) | `O0`의 `Set<Triple>`을 Jena `Model`·`Resource`·`Property`로 옮기고 네임스페이스 오타 연결 끊김 복구 | O0-2 | 완료 | `O11JenaAndGlobalId.java` · `O11JenaAndGlobalIdTest.java` · `check.ps1` 통과 |
 | **O1-2** | 개체(`Resource`)와 값(`Literal` · 데이터 타입) 구분하기 | XSD 정수·언어 태그 `Literal`을 붙이고, 숫자 `1` vs 문자 `"1"` 중복과 주어 불가 경계 확인 | O1-1 | 대기 | - |
 | **O1-3** | 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱) | Turtle 문법(`@prefix`, `;`, `.`)을 읽고 쓰며 `RDFDataMgr`·`RDFParser`·`isIsomorphicWith` 왕복 검증 | O1-2 | 대기 | - |
 | **O1-4** | 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID | 익명 노드 저장·재로드 시 내부 ID 변경으로 참조가 끊기는 현상을 체험하고 결정론적 IRI로 복구 | O1-3 | 대기 | - |
@@ -78,9 +78,9 @@
 ### O1-1. Apache Jena 첫 걸음과 전역 ID(IRI)
 
 - 계획: `O0`의 `Set<Triple>`을 Apache Jena `Model`·`Resource`·`Property`로 1:1 옮겨 개체 간 연결(스텝 1) → 집합 중복 방지·1홉 조회(스텝 2) → 네임스페이스 오타 연결 끊김 재현 및 상수/`setNsPrefix` 복구 + JUnit 테스트(스텝 3) 순서로 진행한다.
-- 관찰 증거:
-- 실패와 복구:
-- 배운 점:
+- 관찰 증거: `Main` 실행으로 `model.size() == 2`(중복 `addProperty` 재호출 후에도 유지), `listStatements(subject, property, (RDFNode) null)` 1홉 조회, `brokenCase: []` vs `goodCase: [shop:team/payment-team]`을 확인하고 `O11JenaAndGlobalIdTest` 및 `scripts/check.ps1` 통과.
+- 실패와 복구: 네임스페이스에서 `#` 대신 `/` 오타(`...ns/service/payment-api`)를 넣었을 때 Jena는 예외를 내지 않고 별도 노드로 저장해 2홉 연결이 끊김(`[]`) → 공통 상수 `NS`로 IRI를 통일하고 `model.setNsPrefix("shop", NS)` + `model.shortForm(...)`으로 가독성 있는 `[shop:team/payment-team]` 출력으로 복구.
+- 배운 점: Jena `Model`은 `O0`의 `Set<Triple>`과 동일한 집합 성질을 가지며, `Resource`·`Property`는 Java 패키지명처럼 네임스페이스(NS)를 붙인 전역 ID(IRI)로 충돌을 막는다. `setNsPrefix`는 저장 데이터를 바꾸는 것이 아니라 `shortForm`·Turtle 직렬화 등 사람이 읽을 때 쓰는 출력용 치환 별명이며, 연결 무결성을 지키려면 공통 `NS` 상수로 주소를 통일해야 한다.
 
 ### O1-2. 개체(`Resource`)와 값(`Literal` · 데이터 타입) 구분하기
 
