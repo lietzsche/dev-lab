@@ -5,8 +5,8 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-1. Apache Jena 첫 걸음과 전역 ID(IRI)
 - 상태: 진행 중
-- 현재 스텝: 스텝 2 / 3 (집합 중복 방지 확인 및 `listStatements(주어, 관계, null)` 1홉 조회 — 코드 작성 대기)
-- 다음 액션: 학습자가 `java-lab/src/main/java/com/shopops/ontology/lessons/O11JenaAndGlobalId.java`에 스텝 2(중복 추가 확인 + 1홉 조회)를 작성·실행하면 확인 후 스텝 3(네임스페이스 오타 실패·복구 + JUnit 테스트)으로 넘어간다.
+- 현재 스텝: 스텝 3 / 3 (네임스페이스 오타 연결 끊김 실패 재현 → 공통 상수 `NS` + `setNsPrefix` 복구 + JUnit 테스트)
+- 다음 액션: 학습자가 `O11JenaAndGlobalId.java`에 스텝 3(네임스페이스 오타 연결 끊김 실패·복구)을 작성·실행하면 JUnit 테스트 작성 및 `check.ps1` 검증 후 `O1-1`을 완료한다.
 
 ## 커리큘럼 조정 기록
 
