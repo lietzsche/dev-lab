@@ -22,6 +22,6 @@ class SmokeTest {
         }
 
         String output = buffer.toString(StandardCharsets.UTF_8);
-        assertTrue(output.contains("O1-1 Apache Jena 첫 걸음과 전역 ID(IRI) 시작"));
+        assertTrue(output.contains("O1-2 개체(Resource)와 값(Literal) 구분하기 시작"));
     }
 }
