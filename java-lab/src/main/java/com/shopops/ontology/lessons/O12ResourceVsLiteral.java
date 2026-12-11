@@ -5,6 +5,7 @@ import org.apache.jena.rdf.model.Literal;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.Resource;
 
 /**
@@ -38,5 +39,15 @@ public final class O12ResourceVsLiteral {
 
         System.out.println("model size: " + model.size());
         model.listStatements().forEachRemaining(System.out::println);
+
+        model.listStatements().forEachRemaining(stat -> {
+            RDFNode node = stat.getObject();
+            if(node.isURIResource()) {
+                System.out.println("[개체] " + model.shortForm(node.asResource().getURI()));
+            } else if (node.isLiteral()) {
+                Literal literal = node.asLiteral();
+                System.out.println("[값] " + literal.getLexicalForm() + " (lang=" + literal.getLanguage() + ", type=" + literal.getDatatypeURI() + ")");
+            }
+        });
     }
 }
