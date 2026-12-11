@@ -4,9 +4,9 @@
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-2. 개체(`Resource`)와 값(`Literal` · 데이터 타입) 구분하기
-- 상태: 진행 중
-- 현재 스텝: 스텝 3 / 3 (스텝 2 완료 — 숫자 `1` vs 문자 `"1"` 중복 실패·복구 & `Literal` 주어 불가 JUnit 테스트)
-- 다음 액션: 타입 불일치 중복 실패를 재현·복구하고, `O12ResourceVsLiteralTest.java`에서 개체·값 구분, 타입 통일, `Literal` 주어 불가 경계를 JUnit 5로 검증한다.
+- 상태: 완료
+- 현재 스텝: 완료 (3 / 3)
+- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O1-3`(그래프를 텍스트로 읽고 쓰기 — Turtle 직렬화 & 왕복 파싱)을 시작한다.
 
 ## 커리큘럼 조정 기록
 
@@ -30,7 +30,7 @@
 | **O0-1** | 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 (Java) | 익숙한 주문 JSON과 SQL 테이블을 Java `Triple` 3요소 문장(주어-관계-목적어)으로 바꿔 비교 | - | 완료 | `O01JsonVsTriple.java` · `O01JsonVsTripleTest.java` · `check.ps1` 통과 |
 | **O0-2** | 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행) (Java) | Java 클래스·DB 스키마와 데이터 행의 분리를 온톨로지(TBox/ABox)로 연결 | O0-1 | 완료 | `O02SchemaVsData.java` · `O02SchemaVsDataTest.java` · `check.ps1` 통과 |
 | **O1-1** | Apache Jena 첫 걸음과 전역 ID(IRI) | `O0`의 `Set<Triple>`을 Jena `Model`·`Resource`·`Property`로 옮기고 네임스페이스 오타 연결 끊김 복구 | O0-2 | 완료 | `O11JenaAndGlobalId.java` · `O11JenaAndGlobalIdTest.java` · `check.ps1` 통과 |
-| **O1-2** | 개체(`Resource`)와 값(`Literal` · 데이터 타입) 구분하기 | XSD 정수·언어 태그 `Literal`을 붙이고, 숫자 `1` vs 문자 `"1"` 중복과 주어 불가 경계 확인 | O1-1 | 진행 중 | - |
+| **O1-2** | 개체(`Resource`)와 값(`Literal` · 데이터 타입) 구분하기 | XSD 정수·언어 태그 `Literal`을 붙이고, 숫자 `1` vs 문자 `"1"` 중복과 주어 불가 경계 확인 | O1-1 | 완료 | `O12ResourceVsLiteral.java` · `O12ResourceVsLiteralTest.java` · `check.ps1` 통과 |
 | **O1-3** | 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱) | Turtle 문법(`@prefix`, `;`, `.`)을 읽고 쓰며 `RDFDataMgr`·`RDFParser`·`isIsomorphicWith` 왕복 검증 | O1-2 | 대기 | - |
 | **O1-4** | 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID | 익명 노드 저장·재로드 시 내부 ID 변경으로 참조가 끊기는 현상을 체험하고 결정론적 IRI로 복구 | O1-3 | 대기 | - |
 | **O1-5** | SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본) | Jena ARQ `QueryExecution`으로 `PREFIX`·`SELECT`·1~2홉 기본 패턴 조회와 변수 오타 실패 확인 | O1-4 | 대기 | - |
@@ -84,10 +84,10 @@
 
 ### O1-2. 개체(`Resource`)와 값(`Literal` · 데이터 타입) 구분하기
 
-- 계획:
-- 관찰 증거:
-- 실패와 복구:
-- 배운 점:
+- 계획: `O1-1` 개체 그래프에 한국어 이름(`createLiteral("결제 API", "ko")`)과 정수 가격(`createTypedLiteral("50000", XSDDatatype.XSDinteger)`)을 붙이고(스텝 1) → `RDFNode`의 `isURIResource()` vs `isLiteral()`로 개체와 값을 코드로 구분한 뒤(스텝 2) → 정수 `"1"` vs 문자열 `"1"` 중복 실패 재현·타입 상수 통일 복구와 `Literal` 주어 불가 경계를 JUnit 5로 검증한다(스텝 3).
+- 관찰 증거: `Main` 실행으로 `"50000"^^xsd:integer`(`lang=`, `XMLSchema#integer`), `"결제 API"@ko`(`lang=ko`, `rdf:langString`), `[개체] shop:service/payment-api`, `[개체] shop:team/payment-team`, `fail tier size: 2`, `success tier size: 1`을 확인하고 `O12ResourceVsLiteralTest` 및 `scripts/check.ps1` 통과.
+- 실패와 복구: (1) 같은 `hasTier`에 정수 `"1"`(`XSDDatatype.XSDinteger`)과 문자열 `"1"`(`createLiteral("1")`)을 섞어 넣으면 서로 다른 노드로 취급돼 중복 저장(`fail tier size: 2`) → `TIER_DATATYPE` 상수와 `addTier` 헬퍼로 타입을 통일해 1개로 유지(`success tier size: 1`), (2) `cleanModel`용 리소스를 실수로 기존 `model.createResource(...)`로 만들어 `cleanModel.size()`가 `0`이 된 현상을 겪으며 `Resource`가 자신을 만든 `Model`에 소속됨을 확인하고 `cleanModel.createResource(...)`로 복구.
+- 배운 점: 개체(`Resource`, 전역 ID)는 문장의 주어와 목적어 모두 가능하지만 값(`Literal`, 언어 태그 또는 XSD 타입 포함)은 목적어만 가능하며 `asResource()` 변환 시 `ResourceRequiredException`으로 차단된다. 표기 문자열(lexical form)이 같더라도 데이터 타입이 다르면 다른 리터럴이므로 타입 상수로 일관성을 지켜야 중복을 막을 수 있다.
 
 ### O1-3. 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱)
 
