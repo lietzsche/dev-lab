@@ -5,8 +5,8 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-2. 개체(`Resource`)와 값(`Literal` · 데이터 타입) 구분하기
 - 상태: 진행 중
-- 현재 스텝: 스텝 2 / 3 (스텝 1 완료 — `RDFNode`의 `isURIResource()` vs `isLiteral()` 구분하기)
-- 다음 액션: `O12ResourceVsLiteral.run()`에서 `stmt.getObject()`(`RDFNode`)를 검사해 개체(Resource)와 값(Literal)을 분류·출력한다.
+- 현재 스텝: 스텝 3 / 3 (스텝 2 완료 — 숫자 `1` vs 문자 `"1"` 중복 실패·복구 & `Literal` 주어 불가 JUnit 테스트)
+- 다음 액션: 타입 불일치 중복 실패를 재현·복구하고, `O12ResourceVsLiteralTest.java`에서 개체·값 구분, 타입 통일, `Literal` 주어 불가 경계를 JUnit 5로 검증한다.
 
 ## 커리큘럼 조정 기록
 
