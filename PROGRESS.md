@@ -5,8 +5,8 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-2. 개체(`Resource`)와 값(`Literal` · 데이터 타입) 구분하기
 - 상태: 진행 중
-- 현재 스텝: 스텝 1 / 3 (진행 중 — 한국어 이름과 정수 가격 Literal 붙이고 출력하기)
-- 다음 액션: `O12ResourceVsLiteral.run()`에 `createLiteral`·`createTypedLiteral`을 사용해 개체와 값을 함께 넣고 실행 결과를 확인한다.
+- 현재 스텝: 스텝 2 / 3 (스텝 1 완료 — `RDFNode`의 `isURIResource()` vs `isLiteral()` 구분하기)
+- 다음 액션: `O12ResourceVsLiteral.run()`에서 `stmt.getObject()`(`RDFNode`)를 검사해 개체(Resource)와 값(Literal)을 분류·출력한다.
 
 ## 커리큘럼 조정 기록
 
