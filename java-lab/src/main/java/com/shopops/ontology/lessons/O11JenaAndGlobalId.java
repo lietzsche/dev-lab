@@ -3,6 +3,7 @@ package com.shopops.ontology.lessons;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.Resource;
 
 /**
@@ -26,5 +27,16 @@ public final class O11JenaAndGlobalId {
         paymentApi.addProperty(ownedBy, paymentTeam);
         System.out.println("model size: " + model.size());
         model.listStatements().forEachRemaining(System.out::println);
+
+        order101.addProperty(usesService, paymentApi);
+        System.out.println("after add old property model size: " + model.size());
+        model.listStatements(order101, usesService, (RDFNode) null)
+                                                            .toList().stream()
+                                                                        .map(s -> s.getObject())
+                                                                        .forEach(o -> System.out.println(o));
+        model.listStatements(paymentApi, ownedBy, (RDFNode) null)
+                                                            .toList().stream()
+                                                                        .map(s -> s.getObject())
+                                                                        .forEach(o -> System.out.println(o));
     }
 }
