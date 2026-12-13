@@ -3,10 +3,10 @@
 ## 현재
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
-- 단계: O1-2. 개체(`Resource`)와 값(`Literal` · 데이터 타입) 구분하기
-- 상태: 완료
-- 현재 스텝: 완료 (3 / 3)
-- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O1-3`(그래프를 텍스트로 읽고 쓰기 — Turtle 직렬화 & 왕복 파싱)을 시작한다.
+- 단계: O1-3. 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱)
+- 상태: 진행 중
+- 현재 스텝: 스텝 1 / 3 (진행 중 — 같은 그래프를 Turtle과 N-Triples로 출력해 비교하기)
+- 다음 액션: `O13TurtleSerialization.run()`에서 `RDFDataMgr.write`로 같은 `Model`을 `RDFFormat.TURTLE`과 `RDFFormat.NTRIPLES`로 출력하고 `@prefix`, `;`, `.` 표기를 비교한다.
 
 ## 커리큘럼 조정 기록
 
@@ -31,7 +31,7 @@
 | **O0-2** | 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행) (Java) | Java 클래스·DB 스키마와 데이터 행의 분리를 온톨로지(TBox/ABox)로 연결 | O0-1 | 완료 | `O02SchemaVsData.java` · `O02SchemaVsDataTest.java` · `check.ps1` 통과 |
 | **O1-1** | Apache Jena 첫 걸음과 전역 ID(IRI) | `O0`의 `Set<Triple>`을 Jena `Model`·`Resource`·`Property`로 옮기고 네임스페이스 오타 연결 끊김 복구 | O0-2 | 완료 | `O11JenaAndGlobalId.java` · `O11JenaAndGlobalIdTest.java` · `check.ps1` 통과 |
 | **O1-2** | 개체(`Resource`)와 값(`Literal` · 데이터 타입) 구분하기 | XSD 정수·언어 태그 `Literal`을 붙이고, 숫자 `1` vs 문자 `"1"` 중복과 주어 불가 경계 확인 | O1-1 | 완료 | `O12ResourceVsLiteral.java` · `O12ResourceVsLiteralTest.java` · `check.ps1` 통과 |
-| **O1-3** | 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱) | Turtle 문법(`@prefix`, `;`, `.`)을 읽고 쓰며 `RDFDataMgr`·`RDFParser`·`isIsomorphicWith` 왕복 검증 | O1-2 | 대기 | - |
+| **O1-3** | 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱) | Turtle 문법(`@prefix`, `;`, `.`)을 읽고 쓰며 `RDFDataMgr`·`RDFParser`·`isIsomorphicWith` 왕복 검증 | O1-2 | 진행 중 | - |
 | **O1-4** | 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID | 익명 노드 저장·재로드 시 내부 ID 변경으로 참조가 끊기는 현상을 체험하고 결정론적 IRI로 복구 | O1-3 | 대기 | - |
 | **O1-5** | SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본) | Jena ARQ `QueryExecution`으로 `PREFIX`·`SELECT`·1~2홉 기본 패턴 조회와 변수 오타 실패 확인 | O1-4 | 대기 | - |
 | **O1-6** | 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`) | `LEFT JOIN`에 해당하는 `OPTIONAL`과 재귀 CTE를 대체하는 경로 연산자 `+`로 다중 홉 탐색 | O1-5 | 대기 | - |
