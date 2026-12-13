@@ -5,8 +5,8 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-3. 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱)
 - 상태: 진행 중
-- 현재 스텝: 스텝 1 / 3 (진행 중 — 같은 그래프를 Turtle과 N-Triples로 출력해 비교하기)
-- 다음 액션: `O13TurtleSerialization.run()`에서 `RDFDataMgr.write`로 같은 `Model`을 `RDFFormat.TURTLE`과 `RDFFormat.NTRIPLES`로 출력하고 `@prefix`, `;`, `.` 표기를 비교한다.
+- 현재 스텝: 스텝 2 / 3 (진행 중 — Turtle 문자열을 다시 Model로 파싱해 동등성 검증하기)
+- 다음 액션: `O13TurtleSerialization.run()`에서 Turtle 문자열을 `RDFParser.fromString(ttl, Lang.TURTLE).parse(reloaded)`로 다시 읽고 `model.isIsomorphicWith(reloaded)`로 원본과 같은지 확인한다.
 
 ## 커리큘럼 조정 기록
 
