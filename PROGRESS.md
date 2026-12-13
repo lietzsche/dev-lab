@@ -5,8 +5,8 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-3. 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱)
 - 상태: 진행 중
-- 현재 스텝: 스텝 2 / 3 (진행 중 — Turtle 문자열을 다시 Model로 파싱해 동등성 검증하기)
-- 다음 액션: `O13TurtleSerialization.run()`에서 Turtle 문자열을 `RDFParser.fromString(ttl, Lang.TURTLE).parse(reloaded)`로 다시 읽고 `model.isIsomorphicWith(reloaded)`로 원본과 같은지 확인한다.
+- 현재 스텝: 스텝 3 / 3 (진행 중 — Turtle 문법 오류 RiotException 재현·복구 및 JUnit 5 테스트 작성)
+- 다음 액션: `@prefix` 누락이나 마침표(`.`) 빠뜨림으로 `RiotException`을 직접 재현·복구하고, `O13TurtleSerializationTest` 작성 및 `scripts/check.ps1` 통과로 `O1-3`을 마무리한다.
 
 ## 커리큘럼 조정 기록
 
