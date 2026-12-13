@@ -12,6 +12,7 @@ import org.apache.jena.riot.Lang;
 import org.apache.jena.riot.RDFDataMgr;
 import org.apache.jena.riot.RDFFormat;
 import org.apache.jena.riot.RDFParser;
+import org.apache.jena.riot.RiotException;
 
 /**
  * O1-3: 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱)
@@ -55,17 +56,41 @@ public final class O13TurtleSerialization {
         RDFDataMgr.write(turtuleOut, model, RDFFormat.TURTLE);
         String ttl = turtuleOut.toString(StandardCharsets.UTF_8);
 
-        Model reloaded = ModelFactory.createDefaultModel();
-        RDFParser.fromString(ttl, Lang.TURTLE).parse(reloaded);
+        Model tuetleReloaded = ModelFactory.createDefaultModel();
+        RDFParser.fromString(ttl, Lang.TURTLE).parse(tuetleReloaded);
 
-        boolean turtleSame = model.isIsomorphicWith(reloaded);
+        boolean turtleSame = model.isIsomorphicWith(tuetleReloaded);
         System.out.println("Turtle 왕복 동등성: " + turtleSame);
 
         ByteArrayOutputStream nTriplesOut = new ByteArrayOutputStream();
         RDFDataMgr.write(nTriplesOut, model, RDFFormat.NTRIPLES);
         ttl = nTriplesOut.toString(StandardCharsets.UTF_8);
-        RDFParser.fromString(ttl, Lang.NTRIPLES).parse(reloaded);
-        boolean nTriplesSame = model.isIsomorphicWith(reloaded);
+        Model nTriplesReloaded = ModelFactory.createDefaultModel();
+        RDFParser.fromString(ttl, Lang.NTRIPLES).parse(nTriplesReloaded);
+        boolean nTriplesSame = model.isIsomorphicWith(nTriplesReloaded);
         System.out.println("N-Triples 왕복 동등성: " + nTriplesSame);
+
+        String brokenTurtle = """
+        <https://shopops.example/ns#service/payment-api>
+                    shop:hasTier 1 .
+        """;
+
+        try {
+            Model failed = ModelFactory.createDefaultModel();
+            RDFParser.fromString(brokenTurtle, Lang.TURTLE).parse(failed);
+        } catch (RiotException e) {
+            System.out.println("예상된 파싱 실패: " + e.getMessage());
+        }
+
+        String fixedTurtle = """
+            @prefix shop:
+        <https://shopops.example/ns#> .
+
+        <https://shopops.example/ns#service/payment-api>
+                shop:hasTier 1 .
+        """;
+        Model fixedModel = ModelFactory.createDefaultModel();
+        RDFParser.fromString(fixedTurtle, Lang.TURTLE).strict(true).parse(fixedModel);
+        System.out.println("복구 후 문장 수: " + fixedModel.size());
     }
 }
