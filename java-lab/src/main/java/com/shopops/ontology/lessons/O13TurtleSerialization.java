@@ -1,12 +1,17 @@
 package com.shopops.ontology.lessons;
 
+import java.io.ByteArrayOutputStream;
+import java.nio.charset.StandardCharsets;
+
 import org.apache.jena.datatypes.xsd.XSDDatatype;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.Property;
 import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.riot.Lang;
 import org.apache.jena.riot.RDFDataMgr;
 import org.apache.jena.riot.RDFFormat;
+import org.apache.jena.riot.RDFParser;
 
 /**
  * O1-3: 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱)
@@ -45,5 +50,22 @@ public final class O13TurtleSerialization {
 
         System.out.println("=== N-Triples ===");
         RDFDataMgr.write(System.out, model, RDFFormat.NTRIPLES);
+
+        ByteArrayOutputStream turtuleOut = new ByteArrayOutputStream();
+        RDFDataMgr.write(turtuleOut, model, RDFFormat.TURTLE);
+        String ttl = turtuleOut.toString(StandardCharsets.UTF_8);
+
+        Model reloaded = ModelFactory.createDefaultModel();
+        RDFParser.fromString(ttl, Lang.TURTLE).parse(reloaded);
+
+        boolean turtleSame = model.isIsomorphicWith(reloaded);
+        System.out.println("Turtle 왕복 동등성: " + turtleSame);
+
+        ByteArrayOutputStream nTriplesOut = new ByteArrayOutputStream();
+        RDFDataMgr.write(nTriplesOut, model, RDFFormat.NTRIPLES);
+        ttl = nTriplesOut.toString(StandardCharsets.UTF_8);
+        RDFParser.fromString(ttl, Lang.NTRIPLES).parse(reloaded);
+        boolean nTriplesSame = model.isIsomorphicWith(reloaded);
+        System.out.println("N-Triples 왕복 동등성: " + nTriplesSame);
     }
 }
