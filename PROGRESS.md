@@ -4,9 +4,9 @@
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-3. 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱)
-- 상태: 진행 중
-- 현재 스텝: 스텝 3 / 3 (진행 중 — Turtle 문법 오류 RiotException 재현·복구 및 JUnit 5 테스트 작성)
-- 다음 액션: `@prefix` 누락이나 마침표(`.`) 빠뜨림으로 `RiotException`을 직접 재현·복구하고, `O13TurtleSerializationTest` 작성 및 `scripts/check.ps1` 통과로 `O1-3`을 마무리한다.
+- 상태: 완료
+- 현재 스텝: 완료 (3 / 3)
+- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O1-4`(이름 없는 임시 노드 Blank Node의 함정과 고정 ID)를 시작한다.
 
 ## 커리큘럼 조정 기록
 
@@ -31,7 +31,7 @@
 | **O0-2** | 설계도(클래스/테이블) vs 실제 데이터(인스턴스/행) (Java) | Java 클래스·DB 스키마와 데이터 행의 분리를 온톨로지(TBox/ABox)로 연결 | O0-1 | 완료 | `O02SchemaVsData.java` · `O02SchemaVsDataTest.java` · `check.ps1` 통과 |
 | **O1-1** | Apache Jena 첫 걸음과 전역 ID(IRI) | `O0`의 `Set<Triple>`을 Jena `Model`·`Resource`·`Property`로 옮기고 네임스페이스 오타 연결 끊김 복구 | O0-2 | 완료 | `O11JenaAndGlobalId.java` · `O11JenaAndGlobalIdTest.java` · `check.ps1` 통과 |
 | **O1-2** | 개체(`Resource`)와 값(`Literal` · 데이터 타입) 구분하기 | XSD 정수·언어 태그 `Literal`을 붙이고, 숫자 `1` vs 문자 `"1"` 중복과 주어 불가 경계 확인 | O1-1 | 완료 | `O12ResourceVsLiteral.java` · `O12ResourceVsLiteralTest.java` · `check.ps1` 통과 |
-| **O1-3** | 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱) | Turtle 문법(`@prefix`, `;`, `.`)을 읽고 쓰며 `RDFDataMgr`·`RDFParser`·`isIsomorphicWith` 왕복 검증 | O1-2 | 진행 중 | - |
+| **O1-3** | 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱) | Turtle 문법(`@prefix`, `;`, `.`)을 읽고 쓰며 `RDFDataMgr`·`RDFParser`·`isIsomorphicWith` 왕복 검증 | O1-2 | 완료 | `O13TurtleSerialization.java` · `O13TurtleSerializationTest.java` · `check.ps1` 통과 |
 | **O1-4** | 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID | 익명 노드 저장·재로드 시 내부 ID 변경으로 참조가 끊기는 현상을 체험하고 결정론적 IRI로 복구 | O1-3 | 대기 | - |
 | **O1-5** | SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본) | Jena ARQ `QueryExecution`으로 `PREFIX`·`SELECT`·1~2홉 기본 패턴 조회와 변수 오타 실패 확인 | O1-4 | 대기 | - |
 | **O1-6** | 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`) | `LEFT JOIN`에 해당하는 `OPTIONAL`과 재귀 CTE를 대체하는 경로 연산자 `+`로 다중 홉 탐색 | O1-5 | 대기 | - |
@@ -91,10 +91,10 @@
 
 ### O1-3. 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱)
 
-- 계획:
-- 관찰 증거:
-- 실패와 복구:
-- 배운 점:
+- 계획: 같은 `Model`을 `RDFDataMgr.write`로 `RDFFormat.TURTLE`과 `RDFFormat.NTRIPLES` 두 포맷으로 출력해 비교(스텝 1) → `RDFParser.fromString(...).parse(...)`와 `isIsomorphicWith`로 두 포맷 왕복 동등성 확인(스텝 2) → `@prefix` 누락·`.strict(true)` 마침표 누락 `RiotException` 재현·복구 및 JUnit 5 테스트로 마무리(스텝 3).
+- 관찰 증거: `Main` 실행으로 Turtle(`PREFIX`, `;`, `.`, 정수 축약) vs N-Triples(1줄 1트리플, `^^<...#integer>` 전체 표기) 출력, `Turtle 왕복 동등성: true`, `N-Triples 왕복 동등성: true`, `Undefined prefix: shop` 및 `.strict(true)`의 `Triples not terminated by DOT` 예외 후 `복구 후 문장 수: 1`을 확인하고 `O13TurtleSerializationTest` 및 `scripts/check.ps1` 통과.
+- 실패와 복구: (1) `ByteArrayOutputStream` 버퍼를 재사용해 Turtle 뒤에 N-Triples가 이어 붙어 `Lang.NTRIPLES` 파서에서 `Got: [KEYWORD:PREFIX]` 예외 발생 → 포맷별 새 `ByteArrayOutputStream`과 독립된 빈 `Model`(`nTriplesReloaded`)로 분리해 거짓 합격(False Positive)까지 차단, (2) `@prefix` 누락 시 `Undefined prefix: shop`, `.strict(true)`에서 문장 끝 `.` 누락 시 `Triples not terminated by DOT` `RiotException` 재현 → `@prefix` 선언과 마침표 `.` 복구 후 정상 파싱(`size=1`).
+- 배운 점: Turtle과 N-Triples는 텍스트 직렬화 포장지일 뿐이며 파싱 후 `Model` 안에는 포맷과 무관한 동일한 트리플 집합만 남는다. `@prefix` / `PREFIX` 선언은 `import`처럼 트리플 수에 포함되지 않고, Turtle에서 `;`는 같은 주어의 속성 이어쓰기·`.`은 문장 끝 마침표 역할을 한다(Jena 기본 파서는 EOF의 마침표 누락에 관대하므로 표준 검증 시 `.strict(true)`가 유용하다).
 
 ### O1-4. 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID
 
