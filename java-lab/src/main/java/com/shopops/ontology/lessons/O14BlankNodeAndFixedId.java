@@ -21,6 +21,7 @@ import org.apache.jena.riot.RDFParser;
 public final class O14BlankNodeAndFixedId {
 
     public static final String NS = "https://shopops.example/ns#";
+    public static final String RUNBOOK_URI = NS + "runbook/payment-api";
 
     private O14BlankNodeAndFixedId() {
     }
@@ -69,5 +70,43 @@ public final class O14BlankNodeAndFixedId {
         } catch (IOException e) {
             System.out.println("IO error: " + e.getMessage());
         }
+
+
+        Path tempFileForFixed = null;
+        try {
+            tempFileForFixed = Files.createTempFile("shopops-fixed-", ".ttl");
+            try {
+                Model fixedIdModel = buildFixedIdModel();
+                Model reloadedFixedIdModel = roundTripViaFile(fixedIdModel, tempFileForFixed);
+                Resource reloadedRunbook = reloadedFixedIdModel.getResource(RUNBOOK_URI);
+                System.out.println("reloaded runbook is anon: " + reloadedRunbook.isAnon());
+                System.out.println("reloaded list statements size: " + reloadedFixedIdModel.listStatements(reloadedRunbook, null, (RDFNode) null).toList().size());
+                System.out.println("reloaded runbook title: " + reloadedRunbook.getProperty(reloadedFixedIdModel.createProperty(NS + "title")).getString());
+            } finally {
+                Files.deleteIfExists(tempFileForFixed);
+            }
+        } catch (IOException e) {
+            System.err.println("io error: " + e.getMessage());
+        }
+    }
+
+    public static Model buildFixedIdModel() {
+        Model model = ModelFactory.createDefaultModel();
+        model.setNsPrefix("shop", NS);
+        Resource paymentApi = model.createResource(NS + "service/payment-api");
+        Resource fixedRunbook = model.createResource(RUNBOOK_URI);
+        fixedRunbook.addProperty(model.createProperty(NS + "title"), model.createLiteral("결정 장애 매뉴얼"));
+        fixedRunbook.addProperty(model.createProperty(NS + "url"), model.createResource("https://wiki.shopops.example/payment"));
+        paymentApi.addProperty(model.createProperty(NS + "hasRunbook"), fixedRunbook);
+        return model;
+    }
+
+    public static Model roundTripViaFile(Model source, Path file) throws IOException {
+        try (OutputStream out = Files.newOutputStream(file)) {
+            RDFDataMgr.write(out, source, RDFFormat.TURTLE);
+        }
+        Model reloaded = ModelFactory.createDefaultModel();
+        RDFParser.source(file).parse(reloaded);
+        return reloaded;
     }
 }
