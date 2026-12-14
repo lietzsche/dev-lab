@@ -4,9 +4,9 @@
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-4. 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID
-- 상태: 진행 중
-- 현재 스텝: 스텝 3 / 3 (복구: 결정론적 전역 ID(`NS + "runbook/payment-api"`)로 바꿔 저장·재로드 후에도 동일 ID로 조회됨 확인 + JUnit 테스트 — 코드 작성 대기)
-- 다음 액션: 학습자가 `O14BlankNodeAndFixedId.java`에 스텝 3(결정론적 전역 ID 모델 생성 + 파일 왕복 재조회)을 작성·실행하면 AI가 `O14BlankNodeAndFixedIdTest.java` 작성 및 `check.ps1` 검증 후 `O1-4`를 완료한다.
+- 상태: 완료
+- 현재 스텝: 완료 (3 / 3)
+- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O1-5`(SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의 — SPARQL 기본)를 시작한다.
 
 ## 커리큘럼 조정 기록
 
@@ -32,7 +32,7 @@
 | **O1-1** | Apache Jena 첫 걸음과 전역 ID(IRI) | `O0`의 `Set<Triple>`을 Jena `Model`·`Resource`·`Property`로 옮기고 네임스페이스 오타 연결 끊김 복구 | O0-2 | 완료 | `O11JenaAndGlobalId.java` · `O11JenaAndGlobalIdTest.java` · `check.ps1` 통과 |
 | **O1-2** | 개체(`Resource`)와 값(`Literal` · 데이터 타입) 구분하기 | XSD 정수·언어 태그 `Literal`을 붙이고, 숫자 `1` vs 문자 `"1"` 중복과 주어 불가 경계 확인 | O1-1 | 완료 | `O12ResourceVsLiteral.java` · `O12ResourceVsLiteralTest.java` · `check.ps1` 통과 |
 | **O1-3** | 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱) | Turtle 문법(`@prefix`, `;`, `.`)을 읽고 쓰며 `RDFDataMgr`·`RDFParser`·`isIsomorphicWith` 왕복 검증 | O1-2 | 완료 | `O13TurtleSerialization.java` · `O13TurtleSerializationTest.java` · `check.ps1` 통과 |
-| **O1-4** | 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID | 익명 노드 저장·재로드 시 내부 ID 변경으로 참조가 끊기는 현상을 체험하고 결정론적 IRI로 복구 | O1-3 | 진행 중 | - |
+| **O1-4** | 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID | 익명 노드 저장·재로드 시 내부 ID 변경으로 참조가 끊기는 현상을 체험하고 결정론적 IRI로 복구 | O1-3 | 완료 | `O14BlankNodeAndFixedId.java` · `O14BlankNodeAndFixedIdTest.java` · `check.ps1` 통과 |
 | **O1-5** | SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본) | Jena ARQ `QueryExecution`으로 `PREFIX`·`SELECT`·1~2홉 기본 패턴 조회와 변수 오타 실패 확인 | O1-4 | 대기 | - |
 | **O1-6** | 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`) | `LEFT JOIN`에 해당하는 `OPTIONAL`과 재귀 CTE를 대체하는 경로 연산자 `+`로 다중 홉 탐색 | O1-5 | 대기 | - |
 | **O2-1** | Java/TS 상속과 다른 "다중 분류" 계층 | 한 개체가 동시에 `VIP고객`이자 `기업고객`이 되는 계층을 TBox/ABox `.ttl` 파일로 분리 | O1-6 | 대기 | - |
@@ -99,9 +99,9 @@
 ### O1-4. 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID
 
 - 계획: `model.createResource()`로 익명 런북 노드를 만들고 `isAnon()` 확인(스텝 1) → 임시 파일 저장·재로드 시 내부 ID(`getId()`)가 달라져 외부 참조가 끊기는 실패 재현(스텝 2) → 결정론적 전역 ID(`NS + "runbook/payment-api"`)로 복구 및 JUnit 테스트 검증(스텝 3) 순서로 진행한다.
-- 관찰 증거:
-- 실패와 복구:
-- 배운 점:
+- 관찰 증거: `Main` 실행으로 익명 노드의 `isAnon() == true`·`getURI() == null`·Turtle `[ ... ]` 직렬화, 임시 파일 왕복 후 `beforeId.equals(afterId) == false`·`foundByOldId == 0`, 고정 ID(`RUNBOOK_URI`) 복구 후 `isAnon() == false`·`statements size == 2`·제목 조회 성공을 확인하고 `@TempDir` 기반 `O14BlankNodeAndFixedIdTest` 및 `scripts/check.ps1` 통과.
+- 실패와 복구: 익명 노드는 저장·재로드 시 임시 내부 ID(`AnonId`)가 새로 발급되어 저장 전 ID로 직접 조회하면 `0`건으로 참조가 끊김 → `model.createResource(NS + "runbook/payment-api")` 결정론적 전역 ID로 복구해 파일 왕복 후에도 동일 IRI로 바로 조회되도록 해결.
+- 배운 점: 익명 노드(Blank Node)는 외부에서 다시 가리킬 필요 없는 1회성 구조(예: OWL 제약식 내부)에만 쓰고, 런북·서비스·주문처럼 DB·API·AI 에이전트가 출처로 재참조해야 하는 개체에는 반드시 결정론적 전역 ID(IRI)를 부여해야 한다.
 
 ### O1-5. SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본)
 
