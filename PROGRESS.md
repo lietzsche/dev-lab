@@ -5,8 +5,8 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-4. 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID
 - 상태: 진행 중
-- 현재 스텝: 스텝 1 / 3 (`model.createResource()` 익명 노드 생성 및 `isAnon()` 확인 — 코드 작성 대기)
-- 다음 액션: 학습자가 `O14BlankNodeAndFixedId.java`에 스텝 1(익명 런북 노드 생성·Turtle 출력·`isAnon()` 확인)을 작성·실행하면 확인 후 스텝 2(저장·재로드 시 내부 ID 변경 실패 재현)로 넘어간다.
+- 현재 스텝: 스텝 2 / 3 (실패 재현: 익명 노드 저장·재로드 시 내부 ID(`getId()`) 변경으로 외부 참조 끊김 관찰 — 코드 작성 대기)
+- 다음 액션: 학습자가 `O14BlankNodeAndFixedId.java`에 스텝 2(임시 파일 저장·재로드 후 `getId()` 비교 및 기존 ID 조회 실패 확인)를 작성·실행하면 확인 후 스텝 3(고정 전역 ID 복구 + JUnit 테스트)으로 넘어간다.
 
 ## 커리큘럼 조정 기록
 
