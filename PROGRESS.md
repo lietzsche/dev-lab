@@ -3,10 +3,10 @@
 ## 현재
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
-- 단계: O1-3. 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱)
-- 상태: 완료
-- 현재 스텝: 완료 (3 / 3)
-- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O1-4`(이름 없는 임시 노드 Blank Node의 함정과 고정 ID)를 시작한다.
+- 단계: O1-4. 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID
+- 상태: 진행 중
+- 현재 스텝: 스텝 1 / 3 (`model.createResource()` 익명 노드 생성 및 `isAnon()` 확인 — 코드 작성 대기)
+- 다음 액션: 학습자가 `O14BlankNodeAndFixedId.java`에 스텝 1(익명 런북 노드 생성·Turtle 출력·`isAnon()` 확인)을 작성·실행하면 확인 후 스텝 2(저장·재로드 시 내부 ID 변경 실패 재현)로 넘어간다.
 
 ## 커리큘럼 조정 기록
 
@@ -32,7 +32,7 @@
 | **O1-1** | Apache Jena 첫 걸음과 전역 ID(IRI) | `O0`의 `Set<Triple>`을 Jena `Model`·`Resource`·`Property`로 옮기고 네임스페이스 오타 연결 끊김 복구 | O0-2 | 완료 | `O11JenaAndGlobalId.java` · `O11JenaAndGlobalIdTest.java` · `check.ps1` 통과 |
 | **O1-2** | 개체(`Resource`)와 값(`Literal` · 데이터 타입) 구분하기 | XSD 정수·언어 태그 `Literal`을 붙이고, 숫자 `1` vs 문자 `"1"` 중복과 주어 불가 경계 확인 | O1-1 | 완료 | `O12ResourceVsLiteral.java` · `O12ResourceVsLiteralTest.java` · `check.ps1` 통과 |
 | **O1-3** | 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱) | Turtle 문법(`@prefix`, `;`, `.`)을 읽고 쓰며 `RDFDataMgr`·`RDFParser`·`isIsomorphicWith` 왕복 검증 | O1-2 | 완료 | `O13TurtleSerialization.java` · `O13TurtleSerializationTest.java` · `check.ps1` 통과 |
-| **O1-4** | 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID | 익명 노드 저장·재로드 시 내부 ID 변경으로 참조가 끊기는 현상을 체험하고 결정론적 IRI로 복구 | O1-3 | 대기 | - |
+| **O1-4** | 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID | 익명 노드 저장·재로드 시 내부 ID 변경으로 참조가 끊기는 현상을 체험하고 결정론적 IRI로 복구 | O1-3 | 진행 중 | - |
 | **O1-5** | SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본) | Jena ARQ `QueryExecution`으로 `PREFIX`·`SELECT`·1~2홉 기본 패턴 조회와 변수 오타 실패 확인 | O1-4 | 대기 | - |
 | **O1-6** | 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`) | `LEFT JOIN`에 해당하는 `OPTIONAL`과 재귀 CTE를 대체하는 경로 연산자 `+`로 다중 홉 탐색 | O1-5 | 대기 | - |
 | **O2-1** | Java/TS 상속과 다른 "다중 분류" 계층 | 한 개체가 동시에 `VIP고객`이자 `기업고객`이 되는 계층을 TBox/ABox `.ttl` 파일로 분리 | O1-6 | 대기 | - |
@@ -98,7 +98,7 @@
 
 ### O1-4. 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID
 
-- 계획:
+- 계획: `model.createResource()`로 익명 런북 노드를 만들고 `isAnon()` 확인(스텝 1) → 임시 파일 저장·재로드 시 내부 ID(`getId()`)가 달라져 외부 참조가 끊기는 실패 재현(스텝 2) → 결정론적 전역 ID(`NS + "runbook/payment-api"`)로 복구 및 JUnit 테스트 검증(스텝 3) 순서로 진행한다.
 - 관찰 증거:
 - 실패와 복구:
 - 배운 점:
