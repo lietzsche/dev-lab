@@ -5,8 +5,8 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-6. 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`)
 - 상태: 진행 중
-- 현재 스텝: 스텝 1 / 3 (실패 먼저 재현: `hasRunbook` 없는 서비스가 필수 패턴 `INNER JOIN`에서 누락되는 현상 확인 — 코드 작성 대기)
-- 다음 액션: 학습자가 `O16OptionalAndPropertyPath.java`에 스텝 1(샘플 그래프 생성 + 필수 패턴 SPARQL 실행으로 누락 확인)을 작성·실행하면 확인 후 스텝 2(`OPTIONAL` 복구)로 넘어간다.
+- 현재 스텝: 스텝 2 / 3 (`OPTIONAL { ?service shop:hasRunbook ?runbook . }` 추가 및 `null` 안전 처리로 누락 복구 — 코드 작성 대기)
+- 다음 액션: 학습자가 `O16OptionalAndPropertyPath.java`에 스텝 2(`OPTIONAL` 쿼리 + `row.getResource("runbook")` null 안전 처리)를 작성·실행하면 확인 후 스텝 3(`shop:dependsOn+` 다중 홉 경로 + JUnit 테스트)으로 넘어간다.
 
 ## 커리큘럼 조정 기록
 
