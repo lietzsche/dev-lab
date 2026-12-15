@@ -4,9 +4,9 @@
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-5. SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본)
-- 상태: 진행 중
-- 현재 스텝: 스텝 3 / 3 (실패·복구: `WHERE` 절 변수명 오타 `?servce`로 생기는 조용한 실패 재현 및 상수/테스트 복구 — 코드 작성 대기)
-- 다음 액션: 학습자가 `O15SparqlBasics.java`에 스텝 3(변수 오타 쿼리 실패 확인 및 정상 상수 쿼리 복구)을 작성·실행하면 AI가 `O15SparqlBasicsTest.java` 작성 및 `check.ps1` 검증 후 `O1-5`를 완료한다.
+- 상태: 완료
+- 현재 스텝: 완료 (3 / 3)
+- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O1-6`(누락을 막는 `OPTIONAL`과 다중 홉 경로 `+`)을 시작한다.
 
 ## 커리큘럼 조정 기록
 
@@ -33,7 +33,7 @@
 | **O1-2** | 개체(`Resource`)와 값(`Literal` · 데이터 타입) 구분하기 | XSD 정수·언어 태그 `Literal`을 붙이고, 숫자 `1` vs 문자 `"1"` 중복과 주어 불가 경계 확인 | O1-1 | 완료 | `O12ResourceVsLiteral.java` · `O12ResourceVsLiteralTest.java` · `check.ps1` 통과 |
 | **O1-3** | 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱) | Turtle 문법(`@prefix`, `;`, `.`)을 읽고 쓰며 `RDFDataMgr`·`RDFParser`·`isIsomorphicWith` 왕복 검증 | O1-2 | 완료 | `O13TurtleSerialization.java` · `O13TurtleSerializationTest.java` · `check.ps1` 통과 |
 | **O1-4** | 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID | 익명 노드 저장·재로드 시 내부 ID 변경으로 참조가 끊기는 현상을 체험하고 결정론적 IRI로 복구 | O1-3 | 완료 | `O14BlankNodeAndFixedId.java` · `O14BlankNodeAndFixedIdTest.java` · `check.ps1` 통과 |
-| **O1-5** | SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본) | Jena ARQ `QueryExecution`으로 `PREFIX`·`SELECT`·1~2홉 기본 패턴 조회와 변수 오타 실패 확인 | O1-4 | 진행 중 | - |
+| **O1-5** | SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본) | Jena ARQ `QueryExecution`으로 `PREFIX`·`SELECT`·1~2홉 기본 패턴 조회와 변수 오타 실패 확인 | O1-4 | 완료 | `O15SparqlBasics.java` · `O15SparqlBasicsTest.java` · `check.ps1` 통과 |
 | **O1-6** | 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`) | `LEFT JOIN`에 해당하는 `OPTIONAL`과 재귀 CTE를 대체하는 경로 연산자 `+`로 다중 홉 탐색 | O1-5 | 대기 | - |
 | **O2-1** | Java/TS 상속과 다른 "다중 분류" 계층 | 한 개체가 동시에 `VIP고객`이자 `기업고객`이 되는 계층을 TBox/ABox `.ttl` 파일로 분리 | O1-6 | 대기 | - |
 | **O2-2** | 검증이 아니라 추론: `domain`과 `range`의 반전 | DB 제약조건처럼 보이지만 실제로는 타입을 자동 추론하는 `domain`/`range`를 `RDFSModel`로 재현 | O2-1 | 대기 | - |
@@ -106,9 +106,9 @@
 ### O1-5. SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본)
 
 - 계획: Jena ARQ `QueryExecution`으로 1홉 SPARQL 조회(스텝 1) → 2홉 JOIN 패턴으로 주문→결제서비스→담당팀 조회(스텝 2) → `?servce` 변수 오타로 인한 조용한 실패 재현·복구 + JUnit 테스트(스텝 3) 순서로 진행한다.
-- 관찰 증거:
-- 실패와 복구:
-- 배운 점:
+- 관찰 증거: `Main` 실행으로 1홉(`order/101 -> payment-api`, `order/102 -> shipping-api`), 2홉 JOIN(`order/101 -> payment-team`, `order/102 -> logistics-team`, 2건), `?servce` 변수 오타 시 4건(데카르트 곱)을 확인하고 `O15SparqlBasicsTest` 및 `scripts/check.ps1` 통과.
+- 실패와 복구: (1) 스텝 1에서 관계명 오타(`shop:usesSerice`) 시 예외 없이 0건 반환 → `shop:usesService`로 복구, (2) 스텝 2에서 `SELECT ?order ?team` 결과에 `row.getResource("service")` 호출 시 `NullPointerException` → 꺼낼 변수명을 파라미터(`firstVar`, `secondVar`)로 분리해 해결, (3) 스텝 3에서 `WHERE` 절 JOIN 변수 오타(`?servce`) 시 예외 없이 `CROSS JOIN`(2×2=4건, `order/101 -> logistics-team` 오매칭) 발생 → 검증된 상수 `ORDER_TEAM_SPARQL`과 JUnit 단언으로 복구.
+- 배운 점: SPARQL은 `JOIN` 키워드 없이 `WHERE` 절의 같은 `?변수` 이름으로 패턴을 연결한다. 관계명이나 변수명에 오타가 나도 SQL처럼 문법 에러가 나지 않고 0건 또는 `CROSS JOIN`으로 조용히 망가지므로, 쿼리를 상수로 관리하고 회귀 테스트로 기대 건수·결과를 반드시 검증해야 한다.
 
 ### O1-6. 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`)
 
