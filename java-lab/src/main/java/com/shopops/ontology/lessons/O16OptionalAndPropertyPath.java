@@ -26,6 +26,15 @@ public final class O16OptionalAndPropertyPath {
         }
         ORDER BY ?service
         """;
+    public static final String  OPTIONAL_RUNBOOK_SPARQL = """
+        PREFIX shop: <https://shopops.example/ns#>
+        SELECT ?service ?team ?runbook
+        WHERE {
+            ?service shop:ownedBy ?team .
+            OPTIONAL { ?service shop:hasRunbook ?runbook . }
+        }
+        ORDER BY ?service
+        """;
 
     private O16OptionalAndPropertyPath() {
     }
@@ -33,8 +42,10 @@ public final class O16OptionalAndPropertyPath {
     public static void run() {
         System.out.println("O1-6 누락을 막는 OPTIONAL과 다중 홉 경로(+) 시작");
         Model model = buildSampleModel();
-        List<String> result = queryServiceRunbooks(model, REQUIRED_RUNBOOK_SPARQL);
-        System.out.println("result: " + result);
+        List<String> requiredResult = queryServiceRunbooks(model, REQUIRED_RUNBOOK_SPARQL);
+        System.out.println("required result: " + requiredResult);
+        List<String> optionalResult = queryServiceRunbooks(model, OPTIONAL_RUNBOOK_SPARQL);
+        System.out.println("optional result: " + optionalResult);
     }
 
     public static Model buildSampleModel() {
@@ -66,7 +77,7 @@ public final class O16OptionalAndPropertyPath {
                 QuerySolution row = rs.next();
                 String svc = model.shortForm(row.getResource("service").getURI());
                 String team = model.shortForm(row.getResource("team").getURI());
-                String runbook = model.shortForm(row.getResource("runbook").getURI());
+                String runbook = model.shortForm(row.getResource("runbook") != null ? row.getResource("runbook").getURI() : "NONE");
                 rows.add(svc + " -> " + team + " -> " + runbook);
             }
         }
