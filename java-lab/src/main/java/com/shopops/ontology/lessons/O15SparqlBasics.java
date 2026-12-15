@@ -1,6 +1,9 @@
 package com.shopops.ontology.lessons;
 
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.apache.jena.query.QueryExecution;
 import org.apache.jena.query.QuerySolution;
 import org.apache.jena.query.ResultSet;
@@ -15,6 +18,15 @@ import org.apache.jena.rdf.model.Resource;
 public final class O15SparqlBasics {
 
     public static final String NS = "https://shopops.example/ns#";
+    public static final String ORDER_TEAM_SPARQL = """
+        PREFIX shop: <https://shopops.example/ns#>
+        SELECT ?order ?team
+        WHERE {
+            ?order shop:usesService ?service .
+            ?service shop:ownedBy ?team .
+        }
+        ORDER BY ?order
+    """;
 
     private O15SparqlBasics() {
     }
@@ -33,15 +45,24 @@ public final class O15SparqlBasics {
                 ORDER BY ?service
                 """;
 
+        System.out.println(runOrderTeamQuery(model, sparql, "order", "service"));
+        System.out.println(runOrderTeamQuery(model, ORDER_TEAM_SPARQL, "order", "team"));
+    }
+
+    private static List<String> runOrderTeamQuery(Model model, String sparql, String firstVar, String secondVar) {
+        List<String> rows = new ArrayList<>();
+
         try (QueryExecution qe = QueryExecution.model(model).query(sparql).build()) {
             ResultSet rs = qe.execSelect();
             while (rs.hasNext()) {
                 QuerySolution row = rs.next();
-                String order = model.shortForm(row.getResource("order").getURI());
-                String svc = model.shortForm(row.getResource("service").getURI());
-                System.out.println(order + " -> " + svc);
+                String order = model.shortForm(row.getResource(firstVar).getURI());
+                String svc = model.shortForm(row.getResource(secondVar).getURI());
+                rows.add(order + " -> " + svc);
             }
         }
+
+        return rows;
     }
 
     public static Model buildSampleModel() {
