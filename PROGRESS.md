@@ -3,10 +3,10 @@
 ## 현재
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
-- 단계: O1-5. SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본)
-- 상태: 완료
-- 현재 스텝: 완료 (3 / 3)
-- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O1-6`(누락을 막는 `OPTIONAL`과 다중 홉 경로 `+`)을 시작한다.
+- 단계: O1-6. 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`)
+- 상태: 진행 중
+- 현재 스텝: 스텝 1 / 3 (실패 먼저 재현: `hasRunbook` 없는 서비스가 필수 패턴 `INNER JOIN`에서 누락되는 현상 확인 — 코드 작성 대기)
+- 다음 액션: 학습자가 `O16OptionalAndPropertyPath.java`에 스텝 1(샘플 그래프 생성 + 필수 패턴 SPARQL 실행으로 누락 확인)을 작성·실행하면 확인 후 스텝 2(`OPTIONAL` 복구)로 넘어간다.
 
 ## 커리큘럼 조정 기록
 
@@ -34,7 +34,7 @@
 | **O1-3** | 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱) | Turtle 문법(`@prefix`, `;`, `.`)을 읽고 쓰며 `RDFDataMgr`·`RDFParser`·`isIsomorphicWith` 왕복 검증 | O1-2 | 완료 | `O13TurtleSerialization.java` · `O13TurtleSerializationTest.java` · `check.ps1` 통과 |
 | **O1-4** | 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID | 익명 노드 저장·재로드 시 내부 ID 변경으로 참조가 끊기는 현상을 체험하고 결정론적 IRI로 복구 | O1-3 | 완료 | `O14BlankNodeAndFixedId.java` · `O14BlankNodeAndFixedIdTest.java` · `check.ps1` 통과 |
 | **O1-5** | SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본) | Jena ARQ `QueryExecution`으로 `PREFIX`·`SELECT`·1~2홉 기본 패턴 조회와 변수 오타 실패 확인 | O1-4 | 완료 | `O15SparqlBasics.java` · `O15SparqlBasicsTest.java` · `check.ps1` 통과 |
-| **O1-6** | 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`) | `LEFT JOIN`에 해당하는 `OPTIONAL`과 재귀 CTE를 대체하는 경로 연산자 `+`로 다중 홉 탐색 | O1-5 | 대기 | - |
+| **O1-6** | 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`) | `LEFT JOIN`에 해당하는 `OPTIONAL`과 재귀 CTE를 대체하는 경로 연산자 `+`로 다중 홉 탐색 | O1-5 | 진행 중 | - |
 | **O2-1** | Java/TS 상속과 다른 "다중 분류" 계층 | 한 개체가 동시에 `VIP고객`이자 `기업고객`이 되는 계층을 TBox/ABox `.ttl` 파일로 분리 | O1-6 | 대기 | - |
 | **O2-2** | 검증이 아니라 추론: `domain`과 `range`의 반전 | DB 제약조건처럼 보이지만 실제로는 타입을 자동 추론하는 `domain`/`range`를 `RDFSModel`로 재현 | O2-1 | 대기 | - |
 | **O2-3** | 없으면 틀린 것(DB/CWA) vs 아직 모르는 것(온톨로지/OWA) | 닫힌 세계(CWA)와 열린 세계(OWA) 차이를 담당 팀 미기재 서비스 예제로 비교 | O2-2 | 대기 | - |
@@ -112,7 +112,7 @@
 
 ### O1-6. 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`)
 
-- 계획:
+- 계획: 런북(`hasRunbook`) 없는 서비스가 필수 패턴(`INNER JOIN`)에서 누락되는 실패를 먼저 재현(스텝 1) → `OPTIONAL { ... }`과 `null` 안전 처리로 복구(스텝 2) → 3홉 의존 체인에 경로 연산자 `shop:dependsOn+`를 적용해 모든 간접 의존 대상을 조회하고 JUnit 테스트 검증(스텝 3) 순서로 진행한다.
 - 관찰 증거:
 - 실패와 복구:
 - 배운 점:
