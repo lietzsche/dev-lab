@@ -4,9 +4,9 @@
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-6. 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`)
-- 상태: 진행 중
-- 현재 스텝: 스텝 3 / 3 (3홉 의존 체인에 경로 연산자 `shop:dependsOn+` 적용해 모든 간접 의존 대상 조회 + JUnit 테스트 — 코드 작성 대기)
-- 다음 액션: 학습자가 `O16OptionalAndPropertyPath.java`에 스텝 3(3홉 `dependsOn` 체인 추가 + `shop:dependsOn+` 조회 메서드)을 작성·실행하면 AI가 `O16OptionalAndPropertyPathTest.java` 작성 및 `check.ps1` 검증 후 `O1-6` 및 `O1` 단계 전체를 완료한다.
+- 상태: 완료
+- 현재 스텝: 완료 (3 / 3)
+- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O2-1`(Java/TS 상속과 다른 "다중 분류" 계층)을 시작한다. (`O0~O1` 첫 체크포인트 완료!)
 
 ## 커리큘럼 조정 기록
 
@@ -34,7 +34,7 @@
 | **O1-3** | 그래프를 텍스트로 읽고 쓰기 (Turtle 직렬화 & 왕복 파싱) | Turtle 문법(`@prefix`, `;`, `.`)을 읽고 쓰며 `RDFDataMgr`·`RDFParser`·`isIsomorphicWith` 왕복 검증 | O1-2 | 완료 | `O13TurtleSerialization.java` · `O13TurtleSerializationTest.java` · `check.ps1` 통과 |
 | **O1-4** | 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID | 익명 노드 저장·재로드 시 내부 ID 변경으로 참조가 끊기는 현상을 체험하고 결정론적 IRI로 복구 | O1-3 | 완료 | `O14BlankNodeAndFixedId.java` · `O14BlankNodeAndFixedIdTest.java` · `check.ps1` 통과 |
 | **O1-5** | SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본) | Jena ARQ `QueryExecution`으로 `PREFIX`·`SELECT`·1~2홉 기본 패턴 조회와 변수 오타 실패 확인 | O1-4 | 완료 | `O15SparqlBasics.java` · `O15SparqlBasicsTest.java` · `check.ps1` 통과 |
-| **O1-6** | 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`) | `LEFT JOIN`에 해당하는 `OPTIONAL`과 재귀 CTE를 대체하는 경로 연산자 `+`로 다중 홉 탐색 | O1-5 | 진행 중 | - |
+| **O1-6** | 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`) | `LEFT JOIN`에 해당하는 `OPTIONAL`과 재귀 CTE를 대체하는 경로 연산자 `+`로 다중 홉 탐색 | O1-5 | 완료 | `O16OptionalAndPropertyPath.java` · `O16OptionalAndPropertyPathTest.java` · `check.ps1` 통과 |
 | **O2-1** | Java/TS 상속과 다른 "다중 분류" 계층 | 한 개체가 동시에 `VIP고객`이자 `기업고객`이 되는 계층을 TBox/ABox `.ttl` 파일로 분리 | O1-6 | 대기 | - |
 | **O2-2** | 검증이 아니라 추론: `domain`과 `range`의 반전 | DB 제약조건처럼 보이지만 실제로는 타입을 자동 추론하는 `domain`/`range`를 `RDFSModel`로 재현 | O2-1 | 대기 | - |
 | **O2-3** | 없으면 틀린 것(DB/CWA) vs 아직 모르는 것(온톨로지/OWA) | 닫힌 세계(CWA)와 열린 세계(OWA) 차이를 담당 팀 미기재 서비스 예제로 비교 | O2-2 | 대기 | - |
@@ -113,9 +113,9 @@
 ### O1-6. 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`)
 
 - 계획: 런북(`hasRunbook`) 없는 서비스가 필수 패턴(`INNER JOIN`)에서 누락되는 실패를 먼저 재현(스텝 1) → `OPTIONAL { ... }`과 `null` 안전 처리로 복구(스텝 2) → 3홉 의존 체인에 경로 연산자 `shop:dependsOn+`를 적용해 모든 간접 의존 대상을 조회하고 JUnit 테스트 검증(스텝 3) 순서로 진행한다.
-- 관찰 증거:
-- 실패와 복구:
-- 배운 점:
+- 관찰 증거: `Main` 실행으로 `requiredResult` 1건(`shipping-api` 누락), `optionalResult` 2건(`shipping-api -> NONE` 복구), `order/101` `dependsOn+` 3건(`payment-api`, `billing-api`, `order-pipeline`), `payment-api` `dependsOn+` 2건(`billing-api`, `order-pipeline`)을 확인하고 `O16OptionalAndPropertyPathTest` 및 `scripts/check.ps1` 통과.
+- 실패와 복구: 런북이 없는 `shipping-api`가 필수 패턴(`INNER JOIN`)에서 결과 자체가 통째로 사라진 실패를 `OPTIONAL { ?service shop:hasRunbook ?runbook . }`과 `row.getResource("runbook") != null` 분기 처리로 복구.
+- 배운 점: SPARQL의 `OPTIONAL`은 SQL `LEFT JOIN`에 대응해 누락을 막고, 경로 연산자 `+`(`shop:dependsOn+`)는 지정한 관계(`dependsOn`)만 1홉 이상 끝까지 따라가며 중간 노드와 끝 노드를 모두 수집한다(`ownedBy`·`hasRunbook` 같은 다른 관계는 타지 않음). 슬래시(`/`)가 든 리소스 주소는 SPARQL 쿼리에서 `<전체URI>` 꺾쇠 표기를 사용한다.
 
 ### O2-1. Java/TS 상속과 다른 "다중 분류" 계층
 
