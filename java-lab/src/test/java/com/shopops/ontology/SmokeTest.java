@@ -22,6 +22,6 @@ class SmokeTest {
         }
 
         String output = buffer.toString(StandardCharsets.UTF_8);
-        assertTrue(output.contains("O1-5 SQL SELECT/JOIN과 비교하는 첫 그래프 질의(SPARQL 기본) 시작"));
+        assertTrue(output.contains("O1-6 누락을 막는 OPTIONAL과 다중 홉 경로(+) 시작"));
     }
 }
