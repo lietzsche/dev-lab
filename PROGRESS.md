@@ -5,8 +5,8 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-5. SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본)
 - 상태: 진행 중
-- 현재 스텝: 스텝 1 / 3 (Jena ARQ `QueryExecution`으로 1홉 `SELECT ?service ?team WHERE { ... }` 실행 — 코드 작성 대기)
-- 다음 액션: 학습자가 `O15SparqlBasics.java`에 스텝 1(ShopOps 그래프 생성 + 1홉 SPARQL 조회)을 작성·실행하면 확인 후 스텝 2(2홉 JOIN 패턴)로 넘어간다.
+- 현재 스텝: 스텝 2 / 3 (2홉 JOIN 조회: 주문 → 결제 서비스 → 담당 팀을 2줄 SPARQL 패턴으로 조회 — 코드 작성 대기)
+- 다음 액션: 학습자가 `O15SparqlBasics.java`에 스텝 2(2홉 JOIN SPARQL 쿼리 및 조회 헬퍼 메서드)를 작성·실행하면 확인 후 스텝 3(`?servce` 변수 오타 실패·복구 + JUnit 테스트)으로 넘어간다.
 
 ## 커리큘럼 조정 기록
 
