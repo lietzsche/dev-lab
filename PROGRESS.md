@@ -5,8 +5,8 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-6. 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`)
 - 상태: 진행 중
-- 현재 스텝: 스텝 2 / 3 (`OPTIONAL { ?service shop:hasRunbook ?runbook . }` 추가 및 `null` 안전 처리로 누락 복구 — 코드 작성 대기)
-- 다음 액션: 학습자가 `O16OptionalAndPropertyPath.java`에 스텝 2(`OPTIONAL` 쿼리 + `row.getResource("runbook")` null 안전 처리)를 작성·실행하면 확인 후 스텝 3(`shop:dependsOn+` 다중 홉 경로 + JUnit 테스트)으로 넘어간다.
+- 현재 스텝: 스텝 3 / 3 (3홉 의존 체인에 경로 연산자 `shop:dependsOn+` 적용해 모든 간접 의존 대상 조회 + JUnit 테스트 — 코드 작성 대기)
+- 다음 액션: 학습자가 `O16OptionalAndPropertyPath.java`에 스텝 3(3홉 `dependsOn` 체인 추가 + `shop:dependsOn+` 조회 메서드)을 작성·실행하면 AI가 `O16OptionalAndPropertyPathTest.java` 작성 및 `check.ps1` 검증 후 `O1-6` 및 `O1` 단계 전체를 완료한다.
 
 ## 커리큘럼 조정 기록
 
