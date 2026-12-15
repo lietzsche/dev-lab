@@ -27,6 +27,15 @@ public final class O15SparqlBasics {
         }
         ORDER BY ?order
     """;
+    public static final String TYPO_JOIN_SPARQL = """
+        PREFIX shop: <https://shopops.example/ns#>
+        SELECT ?order ?team
+        WHERE {
+            ?order shop:usesService ?service .
+            ?servce shop:ownedBy ?team .
+        }
+        ORDER BY ?order ?team
+    """;
 
     private O15SparqlBasics() {
     }
@@ -46,10 +55,13 @@ public final class O15SparqlBasics {
                 """;
 
         System.out.println(runOrderTeamQuery(model, sparql, "order", "service"));
-        System.out.println(runOrderTeamQuery(model, ORDER_TEAM_SPARQL, "order", "team"));
+        System.out.println("ORDER_TEAM_SPARQL: " + runOrderTeamQuery(model, ORDER_TEAM_SPARQL, "order", "team"));
+        System.out.println("ORDER_TEAM_SPARQL size: " + runOrderTeamQuery(model, ORDER_TEAM_SPARQL, "order", "team").size());
+        System.out.println("TYPO_JOIN_SPARQL: " + runOrderTeamQuery(model, TYPO_JOIN_SPARQL, "order", "team"));
+        System.out.println("TYPO_JOIN_SPARQL size: " + runOrderTeamQuery(model, TYPO_JOIN_SPARQL, "order", "team").size());
     }
 
-    private static List<String> runOrderTeamQuery(Model model, String sparql, String firstVar, String secondVar) {
+    public static List<String> runOrderTeamQuery(Model model, String sparql, String firstVar, String secondVar) {
         List<String> rows = new ArrayList<>();
 
         try (QueryExecution qe = QueryExecution.model(model).query(sparql).build()) {
