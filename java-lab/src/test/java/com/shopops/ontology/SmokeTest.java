@@ -22,6 +22,6 @@ class SmokeTest {
         }
 
         String output = buffer.toString(StandardCharsets.UTF_8);
-        assertTrue(output.contains("O1-4 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID 시작"));
+        assertTrue(output.contains("O1-5 SQL SELECT/JOIN과 비교하는 첫 그래프 질의(SPARQL 기본) 시작"));
     }
 }
