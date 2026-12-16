@@ -1,1 +1,15 @@
 # O2-1: ShopOps TBox (설계도)
+
+@prefix shop: <http://shopops.example/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+shop:Asset a rdfs:Class .
+shop:Customer a rdfs:Class .
+shop:OwnerTeam a rdfs:Class .
+
+shop:Service a rdfs:Class ; rdfs:subClassOf shop:Asset .
+shop:DataPipeline a rdfs:Class ; rdfs:subClassOf shop:Asset .
+shop:CriticalAsset a rdfs:Class ; rdfs:subClassOf shop:Asset .
+
+shop:VipCustomer a rdfs:Class ; rdfs:subClassOf shop:Customer .
+shop:EnterpriseCustomer a rdfs:Class ; rdfs:subClassOf shop:Customer .
