@@ -45,6 +45,21 @@ public final class O21MultiClassification {
         System.out.println("findedByMinsu: " + findedByMinsu);
         List<String> findedByPaymentApi = findDirectTypes(combined, NS + "paymentApi");
         System.out.println("findedByPaymentApi: " + findedByPaymentApi);
+
+        String newAboxTurtle = """
+            @prefix shop: <https://shopops.example/ns#> .
+            shop:younghee a shop:VipCustomer .
+            """;
+        Model mixed = ModelFactory.createDefaultModel();
+        mixed.add(tbox);
+        mixed.add(abox);
+        mixed.removeAll();
+        RDFParser.fromString(newAboxTurtle, Lang.TURTLE).parse(mixed);
+        System.out.println("mixed count sub class: " + countSubClassAxioms(mixed));
+        Model separated = replaceAboxKeepingTbox(tbox, newAboxTurtle);
+        System.out.println("separated count sub class: " + countSubClassAxioms(separated));
+        System.out.println("younghee's direct type in separated: " + findDirectTypes(separated, NS + "younghee"));
+        System.out.println("minsu's direct type in separated: " + findDirectTypes(separated, NS + "minsu"));
     }
 
     public static Model loadTurtleResource(String resourcePath) {
@@ -67,5 +82,15 @@ public final class O21MultiClassification {
                 .map(stat -> model.shortForm(stat.getObject().asResource().getURI()))
                 .sorted()
                 .toList();
+    }
+
+    public static Model replaceAboxKeepingTbox(Model tbox, String newAboxTurtle) {
+        Model newAbox = ModelFactory.createDefaultModel();
+        RDFParser.fromString(newAboxTurtle, Lang.TURTLE).parse(newAbox);
+        return ModelFactory.createUnion(tbox, newAbox);
+    }
+
+    public static long countSubClassAxioms(Model model) {
+        return model.listStatements(null, RDFS.subClassOf, (RDFNode) null).toList().size();
     }
 }
