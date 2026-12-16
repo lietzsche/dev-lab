@@ -4,9 +4,9 @@
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O2-1. Java/TS 상속과 다른 "다중 분류" 계층
-- 상태: 진행 중
-- 현재 스텝: 스텝 3 / 3 (실패·복구: TBox·ABox를 한 파일/모델에 섞어 데이터만 교체하려다 설계도까지 지워지는 사고 재현 및 분리 로드로 복구 + JUnit 테스트 — 코드 작성 대기)
-- 다음 액션: 학습자가 `O21MultiClassification.java`에 스텝 3(혼재 모델 `removeAll()` 교체 시 `subClassOf` 설계도 유실 재현 및 TBox/ABox 분리 교체 복구)을 작성·실행하면 AI가 `O21MultiClassificationTest.java` 작성 및 `check.ps1` 검증 후 `O2-1`을 완료한다.
+- 상태: 완료
+- 현재 스텝: 완료 (3 / 3)
+- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O2-2`(검증이 아니라 추론: `domain`과 `range`의 반전)를 시작한다.
 
 ## 커리큘럼 조정 기록
 
@@ -35,7 +35,7 @@
 | **O1-4** | 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID | 익명 노드 저장·재로드 시 내부 ID 변경으로 참조가 끊기는 현상을 체험하고 결정론적 IRI로 복구 | O1-3 | 완료 | `O14BlankNodeAndFixedId.java` · `O14BlankNodeAndFixedIdTest.java` · `check.ps1` 통과 |
 | **O1-5** | SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본) | Jena ARQ `QueryExecution`으로 `PREFIX`·`SELECT`·1~2홉 기본 패턴 조회와 변수 오타 실패 확인 | O1-4 | 완료 | `O15SparqlBasics.java` · `O15SparqlBasicsTest.java` · `check.ps1` 통과 |
 | **O1-6** | 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`) | `LEFT JOIN`에 해당하는 `OPTIONAL`과 재귀 CTE를 대체하는 경로 연산자 `+`로 다중 홉 탐색 | O1-5 | 완료 | `O16OptionalAndPropertyPath.java` · `O16OptionalAndPropertyPathTest.java` · `check.ps1` 통과 |
-| **O2-1** | Java/TS 상속과 다른 "다중 분류" 계층 | 한 개체가 동시에 `VIP고객`이자 `기업고객`이 되는 계층을 TBox/ABox `.ttl` 파일로 분리 | O1-6 | 진행 중 | - |
+| **O2-1** | Java/TS 상속과 다른 "다중 분류" 계층 | 한 개체가 동시에 `VIP고객`이자 `기업고객`이 되는 계층을 TBox/ABox `.ttl` 파일로 분리 | O1-6 | 완료 | `shopops_tbox.ttl` · `shopops_abox.ttl` · `O21MultiClassification.java` · `O21MultiClassificationTest.java` · `check.ps1` 통과 |
 | **O2-2** | 검증이 아니라 추론: `domain`과 `range`의 반전 | DB 제약조건처럼 보이지만 실제로는 타입을 자동 추론하는 `domain`/`range`를 `RDFSModel`로 재현 | O2-1 | 대기 | - |
 | **O2-3** | 없으면 틀린 것(DB/CWA) vs 아직 모르는 것(온톨로지/OWA) | 닫힌 세계(CWA)와 열린 세계(OWA) 차이를 담당 팀 미기재 서비스 예제로 비교 | O2-2 | 대기 | - |
 | **O2-4** | 관계를 자동으로 늘려주는 OWL 규칙 (`Transitive` · `Inverse`) | 전이(`TransitiveProperty`)와 역관계(`inverseOf`)로 코드 없이 다중 홉·역방향 관계 확장 | O2-3 | 대기 | - |
@@ -120,9 +120,9 @@
 ### O2-1. Java/TS 상속과 다른 "다중 분류" 계층
 
 - 계획: `shopops_tbox.ttl`에 `a`와 `rdfs:subClassOf`로 클래스 계층을 작성·로드(스텝 1) → `shopops_abox.ttl`에 한 개체가 2개 클래스에 동시에 속하는 다중 분류를 넣고 TBox·ABox를 따로 로드해 합치기(스텝 2) → TBox·ABox 혼재 파일 교체 시 설계도 유실 실패 재현 및 분리 로드로 복구 + JUnit 테스트(스텝 3) 순서로 진행한다.
-- 관찰 증거:
-- 실패와 복구:
-- 배운 점:
+- 관찰 증거: `Main` 실행으로 `tbox(13)` + `abox(6)` = `combined(19)`, 다중 분류(`minsu -> [EnterpriseCustomer, VipCustomer]`, `paymentApi -> [CriticalAsset, Service]`), 혼재 교체 시 `subClassOf == 0` vs 분리 교체 시 `subClassOf == 5`·`younghee -> [VipCustomer]`·`minsu -> []`를 확인하고 `O21MultiClassificationTest` 및 `scripts/check.ps1` 통과.
+- 실패와 복구: (1) `shopops_tbox.ttl`에서 `@prefix rdfs:` 누락(`Undefined prefix`) 및 `https://` 오타로 `RDFS.subClassOf` 조회가 `[]`이 된 실패 → W3C 표준 `http://www.w3.org/2000/01/rdf-schema#`로 복구, (2) `shopops_abox.ttl`과 `NS`의 `http://` vs `tbox`의 `https://` 불일치 → 우리 도메인 `shop:` 전체를 `https://shopops.example/ns#`로 통일, (3) TBox·ABox 혼재 모델 `removeAll()` 교체 시 `subClassOf` 0건으로 설계도 유실 → 불변 TBox + 교체 가능한 ABox 분리 후 `ModelFactory.createUnion(tbox, newAbox)` 스냅샷 교체로 복구.
+- 배운 점: 온톨로지에서는 한 개체가 여러 클래스에 동시에 속하는 다중 분류(`a :VipCustomer, :EnterpriseCustomer`)가 자연스럽다. W3C 표준 네임스페이스(`rdf`/`rdfs`/`owl`/`xsd`)는 항상 `http://`를 쓰며, 설계도(TBox)와 실제 데이터(ABox)는 둘 다 Triple이므로 파일·그래프 저장소를 물리적으로 분리해야 매일 ABox 배치 교체 시 TBox가 손상되지 않는다.
 
 ### O2-2. 검증이 아니라 추론: `domain`과 `range`의 반전
 
