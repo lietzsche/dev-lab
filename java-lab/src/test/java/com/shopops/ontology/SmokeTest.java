@@ -22,6 +22,6 @@ class SmokeTest {
         }
 
         String output = buffer.toString(StandardCharsets.UTF_8);
-        assertTrue(output.contains("O1-6 누락을 막는 OPTIONAL과 다중 홉 경로(+) 시작"));
+        assertTrue(output.contains("O2-1 Java/TS 상속과 다른 다중 분류 계층 시작"));
     }
 }
