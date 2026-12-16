@@ -5,8 +5,8 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O2-1. Java/TS 상속과 다른 "다중 분류" 계층
 - 상태: 진행 중
-- 현재 스텝: 스텝 1 / 3 (Turtle `a`와 `rdfs:subClassOf`로 `shopops_tbox.ttl` 설계도 작성 및 Java에서 로드·확인 — 코드 작성 대기)
-- 다음 액션: 학습자가 `shopops_tbox.ttl`에 클래스 계층을 작성하고 `O21MultiClassification.java`에서 로드해 출력하면 확인 후 스텝 2(`shopops_abox.ttl` 다중 분류 및 분리 로드·병합)로 넘어간다.
+- 현재 스텝: 스텝 2 / 3 (`shopops_abox.ttl`에 다중 분류 데이터 작성 및 TBox·ABox 분리 로드·병합 — 코드 작성 대기)
+- 다음 액션: 학습자가 `shopops_abox.ttl`에 다중 분류 개체(`:minsu`, `:paymentApi`)를 작성하고 `O21MultiClassification.java`에서 TBox·ABox를 따로 로드해 합쳐 출력하면 확인 후 스텝 3(혼재 파일 실패·복구 + JUnit 테스트)으로 넘어간다.
 
 ## 커리큘럼 조정 기록
 
