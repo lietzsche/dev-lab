@@ -9,8 +9,10 @@ import org.apache.commons.lang3.exception.UncheckedException;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.riot.Lang;
 import org.apache.jena.riot.RDFParser;
+import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
 
 /**
@@ -33,6 +35,16 @@ public final class O21MultiClassification {
                                             .map(stat -> tbox.shortForm(stat.getSubject().getURI()) + "sub class of " + tbox.shortForm(stat.getResource().getURI()))
                                             .collect(Collectors.toList());
         System.out.println("tbox sub classes: " + subClasses);
+
+        Model abox = loadTurtleResource("/ontology/shopops_abox.ttl");
+        Model combined = ModelFactory.createUnion(tbox, abox);
+        System.out.println("tbox size: " + tbox.size());
+        System.out.println("abox size: " + abox.size());
+        System.out.println("combined size: " + combined.size());
+        List<String> findedByMinsu = findDirectTypes(combined, NS + "minsu");
+        System.out.println("findedByMinsu: " + findedByMinsu);
+        List<String> findedByPaymentApi = findDirectTypes(combined, NS + "paymentApi");
+        System.out.println("findedByPaymentApi: " + findedByPaymentApi);
     }
 
     public static Model loadTurtleResource(String resourcePath) {
@@ -46,5 +58,14 @@ public final class O21MultiClassification {
             throw new UncheckedException(e);
         }
         return model;
+    }
+
+    public static List<String> findDirectTypes(Model model, String entityUri) {
+        Resource entity = model.getResource(entityUri);
+        return model.listStatements(entity, RDF.type, (RDFNode) null)
+                .toList().stream()
+                .map(stat -> model.shortForm(stat.getObject().asResource().getURI()))
+                .sorted()
+                .toList();
     }
 }

@@ -1,0 +1,8 @@
+# O2-1: ShopOps ABox (실제 데이터)
+
+@prefix shop: <https://shopops.example/ns#> .
+
+shop:minsu a shop:VipCustomer, shop:EnterpriseCustomer .
+shop:paymentApi a shop:Service, shop:CriticalAsset .
+shop:ordersPipe a shop:DataPipeline .
+shop:teamPay a shop:OwnerTeam .
