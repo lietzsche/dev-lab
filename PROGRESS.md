@@ -3,10 +3,10 @@
 ## 현재
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
-- 단계: O2-1. Java/TS 상속과 다른 "다중 분류" 계층
-- 상태: 완료
-- 현재 스텝: 완료 (3 / 3)
-- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O2-2`(검증이 아니라 추론: `domain`과 `range`의 반전)를 시작한다.
+- 단계: O2-2. 검증이 아니라 추론: `domain`과 `range`의 반전
+- 상태: 진행 중
+- 현재 스텝: 스텝 1 / 3 (`shopops_tbox.ttl`에 `dependsOn`·`ownedBy`·`hasTier`의 `ObjectProperty`/`DatatypeProperty` 및 `rdfs:domain`/`rdfs:range` 선언 — 코드 작성 대기)
+- 다음 액션: 학습자가 `shopops_tbox.ttl`에 3개 속성의 `domain`/`range`를 추가하고 `O22DomainRangeInference.java`에서 로드해 출력하면 확인 후 스텝 2(`createRDFSModel` 타입 추론 반전 관찰)로 넘어간다.
 
 ## 커리큘럼 조정 기록
 
@@ -36,7 +36,7 @@
 | **O1-5** | SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본) | Jena ARQ `QueryExecution`으로 `PREFIX`·`SELECT`·1~2홉 기본 패턴 조회와 변수 오타 실패 확인 | O1-4 | 완료 | `O15SparqlBasics.java` · `O15SparqlBasicsTest.java` · `check.ps1` 통과 |
 | **O1-6** | 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`) | `LEFT JOIN`에 해당하는 `OPTIONAL`과 재귀 CTE를 대체하는 경로 연산자 `+`로 다중 홉 탐색 | O1-5 | 완료 | `O16OptionalAndPropertyPath.java` · `O16OptionalAndPropertyPathTest.java` · `check.ps1` 통과 |
 | **O2-1** | Java/TS 상속과 다른 "다중 분류" 계층 | 한 개체가 동시에 `VIP고객`이자 `기업고객`이 되는 계층을 TBox/ABox `.ttl` 파일로 분리 | O1-6 | 완료 | `shopops_tbox.ttl` · `shopops_abox.ttl` · `O21MultiClassification.java` · `O21MultiClassificationTest.java` · `check.ps1` 통과 |
-| **O2-2** | 검증이 아니라 추론: `domain`과 `range`의 반전 | DB 제약조건처럼 보이지만 실제로는 타입을 자동 추론하는 `domain`/`range`를 `RDFSModel`로 재현 | O2-1 | 대기 | - |
+| **O2-2** | 검증이 아니라 추론: `domain`과 `range`의 반전 | DB 제약조건처럼 보이지만 실제로는 타입을 자동 추론하는 `domain`/`range`를 `RDFSModel`로 재현 | O2-1 | 진행 중 | - |
 | **O2-3** | 없으면 틀린 것(DB/CWA) vs 아직 모르는 것(온톨로지/OWA) | 닫힌 세계(CWA)와 열린 세계(OWA) 차이를 담당 팀 미기재 서비스 예제로 비교 | O2-2 | 대기 | - |
 | **O2-4** | 관계를 자동으로 늘려주는 OWL 규칙 (`Transitive` · `Inverse`) | 전이(`TransitiveProperty`)와 역관계(`inverseOf`)로 코드 없이 다중 홉·역방향 관계 확장 | O2-3 | 대기 | - |
 | **O2-5** | 논리 충돌을 선언하는 OWL 규칙 (`Disjoint` · `Functional`) | 배타 클래스(`disjointWith`)와 단일값(`FunctionalProperty`)으로 논리 모순 재현·복구 | O2-4 | 대기 | - |
@@ -126,7 +126,7 @@
 
 ### O2-2. 검증이 아니라 추론: `domain`과 `range`의 반전
 
-- 계획:
+- 계획: `shopops_tbox.ttl`에 `dependsOn`·`ownedBy`·`hasTier` 속성의 `domain`/`range` 선언(스텝 1) → Jena `ModelFactory.createRDFSModel(tbox, abox)`로 `OwnerTeam`에 `dependsOn`을 연결했을 때 에러 대신 `Service`로 자동 분류되는 반전 확인(스텝 2) → 범용 속성 `ownedBy`의 `domain`을 `Service`로 좁게 선언해 `DataPipeline`이 `Service`로 오분류되는 실패 재현 및 `Asset`으로 복구 + JUnit 테스트(스텝 3) 순서로 진행한다.
 - 관찰 증거:
 - 실패와 복구:
 - 배운 점:
