@@ -2,13 +2,17 @@ package com.shopops.ontology.lessons;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.List;
 
 import org.apache.commons.lang3.exception.UncheckedException;
+import org.apache.jena.rdf.model.InfModel;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.riot.Lang;
 import org.apache.jena.riot.RDFParser;
+import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
 
 /**
@@ -38,5 +42,26 @@ public final class O22DomainRangeInference {
         System.out.println("tbox domain count: " + tboxDomainCount);
         int tboxRangeCount = tbox.listStatements(null, RDFS.range, (RDFNode) null).toList().size();
         System.out.println("tbox range count: " + tboxRangeCount);
+
+        Model abox = O21MultiClassification.loadTurtleResource("/ontology/shopops_abox.ttl");
+        abox.getResource(NS + "teamPay")
+            .addProperty(
+                abox.createProperty(NS + "dependsOn"),
+                abox.getResource(NS + "ordersPipe")
+            );
+        InfModel inf = ModelFactory.createRDFSModel(tbox, abox);
+        System.out.printf("추론전: %s, 추론후: %s\n", findShopTypes(abox, NS + "minsu"), findShopTypes(inf, NS + "minsu"));
+        System.out.printf("추론전: %s, 추론후: %s\n", findShopTypes(abox, NS + "teamPay"), findShopTypes(inf, NS + "teamPay"));
+    }
+
+    public static List<String> findShopTypes(Model model, String entityUri) {
+        Resource entity = model.getResource(entityUri);
+        return model.listStatements(entity, RDF.type, (RDFNode) null)
+                                                                .toList().stream()
+                                                                .map(stat -> stat.getObject().asResource().getURI())
+                                                                .filter(uri -> uri != null && uri.startsWith(NS))
+                                                                .map(model::shortForm)
+                                                                .sorted()
+                                                                .toList();
     }
 }
