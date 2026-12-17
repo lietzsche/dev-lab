@@ -5,8 +5,8 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O2-2. 검증이 아니라 추론: `domain`과 `range`의 반전
 - 상태: 진행 중
-- 현재 스텝: 스텝 1 / 3 (`shopops_tbox.ttl`에 `dependsOn`·`ownedBy`·`hasTier`의 `ObjectProperty`/`DatatypeProperty` 및 `rdfs:domain`/`rdfs:range` 선언 — 코드 작성 대기)
-- 다음 액션: 학습자가 `shopops_tbox.ttl`에 3개 속성의 `domain`/`range`를 추가하고 `O22DomainRangeInference.java`에서 로드해 출력하면 확인 후 스텝 2(`createRDFSModel` 타입 추론 반전 관찰)로 넘어간다.
+- 현재 스텝: 스텝 2 / 3 (Jena `ModelFactory.createRDFSModel(tbox, abox)` 추론기 실행 및 `OwnerTeam`이 `Service`로 자동 분류되는 반전 관찰 — 코드 작성 대기)
+- 다음 액션: 학습자가 `O22DomainRangeInference.java`에 스텝 2(`createRDFSModel` 실행 + `teamPay dependsOn ordersPipe` 오연결 시 자동 타입 추론 관찰)를 작성·실행하면 확인 후 스텝 3(`ownedBy` 좁은 `domain` 오분류 재현·복구 + JUnit 테스트)으로 넘어간다.
 
 ## 커리큘럼 조정 기록
 
