@@ -1,7 +1,9 @@
 # O2-1: ShopOps TBox (설계도)
 
-@prefix shop: <http://shopops.example/ns#> .
+@prefix shop: <https://shopops.example/ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 shop:Asset a rdfs:Class .
 shop:Customer a rdfs:Class .
@@ -13,3 +15,15 @@ shop:CriticalAsset a rdfs:Class ; rdfs:subClassOf shop:Asset .
 
 shop:VipCustomer a rdfs:Class ; rdfs:subClassOf shop:Customer .
 shop:EnterpriseCustomer a rdfs:Class ; rdfs:subClassOf shop:Customer .
+
+shop:dependsOn a owl:ObjectProperty ;
+    rdfs:domain shop:Service ;
+    rdfs:range shop:Asset .
+
+shop:ownedBy a owl:ObjectProperty ;
+    rdfs:domain shop:Asset ;
+    rdfs:range shop:OwnerTeam .
+
+shop:hasTier a owl:DatatypeProperty ;
+    rdfs:domain shop:Service ;
+    rdfs:range xsd:integer .
