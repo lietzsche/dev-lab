@@ -52,6 +52,27 @@ public final class O22DomainRangeInference {
         InfModel inf = ModelFactory.createRDFSModel(tbox, abox);
         System.out.printf("추론전: %s, 추론후: %s\n", findShopTypes(abox, NS + "minsu"), findShopTypes(inf, NS + "minsu"));
         System.out.printf("추론전: %s, 추론후: %s\n", findShopTypes(abox, NS + "teamPay"), findShopTypes(inf, NS + "teamPay"));
+
+        String pipelineAbox = """
+            @prefix shop: <https://shopops.example/ns#> .
+            shop:ordersPipe a shop:DataPipeline ;
+                shop:ownedBy shop:teamPay .
+            """;
+        String narrowTboxTurtle = """
+            @prefix shop: <https://shopops.example/ns#> .
+            @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+            @prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+            shop:Service rdfs:subClassOf shop:Asset .
+            shop:DataPipeline rdfs:subClassOf shop:Asset .
+            shop:ownedBy a owl:ObjectProperty ;
+                rdfs:domain shop:Service ;
+                rdfs:range shop:OwnerTeam .
+            """;
+        Model narrowTbox = ModelFactory.createDefaultModel();
+        RDFParser.fromString(narrowTboxTurtle, Lang.TURTLE).parse(narrowTbox);
+        System.out.println("실패(좁은 domain): " + inferTypesForTurtle(narrowTbox, pipelineAbox, NS + "ordersPipe"));
+        System.out.println("복구(Asset domain): " + inferTypesForTurtle(tbox, pipelineAbox, NS + "ordersPipe"));
     }
 
     public static List<String> findShopTypes(Model model, String entityUri) {
@@ -63,5 +84,12 @@ public final class O22DomainRangeInference {
                                                                 .map(model::shortForm)
                                                                 .sorted()
                                                                 .toList();
+    }
+
+    public static List<String> inferTypesForTurtle(Model tbox, String aboxTurtle, String entityUri) {
+        Model abox = ModelFactory.createDefaultModel();
+        RDFParser.fromString(aboxTurtle, Lang.TURTLE).lang(Lang.TURTLE).parse(abox);
+        InfModel inf = ModelFactory.createRDFSModel(tbox, abox);
+        return findShopTypes(inf, entityUri);
     }
 }
