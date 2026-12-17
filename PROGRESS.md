@@ -5,8 +5,8 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O2-2. 검증이 아니라 추론: `domain`과 `range`의 반전
 - 상태: 진행 중
-- 현재 스텝: 스텝 2 / 3 (Jena `ModelFactory.createRDFSModel(tbox, abox)` 추론기 실행 및 `OwnerTeam`이 `Service`로 자동 분류되는 반전 관찰 — 코드 작성 대기)
-- 다음 액션: 학습자가 `O22DomainRangeInference.java`에 스텝 2(`createRDFSModel` 실행 + `teamPay dependsOn ordersPipe` 오연결 시 자동 타입 추론 관찰)를 작성·실행하면 확인 후 스텝 3(`ownedBy` 좁은 `domain` 오분류 재현·복구 + JUnit 테스트)으로 넘어간다.
+- 현재 스텝: 스텝 3 / 3 (실패·복구: 범용 속성 `ownedBy`의 `domain`을 `Service`로 좁게 선언해 `DataPipeline`이 `Service`로 오분류되는 실패 재현 → `Asset`으로 복구 + JUnit 테스트 — 코드 작성 대기)
+- 다음 액션: 학습자가 `O22DomainRangeInference.java`에 스텝 3(좁은 `domain` TBox에서 `ordersPipe` 오분류 재현 및 `shopops_tbox.ttl` `Asset` 복구 비교)을 작성·실행하면 AI가 `O22DomainRangeInferenceTest.java` 작성 및 `check.ps1` 검증 후 `O2-2`를 완료한다.
 
 ## 커리큘럼 조정 기록
 
