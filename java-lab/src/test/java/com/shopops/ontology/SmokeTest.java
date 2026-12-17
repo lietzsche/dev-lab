@@ -22,6 +22,6 @@ class SmokeTest {
         }
 
         String output = buffer.toString(StandardCharsets.UTF_8);
-        assertTrue(output.contains("O2-1 Java/TS 상속과 다른 다중 분류 계층 시작"));
+        assertTrue(output.contains("O2-2 검증이 아니라 추론: domain과 range의 반전 시작"));
     }
 }
