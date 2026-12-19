@@ -3,10 +3,11 @@
 ## 현재
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
-- 단계: O2-2. 검증이 아니라 추론: `domain`과 `range`의 반전
-- 상태: 완료
-- 현재 스텝: 완료 (3 / 3)
-- 다음 액션: 사용자가 `넘어가자`고 요청하면 `O2-3`(없으면 틀린 것 DB/CWA vs 아직 모르는 것 온톨로지/OWA)을 시작한다.
+- 단계: O1-7. SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표 (SPARQL 보강 시작)
+- 상태: 대기
+- 현재 스텝: 시작 전 (0 / 4)
+- 직전 완료: O2-2. 검증이 아니라 추론: `domain`과 `range`의 반전
+- 다음 액션: 사용자가 시작을 요청하면 `O1-7`을 시작한다(fixture `shopops_sparql.ttl`과 빈 골격 준비 → 스텝 1). SPARQL 보강 `O1-7`~`O1-10`을 마친 뒤 `O2-3`으로 돌아간다.
 
 ## 커리큘럼 조정 기록
 
@@ -15,6 +16,8 @@
 - 2026-12-10 (3차): 가장 익숙한 **Java 17 (`java-lab/`, Maven + Apache Jena)**로 온톨로지 핵심 개념(`O0-1`~`O4-3`, 16소단원)을 **1단원부터 처음부터 직접 코딩**하며 언어 장벽 없이 체화하고, Java 구간이 끝난 뒤 **`O5-1`(Python 전환 브릿지)부터 Python으로 이어 붙여** OntoBricks·FastMCP(`O5`~`O6`, 9소단원)까지 완성하는 **총 7단계 25소단원** 구조로 깔끔하게 재정비했다. (기존 Python 워밍업 파일은 정리하고 1단원부터 새 출발)
 - 2026-12-10 (환경 정비): `O1-1` 착수 전에 `CURRICULUM.md` O1~O4 세부 설명에 남아 있던 Python(`rdflib`·`owlrl`·`pyshacl`) 표기를 Apache Jena 기준(`Model`·`Resource`·`Literal`·`XSDDatatype`·ARQ·`InfModel`·Jena SHACL·`Dataset`)으로 맞췄다. 전역 Maven 없이 Ubuntu·Windows 양쪽에서 돌도록 Maven Wrapper(`mvnw`/`mvnw.cmd`, Maven 3.9.16)와 `scripts/setup.ps1`, `.gitattributes`(줄바꿈 규칙)를 추가하고, `pom.xml`에 Apache Jena `5.6.0`(JDK 17 호환)을 등록했다. 통합 검증 스크립트는 Java 테스트를 건너뛰지 않고 반드시 실행한다.
 - 2026-12-10 (4차 — 전수검사 및 미세 스텝 분할): `O1-1` 시작 시 새 라이브러리(Apache Jena) API와 개념(IRI·Literal·XSD·언어 태그)이 한 단원에 과밀하게 몰리는 문제를 발견해 커리큘럼 전체(`O1`~`O6`)를 전수검사했다. 새 문법·API가 몰린 6개 단원을 각각 2개로 분리해 **총 7단계 31소단원**(Java 핵심 21 + Python/OntoBricks/AX 10)으로 조정했다(`O1` 3→6, `O2` 4→5, `O3` 4→5, `O5` 5→6). 또한 `AGENTS.md`에 **한 턴당 새 API·문법 2~3개 제한**과 **1:1 대응표 우선** 규칙을 추가하고, `CURRICULUM.md`의 모든 미완료 소단원(`O1-1`~`O6-4`)에 **`스텝 분해`(3~4개 미세 스텝)**를 명시해 어느 머신·세션에서 이어받아도 차근차근 진행할 수 있게 했다. (`O0-1`~`O0-2` 완료 기록은 그대로 유지)
+
+- 2026-12-19 (5차 — Claude 전환 & SPARQL 보강): 학습 도구를 Claude(Opus)로 옮기면서 "진행이 너무 빠르다", "왜 그런지 설명이 부족하다", "지난 내용이 기억나지 않는다"는 어려움을 반영해 `AGENTS.md`를 고쳤다. 새 용어·API 개수 제한은 유지하되 설명 깊이는 줄이지 않도록 명시하고, 통과 후 자동으로 다음 스텝에 들어가지 않기, 매 스텝 "왜·동작 원리" 블록, 직전 스텝 복습, 자기 말로 설명해 보기, 응답 형식 템플릿, VS Code 패널 폭에 맞춘 좁은 코드·표 규칙을 추가했다. 또 `O1-5`~`O1-6`에서 SPARQL을 짧게 지나가 이후 이해에 구멍이 생겨, SPARQL 문법을 체계적으로 다시 익히는 `O1-7`~`O1-10` 4소단원을 추가해 **총 7단계 35소단원**(Java 핵심 25 + Python/OntoBricks/AX 10)으로 조정했다. 번호는 `O1`이지만 진행은 `O2-2` 다음·`O2-3` 앞이며, 누적 정리용 `SPARQL_CHEATSHEET.md`를 만들었다.
 
 ## 체크포인트 지도
 
@@ -35,9 +38,13 @@
 | **O1-4** | 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID | 익명 노드 저장·재로드 시 내부 ID 변경으로 참조가 끊기는 현상을 체험하고 결정론적 IRI로 복구 | O1-3 | 완료 | `O14BlankNodeAndFixedId.java` · `O14BlankNodeAndFixedIdTest.java` · `check.ps1` 통과 |
 | **O1-5** | SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본) | Jena ARQ `QueryExecution`으로 `PREFIX`·`SELECT`·1~2홉 기본 패턴 조회와 변수 오타 실패 확인 | O1-4 | 완료 | `O15SparqlBasics.java` · `O15SparqlBasicsTest.java` · `check.ps1` 통과 |
 | **O1-6** | 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`) | `LEFT JOIN`에 해당하는 `OPTIONAL`과 재귀 CTE를 대체하는 경로 연산자 `+`로 다중 홉 탐색 | O1-5 | 완료 | `O16OptionalAndPropertyPath.java` · `O16OptionalAndPropertyPathTest.java` · `check.ps1` 통과 |
+| **O1-7** | SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표 | `?변수` 빈칸이 있는 패턴에 값이 채워져 결과 행이 되는 원리, 변수 위치 자유, 축약 문법, `DISTINCT`·`ORDER BY`·`LIMIT` | O2-2 | 대기 | - |
+| **O1-8** | 조건 걸기: `FILTER`와 값의 타입, `BIND` | SQL `WHERE` 조건에 해당하는 `FILTER`(숫자·날짜·문자열·언어)와 계산 열 `BIND`, 타입 불일치로 조용히 빠지는 행 | O1-7 | 대기 | - |
+| **O1-9** | 묶고, 합치고, 없는 것 찾기: 집계 · `UNION` · 부정 | `GROUP BY`·`COUNT`·`HAVING`, `UNION`·`VALUES`, `FILTER NOT EXISTS`·`MINUS`로 "없는 것" 찾기 | O1-8 | 대기 | - |
+| **O1-10** | 경로 연산자 · `ASK`/`CONSTRUCT` · 추론 그래프 질의 | `/`·`^`·`*`·`\|` 경로, 참/거짓 `ASK`와 새 그래프 `CONSTRUCT`, 원본 vs 추론 모델 질의 차이, 안전한 쿼리 조립 | O1-9 | 대기 | - |
 | **O2-1** | Java/TS 상속과 다른 "다중 분류" 계층 | 한 개체가 동시에 `VIP고객`이자 `기업고객`이 되는 계층을 TBox/ABox `.ttl` 파일로 분리 | O1-6 | 완료 | `shopops_tbox.ttl` · `shopops_abox.ttl` · `O21MultiClassification.java` · `O21MultiClassificationTest.java` · `check.ps1` 통과 |
 | **O2-2** | 검증이 아니라 추론: `domain`과 `range`의 반전 | DB 제약조건처럼 보이지만 실제로는 타입을 자동 추론하는 `domain`/`range`를 `RDFSModel`로 재현 | O2-1 | 완료 | `shopops_tbox.ttl` · `O22DomainRangeInference.java` · `O22DomainRangeInferenceTest.java` · `check.ps1` 통과 |
-| **O2-3** | 없으면 틀린 것(DB/CWA) vs 아직 모르는 것(온톨로지/OWA) | 닫힌 세계(CWA)와 열린 세계(OWA) 차이를 담당 팀 미기재 서비스 예제로 비교 | O2-2 | 대기 | - |
+| **O2-3** | 없으면 틀린 것(DB/CWA) vs 아직 모르는 것(온톨로지/OWA) | 닫힌 세계(CWA)와 열린 세계(OWA) 차이를 담당 팀 미기재 서비스 예제로 비교 | O1-10 | 대기 | - |
 | **O2-4** | 관계를 자동으로 늘려주는 OWL 규칙 (`Transitive` · `Inverse`) | 전이(`TransitiveProperty`)와 역관계(`inverseOf`)로 코드 없이 다중 홉·역방향 관계 확장 | O2-3 | 대기 | - |
 | **O2-5** | 논리 충돌을 선언하는 OWL 규칙 (`Disjoint` · `Functional`) | 배타 클래스(`disjointWith`)와 단일값(`FunctionalProperty`)으로 논리 모순 재현·복구 | O2-4 | 대기 | - |
 | **O3-1** | 추론기 돌려보기: 내가 넣은 사실 vs 추론된 사실 | Jena OWL 추론기로 자동 추론된 새 사실(diff)을 눈으로 확인하고 원본과 분리 저장 | O2-5 | 대기 | - |
@@ -116,6 +123,34 @@
 - 관찰 증거: `Main` 실행으로 `requiredResult` 1건(`shipping-api` 누락), `optionalResult` 2건(`shipping-api -> NONE` 복구), `order/101` `dependsOn+` 3건(`payment-api`, `billing-api`, `order-pipeline`), `payment-api` `dependsOn+` 2건(`billing-api`, `order-pipeline`)을 확인하고 `O16OptionalAndPropertyPathTest` 및 `scripts/check.ps1` 통과.
 - 실패와 복구: 런북이 없는 `shipping-api`가 필수 패턴(`INNER JOIN`)에서 결과 자체가 통째로 사라진 실패를 `OPTIONAL { ?service shop:hasRunbook ?runbook . }`과 `row.getResource("runbook") != null` 분기 처리로 복구.
 - 배운 점: SPARQL의 `OPTIONAL`은 SQL `LEFT JOIN`에 대응해 누락을 막고, 경로 연산자 `+`(`shop:dependsOn+`)는 지정한 관계(`dependsOn`)만 1홉 이상 끝까지 따라가며 중간 노드와 끝 노드를 모두 수집한다(`ownedBy`·`hasRunbook` 같은 다른 관계는 타지 않음). 슬래시(`/`)가 든 리소스 주소는 SPARQL 쿼리에서 `<전체URI>` 꺾쇠 표기를 사용한다.
+
+### O1-7. SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표
+
+- 계획:
+- 관찰 증거:
+- 실패와 복구:
+- 배운 점:
+
+### O1-8. 조건 걸기: `FILTER`와 값의 타입, `BIND`
+
+- 계획:
+- 관찰 증거:
+- 실패와 복구:
+- 배운 점:
+
+### O1-9. 묶고, 합치고, 없는 것 찾기: 집계 · `UNION` · 부정
+
+- 계획:
+- 관찰 증거:
+- 실패와 복구:
+- 배운 점:
+
+### O1-10. 경로 연산자 · `ASK`/`CONSTRUCT` · 추론 그래프 질의
+
+- 계획:
+- 관찰 증거:
+- 실패와 복구:
+- 배운 점:
 
 ### O2-1. Java/TS 상속과 다른 "다중 분류" 계층
 

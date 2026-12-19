@@ -42,22 +42,22 @@ try {
 
     $headingIds = @(
         $curriculumLines |
-            ForEach-Object { if ($_ -match '^### \[(O[0-9]-[0-9])\]') { $Matches[1] } } |
+            ForEach-Object { if ($_ -match '^### \[(O[0-9]-[0-9]+)\]') { $Matches[1] } } |
             Sort-Object -Unique
     )
     $tableIds = @(
         $curriculumLines |
-            ForEach-Object { if ($_ -match '^\| \*\*(O[0-9]-[0-9])\*\* \|') { $Matches[1] } } |
+            ForEach-Object { if ($_ -match '^\| \*\*(O[0-9]-[0-9]+)\*\* \|') { $Matches[1] } } |
             Sort-Object -Unique
     )
     $progressIds = @(
         $progressLines |
-            ForEach-Object { if ($_ -match '^\| \*\*(O[0-9]-[0-9])\*\* \|') { $Matches[1] } } |
+            ForEach-Object { if ($_ -match '^\| \*\*(O[0-9]-[0-9]+)\*\* \|') { $Matches[1] } } |
             Sort-Object -Unique
     )
 
-    if ($headingIds.Count -ne 31) {
-        throw "커리큘럼 소단원은 31개여야 합니다. 현재: $($headingIds.Count)"
+    if ($headingIds.Count -ne 35) {
+        throw "커리큘럼 소단원은 35개여야 합니다. 현재: $($headingIds.Count)"
     }
     if (($headingIds -join ",") -ne ($tableIds -join ",") -or ($headingIds -join ",") -ne ($progressIds -join ",")) {
         throw "CURRICULUM.md와 PROGRESS.md의 단원 ID가 일치하지 않습니다."
@@ -65,15 +65,15 @@ try {
 
     $validStateCount = @(
         $progressLines |
-            Where-Object { $_ -match '^\| \*\*O[0-9]-[0-9]\*\* \|.*\| (\uB300\uAE30|\uC9C4\uD589 \uC911|\uC644\uB8CC) \|.*\|$' }
+            Where-Object { $_ -match '^\| \*\*O[0-9]-[0-9]+\*\* \|.*\| (\uB300\uAE30|\uC9C4\uD589 \uC911|\uC644\uB8CC) \|.*\|$' }
     ).Count
     $inProgressCount = @(
         $progressLines | Where-Object { $_ -match '\| \uC9C4\uD589 \uC911 \|' }
     ).Count
-    if ($validStateCount -ne 31 -or $inProgressCount -gt 1) {
+    if ($validStateCount -ne 35 -or $inProgressCount -gt 1) {
         throw "진도 상태가 유효하지 않거나 진행 중인 단원이 둘 이상입니다."
     }
-    Write-Host "  [OK] 31 IDs and valid progress states"
+    Write-Host "  [OK] 35 IDs and valid progress states"
 
     Write-Host "==> roadmap checkpoints"
     foreach ($doc in @("README.md", "CURRICULUM.md", "PROGRESS.md")) {
@@ -89,13 +89,18 @@ try {
 
     Write-Host "==> machine-specific path check"
     $forbidden = '(/mnt/[a-z]/|/home/[^/]+/|(^|\s)[A-Za-z]:[/\\])'
-    $filesToScan = Get-ChildItem -Recurse -File | Where-Object {
-        $_.FullName -notmatch '([\\/]\.git[\\/]|[\\/]\.venv[\\/]|[\\/]__pycache__[\\/]|[\\/]target[\\/])' -and
-        $_.Name -notin @("check.sh", "check.ps1")
-    }
+    # git이 추적하거나 추적할 수 있는 파일만 검사한다 (.gitignore 대상인
+    # .venv, target, .claude-me, 편집기 확장이 만든 파일 등은 제외).
+    $filesToScan = @(
+        git ls-files --cached --others --exclude-standard |
+            Where-Object {
+                (Test-Path -LiteralPath $_ -PathType Leaf) -and
+                ((Split-Path $_ -Leaf) -notin @("check.sh", "check.ps1"))
+            }
+    )
     $hits = @()
     foreach ($f in $filesToScan) {
-        $matchesFound = Select-String -Path $f.FullName -Pattern $forbidden -Encoding UTF8
+        $matchesFound = Select-String -LiteralPath $f -Pattern $forbidden -Encoding UTF8
         if ($matchesFound) {
             $hits += $matchesFound
         }

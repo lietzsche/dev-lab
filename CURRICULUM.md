@@ -20,10 +20,11 @@
 
 - **아는 것 → 모르는 것**: 모든 단원은 JSON/DB/Java·TS 비교에서 시작하고, 새 용어는 한 턴에 최대 1~2개만 도입한다.
 - **미세 스텝 & 새 API·문법 1스텝 제한**: 새 라이브러리나 문법(Apache Jena, Turtle, SPARQL, OWL, SHACL, R2RML, `rdflib`, FastMCP 등)을 처음 도입할 때 한 턴에 새 클래스·메서드·문법 요소를 최대 2~3개만 다룬다. 모든 소단원은 `스텝 분해`(3~4개 미세 스텝)대로 1스텝씩 작성·실행하며 진행한다.
-- **백문이 불여일타 (Java-first → Python 전환)**: 핵심 온톨로지(`O0`~`O4`, 21소단원)는 가장 익숙한 **Java 17 (`java-lab/`, Maven + Apache Jena)**로 1단원부터 처음부터 직접 코딩하며 개념을 100% 체화한다. Java 구간이 끝난 뒤 `O5-1`(표준 Python 문법 브릿지)과 `O5-2`(Jena→Python 온톨로지 라이브러리 전환)를 거쳐 OntoBricks와 MCP 에이전트(`O5`~`O6`, 10소단원)를 완성한다.
+- **백문이 불여일타 (Java-first → Python 전환)**: 핵심 온톨로지(`O0`~`O4`, 25소단원)는 가장 익숙한 **Java 17 (`java-lab/`, Maven + Apache Jena)**로 1단원부터 처음부터 직접 코딩하며 개념을 100% 체화한다. Java 구간이 끝난 뒤 `O5-1`(표준 Python 문법 브릿지)과 `O5-2`(Jena→Python 온톨로지 라이브러리 전환)를 거쳐 OntoBricks와 MCP 에이전트(`O5`~`O6`, 10소단원)를 완성한다.
 - **실패와 복구 필수**: 모든 소단원은 대표 실패 1가지를 직접 재현해 눈으로 확인하고 안전하게 복구한다.
 - **통일된 친숙 도메인 (`ShopOps`)**: 고객(`Customer`), 주문(`Order`), 상품(`Product`), 결제 서비스(`Service`), 주문 집계 파이프라인(`DataPipeline`), 담당 팀(`Team`).
-- **전체 범위**: 7단계(`O0`~`O6`), **31소단원** (Java 온톨로지 핵심 21소단원 + Python 전환·OntoBricks·AX 에이전트 10소단원).
+- **전체 범위**: 7단계(`O0`~`O6`), **35소단원** (Java 온톨로지 핵심 25소단원 + Python 전환·OntoBricks·AX 에이전트 10소단원).
+- **SPARQL 보강 (`O1-7`~`O1-10`)**: `O1-5`~`O1-6`에서 SPARQL을 기능 위주로 짧게 지나가 이후 단원(`O3-2` `CONSTRUCT`, `O3-5` `ASK`·경로, `O6` MCP 질의 도구) 이해에 구멍이 생겨, 문법을 체계적으로 다시 익히는 4소단원을 추가했다. 번호는 주제에 맞춰 `O1`에 두지만, **진행은 `O2-2` 다음·`O2-3` 앞**에서 한다(`선행` 열 기준).
 
 ## 로드맵 체크포인트
 
@@ -37,7 +38,7 @@
 | 단계 | 주제 | 단원 수 | 핵심 결과물 |
 | :--- | :--- | ---: | :--- |
 | **O0** | 온톨로지 첫 만남 (Java 17) | 2 | JSON·SQLite와 3요소 트리플 비교, 설계도(TBox)-데이터(ABox) 분리 |
-| **O1** | 표준 그래프로 한 걸음씩 (RDF · Turtle · SPARQL, Java/Jena) | 6 | Jena 첫 걸음(IRI), Literal·XSD 타입, Turtle 왕복, Blank Node 함정, SPARQL 기본·`OPTIONAL`·`+` 경로 |
+| **O1** | 표준 그래프로 한 걸음씩 (RDF · Turtle · SPARQL, Java/Jena) | 10 | Jena 첫 걸음(IRI), Literal·XSD 타입, Turtle 왕복, Blank Node 함정, SPARQL 기본·`OPTIONAL`·`+` 경로, SPARQL 체계 보강(패턴 매칭·FILTER·집계·부정·경로·ASK/CONSTRUCT) |
 | **O2** | 설계도와 추론의 규칙 (RDFS · OWL, Java/Jena) | 5 | `shopops_tbox.ttl` 설계 및 다중 분류·`domain`/`range`·OWA/CWA·관계 확장/충돌 규칙 |
 | **O3** | 자동 추론과 품질 검사 (OWL 추론 · 규칙 · SHACL, Java/Jena) | 5 | OWL 추론 diff, 결정론적 비즈니스 규칙, SHACL 기본·추론 결합 순서, 안전장치 |
 | **O4** | DB 테이블을 지식 그래프로 (R2RML 매핑, Java/JDBC) | 3 | SQLite 이커머스/운영 테이블 → R2RML 실체화·증분 갱신 파이프라인 |
@@ -56,9 +57,13 @@
 | **O1-4** | 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID | 익명 노드 저장·재로드 시 내부 ID 변경으로 참조가 끊기는 현상을 체험하고 결정론적 IRI로 복구 | O1-3 |
 | **O1-5** | SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본) | Jena ARQ `QueryExecution`으로 `PREFIX`·`SELECT`·1~2홉 기본 패턴 조회와 변수 오타 실패 확인 | O1-4 |
 | **O1-6** | 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`) | `LEFT JOIN`에 해당하는 `OPTIONAL`과 재귀 CTE를 대체하는 경로 연산자 `+`로 다중 홉 탐색 | O1-5 |
+| **O1-7** | SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표 | `?변수` 빈칸이 있는 패턴에 값이 채워져 결과 행이 되는 원리, 변수 위치 자유, 축약 문법, `DISTINCT`·`ORDER BY`·`LIMIT` | O2-2 |
+| **O1-8** | 조건 걸기: `FILTER`와 값의 타입, `BIND` | SQL `WHERE` 조건에 해당하는 `FILTER`(숫자·날짜·문자열·언어)와 계산 열 `BIND`, 타입 불일치로 조용히 빠지는 행 | O1-7 |
+| **O1-9** | 묶고, 합치고, 없는 것 찾기: 집계 · `UNION` · 부정 | `GROUP BY`·`COUNT`·`HAVING`, `UNION`·`VALUES`, `FILTER NOT EXISTS`·`MINUS`로 "없는 것" 찾기 | O1-8 |
+| **O1-10** | 경로 연산자 · `ASK`/`CONSTRUCT` · 추론 그래프 질의 | `/`·`^`·`*`·`\|` 경로, 참/거짓 `ASK`와 새 그래프 `CONSTRUCT`, 원본 vs 추론 모델 질의 차이, 안전한 쿼리 조립 | O1-9 |
 | **O2-1** | Java/TS 상속과 다른 "다중 분류" 계층 | 한 개체가 동시에 `VIP고객`이자 `기업고객`이 되는 계층을 TBox/ABox `.ttl` 파일로 분리 | O1-6 |
 | **O2-2** | 검증이 아니라 추론: `domain`과 `range`의 반전 | DB 제약조건처럼 보이지만 실제로는 타입을 자동 추론하는 `domain`/`range`를 `RDFSModel`로 재현 | O2-1 |
-| **O2-3** | 없으면 틀린 것(DB/CWA) vs 아직 모르는 것(온톨로지/OWA) | 닫힌 세계(CWA)와 열린 세계(OWA) 차이를 담당 팀 미기재 서비스 예제로 비교 | O2-2 |
+| **O2-3** | 없으면 틀린 것(DB/CWA) vs 아직 모르는 것(온톨로지/OWA) | 닫힌 세계(CWA)와 열린 세계(OWA) 차이를 담당 팀 미기재 서비스 예제로 비교 | O1-10 |
 | **O2-4** | 관계를 자동으로 늘려주는 OWL 규칙 (`Transitive` · `Inverse`) | 전이(`TransitiveProperty`)와 역관계(`inverseOf`)로 코드 없이 다중 홉·역방향 관계 확장 | O2-3 |
 | **O2-5** | 논리 충돌을 선언하는 OWL 규칙 (`Disjoint` · `Functional`) | 배타 클래스(`disjointWith`)와 단일값(`FunctionalProperty`)으로 논리 모순 재현·복구 | O2-4 |
 | **O3-1** | 추론기 돌려보기: 내가 넣은 사실 vs 추론된 사실 | Jena OWL 추론기로 자동 추론된 새 사실(diff)을 눈으로 확인하고 원본과 분리 저장 | O2-5 |
@@ -168,9 +173,57 @@
   3. 3홉 이상 의존 체인(`주문 → 결제API → 정산API → 주문파이프라인`)에 경로 연산자 `shop:dependsOn+`를 적용해 한 줄로 모든 간접 의존 대상을 조회하고 JUnit 테스트로 검증하기
 - 완료 기준: `OPTIONAL`과 `+` 경로 연산자가 다중 홉 탐색에서 누락 없이 동작함을 테스트로 증명한다.
 
+### SPARQL 보강 (`O1-7`~`O1-10`) 공통 사항
+
+- **진행 위치**: `O2-2` 완료 후, `O2-3` 전에 진행한다. `O2-3`의 "없는 것 찾기"(CWA), `O3-2`의 `CONSTRUCT` 규칙, `O3-5`의 `ASK`·경로 순환 탐지, `O6`의 MCP 질의 도구가 모두 이 4소단원을 바탕으로 한다.
+- **실습 데이터**: 문법이 학습 대상이므로, `O1-7` 시작 시 AI가 공용 fixture `java-lab/src/main/resources/ontology/shopops_sparql.ttl`을 준비한다. 고객(VIP·기업 다중 분류 포함), 주문(정수 금액·`xsd:date` 주문일·상태), 상품, 서비스(등급), 담당 팀, 런북(일부 서비스는 없음), `dependsOn` 3홉 체인, 한/영 이름(언어 태그)을 담는다. IRI는 `shop:order101`처럼 `#` 뒤 짧은 이름을 써서 접두어 표기가 그대로 되게 한다. 일부러 넣은 함정 데이터(문자열로 들어간 금액 1건 등)는 해당 스텝에서 밝힌다.
+- **쿼리 작성은 학습자**: fixture와 빈 골격만 AI가 준비하고, 모든 SPARQL 쿼리와 실행 코드는 학습자가 직접 쓴다.
+- **누적 정리**: 각 소단원을 마치면 `SPARQL_CHEATSHEET.md`에 익힌 문법을 SQL 대응과 학습자의 실제 쿼리로 추가한다.
+
+### [O1-7] SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표
+
+- 이해할 것: `WHERE { }` 안의 한 줄은 **빈칸(`?변수`)이 뚫린 문장 틀**이고, 엔진은 그래프에서 틀에 맞는 문장을 모두 찾아 빈칸에 값을 채운 **행(바인딩)**을 만든다. 줄이 여러 개면 **같은 이름의 변수가 같은 값인 행만** 남는다(O1-5에서 본 `JOIN`의 정체). SQL은 컬럼 이름이 고정이지만, SPARQL은 주어·관계·목적어 **어느 자리든** 변수가 될 수 있다. 접두어 이름(`shop:order101`)의 규칙과, O1-6에서 겪은 `/`가 든 IRI는 왜 `<...>`로 써야 했는지도 여기서 정리한다.
+- 스텝 분해:
+  1. fixture를 로드하고 `SELECT * WHERE { ?s ?p ?o } LIMIT 10` 결과를 `ResultSetFormatter.out`으로 표 형태로 출력하기 (SQL `SELECT * ... LIMIT 10`과 비교)
+  2. 변수 자리 바꾸기: 주어 고정(`shop:order101 ?p ?o` = 한 개체를 JSON처럼 펼치기), 관계 고정, 목적어 고정(`?s ?p shop:paymentTeam` = 역방향 조회)으로 같은 데이터에 세 가지 질문 던지기
+  3. 패턴을 한 줄씩 늘리며 행 수가 어떻게 줄어드는지 관찰하고, Turtle에서 익힌 `;`·`,`·`a` 축약을 쿼리에 적용하기
+  4. 결과 다듬기와 실패·복구: `DISTINCT`·`ORDER BY`·`LIMIT`/`OFFSET` 적용. 다중 분류 고객 때문에 같은 고객이 여러 행으로 중복되는 현상을 재현하고 `DISTINCT`로 복구 + JUnit 테스트
+- 완료 기준: 쿼리 하나를 보고 "어떤 문장들이 매칭되어 결과 몇 행이 나올지"를 데이터와 함께 설명한다.
+
+### [O1-8] 조건 걸기: `FILTER`와 값의 타입, `BIND`
+
+- 이해할 것: SQL `WHERE amount >= 50000`에 해당하는 **`FILTER`**는 패턴 매칭으로 만들어진 행을 **나중에 걸러내는** 단계다(패턴 = 모양 맞추기, FILTER = 값 검사). 값 비교는 O1-2에서 본 Literal 타입(`xsd:integer`, `xsd:date`, 언어 태그)에 따라 결과가 달라진다. **`BIND`**는 SQL `SELECT amount * 1.1 AS total`처럼 계산한 값을 새 변수로 만든다.
+- 스텝 분해:
+  1. 숫자·날짜 비교: `FILTER(?amount >= 50000)`, `FILTER(?date >= "2026-12-01"^^xsd:date)`와 `&&`·`||` 조합
+  2. 문자열·언어: `lang(?name) = "ko"`로 한국어 이름만 고르기, `CONTAINS`, IRI를 문자열로 바꾸는 `STR()`
+  3. `BIND`와 `IF`로 계산 열 만들기 (예: 금액 구간 `"고액"`/`"일반"` 라벨)
+  4. 실패·복구: 금액이 문자열 `"50000"`으로 들어간 주문이 숫자 `FILTER`에서 오류 없이 조용히 빠지는 현상을 재현하고, 타입 확인(`datatype()`)과 변환(`xsd:integer(?x)`) 또는 데이터 타입 통일로 복구 + JUnit 테스트
+- 완료 기준: 패턴과 `FILTER`의 역할 차이, 타입 때문에 행이 사라지는 이유를 실행 결과로 설명한다.
+
+### [O1-9] 묶고, 합치고, 없는 것 찾기: 집계 · `UNION` · 부정
+
+- 이해할 것: `GROUP BY`·`COUNT`·`SUM`·`HAVING`은 SQL과 거의 같지만, **그룹에 없는 변수를 `SELECT`하면 파싱 오류가 나는** 등 차이가 있다. `UNION`은 SQL `UNION`, `VALUES`는 `IN (...)`처럼 대상 목록을 직접 넣는다. "없는 것 찾기"는 SQL `NOT EXISTS`/`LEFT JOIN ... IS NULL`처럼 SPARQL에도 세 가지 방법(`FILTER NOT EXISTS`, `MINUS`, `OPTIONAL` + `!BOUND`)이 있으며, 이는 바로 다음 `O2-3`(닫힌 세계 vs 열린 세계)의 출발점이다.
+- 스텝 분해:
+  1. 팀별 서비스 수, 고객별 주문 합계를 `GROUP BY`·`COUNT`·`SUM`으로 구하고 `HAVING`으로 거르기
+  2. `UNION`으로 "서비스 또는 파이프라인" 자산 목록 합치기, `VALUES`로 특정 고객만 조회하기
+  3. 런북이 없는 서비스를 `FILTER NOT EXISTS`·`MINUS`·`OPTIONAL`+`!BOUND` 세 가지로 찾아 결과 비교하기
+  4. 실패·복구: ① `OPTIONAL` 뒤 `COUNT(*)`가 값이 없는 행도 1로 세는 조용한 실패 → `COUNT(?runbook)`으로 복구, ② 집계와 그룹 밖 변수를 섞어 `QueryParseException`이 나는 시끄러운 실패를 비교 + JUnit 테스트
+- 완료 기준: SQL 집계·`NOT EXISTS` 쿼리를 SPARQL로 옮기고, 조용한 실패와 시끄러운 실패를 구분해 설명한다.
+
+### [O1-10] 경로 연산자 · `ASK`/`CONSTRUCT` · 추론 그래프 질의
+
+- 이해할 것: O1-6의 `+` 외에 경로 연산자 `/`(관계 이어 붙이기), `^`(역방향), `*`(0홉 포함), `|`(둘 중 하나)를 익힌다. 결과 표(`SELECT`) 말고 **있다/없다만 묻는 `ASK`**와 **결과를 새 triple로 만드는 `CONSTRUCT`**(O3-2 결정론적 규칙의 바탕)를 실행한다. 같은 쿼리도 **원본 모델과 추론 모델(O2-2 `createRDFSModel`)에 던지면 답이 다르다**는 것을 확인한다.
+- 스텝 분해:
+  1. O1-6 쿼리를 `/`·`^`·`*`·`|`로 다시 써 보고, `*`가 자기 자신(0홉)을 포함하는 차이 관찰하기
+  2. `ASK`(`boolean`)로 "결제 서비스에 런북이 있나?", `CONSTRUCT`(`Model`)로 "주문 → 담당 팀" 지름길 triple 만들기
+  3. O2-2의 TBox+ABox에 `?x a shop:Asset`을 원본 모델과 RDFS 추론 모델에 각각 실행해 결과 수 비교하기
+  4. 실패·복구: 사용자 입력을 문자열 이어 붙이기로 쿼리에 넣다가 따옴표·`}`가 섞인 입력에 쿼리가 깨지거나 조건이 바뀌는 문제를 재현하고, `ParameterizedSparqlString`으로 값 자리를 분리해 복구 + JUnit 테스트 (O6-1 안전한 MCP 도구의 예고)
+- 완료 기준: 4가지 질의 형태(`SELECT`·`ASK`·`CONSTRUCT`, 원본 vs 추론 모델)를 언제 쓰는지 설명하고, 안전한 쿼리 조립을 테스트로 보장한다.
+
 ### O1 단계 결과물
 
 - Apache Jena 기반 `ShopOps` 그래프(IRI · Literal · Turtle · Blank Node 복구) + SPARQL(ARQ) 다중 홉 영향도 질의 모듈과 JUnit 5 테스트 (`O0~O1` 체크포인트 완료).
+- SPARQL 보강: 패턴 매칭 원리 · `FILTER`/`BIND` · 집계/`UNION`/부정 · 경로/`ASK`/`CONSTRUCT` · 추론 모델 질의 · 안전한 쿼리 조립 + `SPARQL_CHEATSHEET.md`.
 
 ---
 
