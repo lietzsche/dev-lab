@@ -22,5 +22,24 @@ public final class O17SparqlPatternMatching {
             """;
         Lab.show(model, sparql);
         System.out.println("model size: " + model.size());
+
+        String BY_SUBJECT = """
+            PREFIX shop: <https://shopops.example/ns#>
+            select ?p ?o
+            where { shop:order101 ?p ?o . }
+            """;
+        String BY_PREDICATE = """
+            PREFIX shop: <https://shopops.example/ns#>
+            select ?s ?o
+            where { ?s shop:ownedBy ?o . }
+            """;
+        String BY_OBEJCT = """
+            PREFIX shop: <https://shopops.example/ns#>
+            select ?s ?p
+            where { ?s ?p shop:teamPay . }
+            """;
+        Lab.show(model, BY_SUBJECT);
+        Lab.show(model, BY_PREDICATE);
+        Lab.show(model, BY_OBEJCT);
     }
 }
