@@ -1,5 +1,9 @@
 package com.shopops.ontology.lessons;
 
+import org.apache.jena.rdf.model.Model;
+
+import com.shopops.ontology.support.Lab;
+
 /**
  * O1-7: SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표
  */
@@ -10,5 +14,13 @@ public final class O17SparqlPatternMatching {
 
     public static void run() {
         System.out.println("O1-7 SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표 시작");
+        Model model = Lab.loadShopOps();
+        String sparql = """
+            select *
+            where { ?s ?p ?o . }
+            # limit 10
+            """;
+        Lab.show(model, sparql);
+        System.out.println("model size: " + model.size());
     }
 }

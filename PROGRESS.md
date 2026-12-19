@@ -5,9 +5,9 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-7. SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표 (SPARQL 보강 시작)
 - 상태: 진행 중
-- 현재 스텝: 스텝 1 / 4 — 헬퍼로 전체 그래프를 읽고 `SELECT * WHERE { ?s ?p ?o } LIMIT 10` 결과 표 보기
+- 현재 스텝: 스텝 2 / 4 — 주어·관계·목적어 자리를 하나씩 고정해 세 가지 질문 던지기 (스텝 1 완료: `?s ?p ?o` 행 수 97 = `model.size()` 97, Fuseki 3030 97 / 3031 RDFS 128)
 - 직전 완료: O2-2. 검증이 아니라 추론: `domain`과 `range`의 반전
-- 다음 액션: 학습자가 `O17SparqlPatternMatching.run()`에 스텝 1 코드를 작성·실행한다. SPARQL 보강 `O1-7`~`O1-10`을 마친 뒤 `O2-3`으로 돌아간다.
+- 다음 액션: 학습자가 `O17SparqlPatternMatching.run()`에 스텝 2 쿼리 3개를 작성·실행한다. SPARQL 보강 `O1-7`~`O1-10`을 마친 뒤 `O2-3`으로 돌아간다.
 
 ## 커리큘럼 조정 기록
 
