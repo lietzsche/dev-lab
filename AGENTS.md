@@ -140,7 +140,7 @@
 
 - 파괴적 실습이나 임시 DB·파일 생성은 `tempfile.TemporaryDirectory` 또는 전용 임시 디렉터리에서만 수행한다.
 - 실제 Databricks Workspace, Unity Catalog, Lakebase, 유료 LLM API, 계정 권한은 명시적 요청 없이 변경하거나 호출하지 않는다.
-- API key, PAT, secret은 저장소에 절대 기록하지 않는다. 프로젝트 전용 Claude Code 설정 폴더 `.claude-me/`(로그인 정보 포함)는 읽거나 커밋하지 않는다.
+- API key, PAT, secret은 저장소에 절대 기록하지 않는다. 개인 계정용 Claude Code 설정 폴더 `.claude-me`(로그인 정보 포함, `ACCOUNT_SETUP.md` 참고)는 읽거나 커밋하지 않는다.
 - 특정 사용자 홈, 드라이브, mount 절대 경로를 문서나 코드에 하드코딩하지 않는다.
 
 ## 검증과 Git

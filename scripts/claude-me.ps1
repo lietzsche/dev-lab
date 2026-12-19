@@ -1,5 +1,6 @@
 # 이 저장소에서만 개인 계정으로 Claude Code를 실행한다.
-# 로그인 정보는 저장소 루트의 .claude-me/ 에 저장된다 (.gitignore 대상).
+# 로그인 정보는 사용자 폴더의 .claude-me 에 저장된다
+# (VS Code 프로필 설정과 같은 폴더: ACCOUNT_SETUP.md 참고).
 #
 # 사용법 (저장소 어디서든):
 #   powershell -ExecutionPolicy Bypass -File scripts/claude-me.ps1
@@ -14,7 +15,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-$env:CLAUDE_CONFIG_DIR = Join-Path $repoRoot ".claude-me"
+$env:CLAUDE_CONFIG_DIR = Join-Path $HOME ".claude-me"
 
 Push-Location $repoRoot
 try {

@@ -36,13 +36,26 @@ VS Code에서 이 저장소 폴더를 연다.
 "claudeCode.environmentVariables": [
   {
     "name": "CLAUDE_CONFIG_DIR",
-    "value": "<저장소 경로>/.claude-me"
+    "value": "C:/Users/<내 이름>/.claude-me"
   }
 ]
 ```
 
-- `<저장소 경로>`는 이 폴더의 실제 경로로 바꾼다
+- `<내 이름>`은 Windows 사용자 폴더 이름으로 바꾼다
+  (탐색기 주소창에 `%USERPROFILE%` 입력 시 보이는 폴더)
 - 경로 구분자는 `/`를 쓴다 (`\`는 `\\`로 두 번 써야 함)
+
+**경로 주의 사항**
+
+- **반드시 내 사용자 폴더 아래**에 둔다
+  - `C:/.claude-me`(C 드라이브 맨 위)는 안 된다.
+    같은 PC의 다른 사용자 계정도 읽을 수 있다
+- **이 경로를 바꾸지 않는다**
+  - 3번 터미널 스크립트도 같은 폴더를 쓴다.
+    다르면 로그인 폴더가 둘이 되어 로그인을 두 번 해야 한다
+- **저장소 안에 두지 않는다**
+  - 로그인 정보가 들어 있는 폴더라
+    실수로 커밋·압축·공유될 위험이 있다
 
 ### 1-4. 다시 로드하고 로그인
 
@@ -53,7 +66,7 @@ VS Code에서 이 저장소 폴더를 연다.
 ### 1-5. 확인
 
 - Claude Code 패널에서 `/status` → 개인 계정인지
-- 저장소 폴더에 `.claude-me` 폴더가 생겼는지
+- `C:/Users/<내 이름>/.claude-me` 폴더가 생겼는지
 
 둘 다 맞으면 설정 끝.
 
@@ -70,7 +83,12 @@ VS Code에서 이 저장소 폴더를 연다.
 ## 3. 터미널에서 `claude`를 쓸 때
 
 그냥 `claude`를 치면 회사 계정이다.
-저장소에서 아래로 실행한다.
+아래 스크립트로 실행한다. 저장소 폴더에서 실행한다.
+
+### PowerShell
+
+VS Code와 같은 폴더(`C:/Users/<내 이름>/.claude-me`)를
+쓰므로 VS Code에서 로그인했다면 따로 로그인할 필요 없다.
 
 ```powershell
 powershell -ExecutionPolicy Bypass `
@@ -82,6 +100,26 @@ powershell -ExecutionPolicy Bypass `
 ```powershell
 powershell -ExecutionPolicy Bypass `
   -File scripts/claude-me.ps1 auth status
+```
+
+### WSL
+
+WSL은 리눅스 쪽 홈(`~/.claude-me`)을 쓴다.
+Windows와 로그인이 따로라 **처음 한 번 `/login`** 이 필요하다.
+WSL 안에 `claude`가 설치돼 있어야 한다.
+
+```bash
+cd <WSL에서 본 저장소 경로>
+./scripts/claude-me.sh
+```
+
+- Windows의 C 드라이브는 WSL에서 `/mnt` 아래
+  `c` 폴더로 보인다
+
+계정 확인:
+
+```bash
+./scripts/claude-me.sh auth status
 ```
 
 ---
@@ -96,12 +134,17 @@ powershell -ExecutionPolicy Bypass `
 
 **`.claude-me` 폴더가 안 생긴다**
 
-- 1-3의 경로 오타 확인
+- 1-3의 경로 오타 확인 (`<내 이름>`을 바꿨는지)
 - `Developer: Reload Window` 후 **새 대화**를 열었는지 확인
   (이미 열려 있던 대화는 예전 계정 그대로다)
 
+**VS Code와 PowerShell 터미널 계정이 다르다**
+
+- 1-3 경로가 `C:/Users/<내 이름>/.claude-me`인지 확인
+  (스크립트는 항상 이 경로를 쓴다)
+
 **주의**
 
-- `.claude-me` 안에 로그인 정보가 있다
-- git에는 안 올라가지만(.gitignore),
-  폴더를 압축해 남에게 줄 때는 빼야 한다
+- `.claude-me` 안에 개인 계정 로그인 정보가 있다
+- 회사 PC를 반납·초기화하기 전에 이 폴더를 지운다
+  (WSL은 `~/.claude-me`도 지운다)

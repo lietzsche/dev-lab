@@ -16,5 +16,5 @@ data/*.db
 data/*.sqlite3
 java-lab/target/
 
-# 프로젝트 전용 Claude Code 설정·로그인 정보 (CLAUDE_CONFIG_DIR)
+# 개인 계정 Claude Code 설정·로그인 정보 (실수로 저장소 안에 만든 경우 대비)
 .claude-me/

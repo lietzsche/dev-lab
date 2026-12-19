@@ -93,8 +93,8 @@ dev-lab/
 │   ├── setup.ps1            # Windows PowerShell용 동일 환경 준비
 │   ├── check.sh             # Linux/WSL/macOS용 문서·ID·이식성·Python/Java 통합 검증
 │   ├── check.ps1            # Windows PowerShell용 통합 검증
-│   ├── claude-me.ps1        # 이 저장소 전용 계정으로 Claude Code 실행 (Windows)
-│   └── claude-me.sh         # 같은 기능 (bash)
+│   ├── claude-me.ps1        # 개인 계정으로 Claude Code 실행 (Windows)
+│   └── claude-me.sh         # 같은 기능 (WSL·bash)
 ├── ACCOUNT_SETUP.md         # 이 저장소에서만 개인 Claude 계정 쓰기 (Windows)
 ├── AGENTS.md                # "아는 것 → 모르는 것" AI 페어 학습 규칙
 ├── PYTHON_CHEATSHEET.md     # O5 Python 전환 시 참고할 최소 문법 치트시트
