@@ -73,17 +73,7 @@ cd ..; powershell -ExecutionPolicy Bypass -File scripts/check.ps1
 
 ### 다른 PC에서 개인 계정으로 Claude Code 쓰기 (선택)
 
-전역 로그인이 다른 계정(예: 회사 계정)인 PC에서, 이 저장소에서만 개인 계정을 쓰려면
-아래 스크립트로 실행한다. 로그인 정보는 저장소의 `.claude-me/`에 따로 저장되며 커밋되지 않는다.
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/claude-me.ps1              # 첫 실행 시 /login
-powershell -ExecutionPolicy Bypass -File scripts/claude-me.ps1 auth status  # 계정 확인
-powershell -ExecutionPolicy Bypass -File scripts/claude-me.ps1 -Code        # VS Code로 열기
-```
-
-- bash 환경은 `./scripts/claude-me.sh` (`--code`로 VS Code 열기).
-- VS Code 확장은 워크스페이스 설정으로 계정을 나눌 수 없다. `-Code`는 VS Code를 완전히 끈 상태에서 실행해야 한다.
+회사 노트북처럼 전역 로그인이 다른 계정인 PC는 [ACCOUNT_SETUP.md](ACCOUNT_SETUP.md)만 따라 하면 된다.
 
 ## 저장소 구조
 
@@ -105,6 +95,7 @@ dev-lab/
 │   ├── check.ps1            # Windows PowerShell용 통합 검증
 │   ├── claude-me.ps1        # 이 저장소 전용 계정으로 Claude Code 실행 (Windows)
 │   └── claude-me.sh         # 같은 기능 (bash)
+├── ACCOUNT_SETUP.md         # 이 저장소에서만 개인 Claude 계정 쓰기 (Windows)
 ├── AGENTS.md                # "아는 것 → 모르는 것" AI 페어 학습 규칙
 ├── PYTHON_CHEATSHEET.md     # O5 Python 전환 시 참고할 최소 문법 치트시트
 ├── SPARQL_CHEATSHEET.md     # SQL ↔ SPARQL 대응 누적 정리 (O1-5~O1-10)
