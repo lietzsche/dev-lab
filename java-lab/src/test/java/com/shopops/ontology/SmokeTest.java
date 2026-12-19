@@ -22,6 +22,6 @@ class SmokeTest {
         }
 
         String output = buffer.toString(StandardCharsets.UTF_8);
-        assertTrue(output.contains("O2-2 검증이 아니라 추론: domain과 range의 반전 시작"));
+        assertTrue(output.contains("O1-7 SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표 시작"));
     }
 }

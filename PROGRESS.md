@@ -4,10 +4,10 @@
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-7. SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표 (SPARQL 보강 시작)
-- 상태: 대기
-- 현재 스텝: 시작 전 (0 / 4)
+- 상태: 진행 중
+- 현재 스텝: 스텝 1 / 4 — 헬퍼로 전체 그래프를 읽고 `SELECT * WHERE { ?s ?p ?o } LIMIT 10` 결과 표 보기
 - 직전 완료: O2-2. 검증이 아니라 추론: `domain`과 `range`의 반전
-- 다음 액션: 사용자가 시작을 요청하면 `O1-7`을 시작한다(fixture `shopops_sparql.ttl`과 빈 골격 준비 → 스텝 1). SPARQL 보강 `O1-7`~`O1-10`을 마친 뒤 `O2-3`으로 돌아간다.
+- 다음 액션: 학습자가 `O17SparqlPatternMatching.run()`에 스텝 1 코드를 작성·실행한다. SPARQL 보강 `O1-7`~`O1-10`을 마친 뒤 `O2-3`으로 돌아간다.
 
 ## 커리큘럼 조정 기록
 
@@ -38,7 +38,7 @@
 | **O1-4** | 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID | 익명 노드 저장·재로드 시 내부 ID 변경으로 참조가 끊기는 현상을 체험하고 결정론적 IRI로 복구 | O1-3 | 완료 | `O14BlankNodeAndFixedId.java` · `O14BlankNodeAndFixedIdTest.java` · `check.ps1` 통과 |
 | **O1-5** | SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본) | Jena ARQ `QueryExecution`으로 `PREFIX`·`SELECT`·1~2홉 기본 패턴 조회와 변수 오타 실패 확인 | O1-4 | 완료 | `O15SparqlBasics.java` · `O15SparqlBasicsTest.java` · `check.ps1` 통과 |
 | **O1-6** | 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`) | `LEFT JOIN`에 해당하는 `OPTIONAL`과 재귀 CTE를 대체하는 경로 연산자 `+`로 다중 홉 탐색 | O1-5 | 완료 | `O16OptionalAndPropertyPath.java` · `O16OptionalAndPropertyPathTest.java` · `check.ps1` 통과 |
-| **O1-7** | SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표 | `?변수` 빈칸이 있는 패턴에 값이 채워져 결과 행이 되는 원리, 변수 위치 자유, 축약 문법, `DISTINCT`·`ORDER BY`·`LIMIT` | O2-2 | 대기 | - |
+| **O1-7** | SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표 | `?변수` 빈칸이 있는 패턴에 값이 채워져 결과 행이 되는 원리, 변수 위치 자유, 축약 문법, `DISTINCT`·`ORDER BY`·`LIMIT` | O2-2 | 진행 중 | - |
 | **O1-8** | 조건 걸기: `FILTER`와 값의 타입, `BIND` | SQL `WHERE` 조건에 해당하는 `FILTER`(숫자·날짜·문자열·언어)와 계산 열 `BIND`, 타입 불일치로 조용히 빠지는 행 | O1-7 | 대기 | - |
 | **O1-9** | 묶고, 합치고, 없는 것 찾기: 집계 · `UNION` · 부정 | `GROUP BY`·`COUNT`·`HAVING`, `UNION`·`VALUES`, `FILTER NOT EXISTS`·`MINUS`로 "없는 것" 찾기 | O1-8 | 대기 | - |
 | **O1-10** | 경로 연산자 · `ASK`/`CONSTRUCT` · 추론 그래프 질의 | `/`·`^`·`*`·`\|` 경로, 참/거짓 `ASK`와 새 그래프 `CONSTRUCT`, 원본 vs 추론 모델 질의 차이, 안전한 쿼리 조립 | O1-9 | 대기 | - |
@@ -126,7 +126,7 @@
 
 ### O1-7. SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표
 
-- 계획:
+- 계획: 헬퍼(`Lab.loadShopOps`·`Lab.show`)로 전체 그래프를 읽어 `?s ?p ?o` 결과 표와 그래프 문장의 대응 확인(스텝 1) → 주어·관계·목적어 자리별 변수로 세 가지 질문(스텝 2) → 패턴을 한 줄씩 늘리며 행 수 변화 관찰과 `;`·`,`·`a` 축약(스텝 3) → `DISTINCT`·`ORDER BY`·`LIMIT`/`OFFSET`과 다중 분류 중복 행 실패·복구 + JUnit(스텝 4). 준비: fixture `shopops_sparql.ttl`, 공용 헬퍼 `support/Lab.java`, 빈 골격 `O17SparqlPatternMatching.java`.
 - 관찰 증거:
 - 실패와 복구:
 - 배운 점:

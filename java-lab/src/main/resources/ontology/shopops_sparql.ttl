@@ -1,0 +1,94 @@
+# O1-7~O1-10: SPARQL 보강 실습 데이터 (ABox 추가분)
+# shopops_abox.ttl의 개체(minsu, paymentApi, ordersPipe, teamPay)를 그대로 이어 쓴다.
+
+@prefix shop: <https://shopops.example/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------- 고객 ----------
+shop:minsu rdfs:label "김민수"@ko, "Minsu Kim"@en .
+
+shop:younghee a shop:VipCustomer ;
+    rdfs:label "이영희"@ko .
+
+shop:jisoo a shop:Customer ;
+    rdfs:label "박지수"@ko, "Jisoo Park"@en .
+
+# ---------- 상품 ----------
+shop:keyboard a shop:Product ;
+    rdfs:label "기계식 키보드"@ko ;
+    shop:price 89000 .
+
+shop:monitor a shop:Product ;
+    rdfs:label "27인치 모니터"@ko ;
+    shop:price 320000 .
+
+shop:mouse a shop:Product ;
+    rdfs:label "무선 마우스"@ko ;
+    shop:price 25000 .
+
+# ---------- 주문 ----------
+shop:order101 a shop:Order ;
+    shop:orderedBy shop:minsu ;
+    shop:contains shop:keyboard, shop:mouse ;
+    shop:usesService shop:paymentApi ;
+    shop:amount 114000 ;
+    shop:orderDate "2026-12-01"^^xsd:date ;
+    shop:status "PAID" .
+
+shop:order102 a shop:Order ;
+    shop:orderedBy shop:younghee ;
+    shop:contains shop:monitor ;
+    shop:usesService shop:paymentApi ;
+    shop:amount 320000 ;
+    shop:orderDate "2026-12-05"^^xsd:date ;
+    shop:status "SHIPPED" .
+
+shop:order103 a shop:Order ;
+    shop:orderedBy shop:minsu ;
+    shop:contains shop:mouse ;
+    shop:usesService shop:shippingApi ;
+    shop:amount "25000" ;
+    shop:orderDate "2026-11-28"^^xsd:date ;
+    shop:status "CANCELLED" .
+
+shop:order104 a shop:Order ;
+    shop:orderedBy shop:jisoo ;
+    shop:contains shop:keyboard ;
+    shop:usesService shop:paymentApi ;
+    shop:amount 89000 ;
+    shop:orderDate "2026-12-10"^^xsd:date ;
+    shop:status "PAID" .
+
+# ---------- 서비스 · 파이프라인 ----------
+shop:paymentApi rdfs:label "결제 API"@ko, "Payment API"@en ;
+    shop:hasTier 1 ;
+    shop:ownedBy shop:teamPay ;
+    shop:hasRunbook shop:runbookPayment ;
+    shop:dependsOn shop:billingApi .
+
+shop:billingApi a shop:Service ;
+    rdfs:label "정산 API"@ko ;
+    shop:hasTier 2 ;
+    shop:ownedBy shop:teamPay ;
+    shop:dependsOn shop:ordersPipe .
+
+shop:shippingApi a shop:Service ;
+    rdfs:label "배송 API"@ko ;
+    shop:hasTier 2 ;
+    shop:ownedBy shop:teamLogistics .
+
+shop:ordersPipe rdfs:label "주문 집계 파이프라인"@ko ;
+    shop:ownedBy shop:teamData .
+
+# ---------- 팀 · 런북 ----------
+shop:teamPay rdfs:label "결제팀"@ko .
+
+shop:teamLogistics a shop:OwnerTeam ;
+    rdfs:label "물류팀"@ko .
+
+shop:teamData a shop:OwnerTeam ;
+    rdfs:label "데이터팀"@ko .
+
+shop:runbookPayment a shop:Runbook ;
+    rdfs:label "결제 API 장애 대응 매뉴얼"@ko .
