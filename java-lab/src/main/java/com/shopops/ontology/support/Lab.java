@@ -19,6 +19,9 @@ import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.riot.Lang;
 import org.apache.jena.riot.RDFParser;
+import org.apache.jena.shared.PrefixMapping;
+import org.apache.jena.sparql.core.Prologue;
+import org.apache.jena.vocabulary.RDF;
 
 /**
  * 반복되는 Jena 배관 코드를 모은 공용 헬퍼 (AI가 준비).
@@ -68,9 +71,22 @@ public final class Lab {
     public static void show(Model model, String sparql) {
         try (QueryExecution qe = QueryExecution.model(model).query(sparql).build()) {
             ResultSetRewindable rs = qe.execSelect().rewindable();
-            ResultSetFormatter.out(System.out, rs, model);
+            // 표를 문자열로 만든 뒤 println으로 출력한다.
+            // (ResultSetFormatter.out은 UTF-8 바이트를 직접 써서 Windows 기본 터미널(MS949)에서 한글이 깨진다)
+            String table = ResultSetFormatter.asText(rs, new Prologue(displayPrefixes(model)));
+            System.out.print(table);
+            rs.reset();
             System.out.println("행 수: " + rs.size());
         }
+    }
+
+    /** 출력용 접두어: 데이터 파일의 접두어 + rdf: (Turtle의 a = rdf:type). 원본 model은 건드리지 않는다. */
+    private static PrefixMapping displayPrefixes(Model model) {
+        PrefixMapping prefixes = PrefixMapping.Factory.create().setNsPrefixes(model);
+        if (prefixes.getNsPrefixURI("rdf") == null) {
+            prefixes.setNsPrefix("rdf", RDF.getURI());
+        }
+        return prefixes;
     }
 
     /**
