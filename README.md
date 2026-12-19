@@ -99,7 +99,9 @@ dev-lab/
 ├── AGENTS.md                # "아는 것 → 모르는 것" AI 페어 학습 규칙
 ├── PYTHON_CHEATSHEET.md     # O5 Python 전환 시 참고할 최소 문법 치트시트
 ├── SPARQL_CHEATSHEET.md     # SQL ↔ SPARQL 대응 누적 정리 (O1-5~O1-10)
-├── FUSEKI.md                # 브라우저에서 SPARQL 직접 쳐 보기 (Windows, 선택)
+├── FUSEKI.md                # 브라우저에서 SPARQL 직접 쳐 보기 (docker compose, 선택)
+├── docker-compose.yml       # Fuseki 원본(3030)·RDFS 추론(3031) 서버
+├── docker/fuseki/           # Fuseki 이미지 (Dockerfile · entrypoint.sh)
 ├── CURRICULUM.md            # 7단계 35소단원 커리큘럼 (O0~O6, 미세 스텝 분해 포함)
 ├── PROGRESS.md              # 현재 학습 위치와 관찰 증거
 ├── STUDY_ROADMAP.md         # 저장소 전체 과목 로드맵

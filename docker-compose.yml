@@ -1,0 +1,25 @@
+# SPARQL 실습용 Fuseki (선택). 사용법은 FUSEKI.md 참고.
+#   docker compose up -d     # 올리기
+#   docker compose restart   # .ttl 파일을 바꾼 뒤 다시 읽기
+#   docker compose down      # 내리기
+services:
+  fuseki:
+    build: ./docker/fuseki
+    image: shopops-fuseki:5.6.0
+    container_name: shopops-fuseki
+    ports:
+      - "127.0.0.1:3030:3030"
+    volumes:
+      - ./java-lab/src/main/resources/ontology:/data:ro
+
+  fuseki-rdfs:
+    build: ./docker/fuseki
+    image: shopops-fuseki:5.6.0
+    container_name: shopops-fuseki-rdfs
+    depends_on:
+      - fuseki
+    command: ["--rdfs=/data/shopops_tbox.ttl"]
+    ports:
+      - "127.0.0.1:3031:3030"
+    volumes:
+      - ./java-lab/src/main/resources/ontology:/data:ro

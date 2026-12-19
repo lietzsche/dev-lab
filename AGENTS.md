@@ -61,7 +61,7 @@
 **Fuseki로 해 보기 (선택)** — SPARQL을 다루는 스텝이면 항상 넣는다
 ```
 
-- **Fuseki 선택지**: SPARQL 쿼리를 쓰는 스텝에는 매번 맨 끝에 `Fuseki로 해 보기 (선택)` 블록을 넣는다. 내용은 ① 올릴 `.ttl` 파일 이름(`FUSEKI.md`의 실행 명령에서 바꿀 부분), ② Fuseki 화면에 그대로 붙여 넣을 쿼리, ③ Java 결과와 같은지 볼 점 1줄이다. 추론 결과가 필요한 스텝이면 "Fuseki 기본 실행은 추론하지 않으므로 Java로 비교한다"고 밝힌다. Fuseki는 선택이며, 진도와 커밋은 Java 코드 기준이다.
+- **Fuseki 선택지**: SPARQL 쿼리를 쓰는 스텝에는 매번 맨 끝에 `Fuseki로 해 보기 (선택)` 블록을 넣는다. 내용은 ① 어느 주소에서 실행할지(`localhost:3030` 원본 / `localhost:3031` RDFS 추론), ② Fuseki 화면에 그대로 붙여 넣을 쿼리, ③ Java 결과와 같은지 볼 점 1줄이다. 이번 스텝에서 `.ttl` 파일을 새로 만들거나 고쳤다면 `docker compose restart`가 필요하다고 알린다. Fuseki는 저장소 루트의 `docker compose up -d`로 올리며(`FUSEKI.md`), 선택 도구일 뿐 진도와 커밋은 Java 코드 기준이다. OWL 추론(`O2-4` 이후)은 Fuseki `3031`(RDFS만)과 결과가 다를 수 있으니 그때는 Java로 비교한다.
 
 ### 학습자가 실행 결과를 가져온 턴
 
