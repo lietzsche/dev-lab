@@ -25,6 +25,25 @@ public final class O17SparqlPatternMatching {
         where { ?s ?p shop:teamPay . }
         """;
 
+    public static final String SEGMENT_DUP = """
+        PREFIX shop: <https://shopops.example/ns#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        select ?customer
+        where {
+            ?customer a ?type .
+            ?type rdfs:subClassOf shop:Customer .
+        }
+        """;
+    public static final String SEGMENT_DISTINCT = """
+        PREFIX shop: <https://shopops.example/ns#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        select distinct ?customer
+        where {
+            ?customer a ?type .
+            ?type rdfs:subClassOf shop:Customer .
+        }
+        """;
+
     private O17SparqlPatternMatching() {
     }
 
@@ -58,5 +77,8 @@ public final class O17SparqlPatternMatching {
             }
             """;
         Lab.show(model, STEP3);
+
+        Lab.show(model, SEGMENT_DUP);
+        Lab.show(model, SEGMENT_DISTINCT);
     }
 }

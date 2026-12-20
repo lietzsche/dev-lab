@@ -5,7 +5,7 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-7. SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표 (SPARQL 보강 시작)
 - 상태: 진행 중
-- 현재 스텝: 스텝 3 / 4 완료, 스텝 4 시작 전 (스텝 3: 패턴 1~4줄 행 수 4→4→3→4 — 짝 0개면 탈락, N개면 N행. 패턴 사이는 AND, `;` 축약 후에도 4행. 쿼리를 `BY_SUBJECT`·`BY_PREDICATE`·`BY_OBJECT` 상수로 정리)
+- 현재 스텝: 스텝 4-b / 4 진행 중 (스텝 4를 4-a `DISTINCT` / 4-b `ORDER BY`·`LIMIT`/`OFFSET`으로 쪼갬. 4-a 완료: 다중 분류 고객 조회 `SEGMENT_DUP` 3행(minsu 2번) → `SEGMENT_DISTINCT` 2행. 중복은 투영에서 `?type`을 버릴 때 생김. 원본엔 `Customer subClassOf Customer`가 없어 jisoo 탈락, RDFS 추론 모델이면 6행·jisoo 포함)
 - 직전 완료: O2-2. 검증이 아니라 추론: `domain`과 `range`의 반전
 - 다음 액션: 다음 세션에서 스텝 4(`DISTINCT`·`ORDER BY`·`LIMIT`/`OFFSET`, 다중 분류 중복 행 실패·복구 + JUnit)를 안내한다. SPARQL 보강 `O1-7`~`O1-10`을 마친 뒤 `O2-3`으로 돌아간다.
 
