@@ -4,10 +4,10 @@
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-7. SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표 (SPARQL 보강 시작)
-- 상태: 진행 중
-- 현재 스텝: 스텝 4 / 4 완료, 마무리(JUnit·기록) 중 (4-a `DISTINCT` 3행→2행, 4-b 주문일 `ORDER BY DESC` 최신순 → `LIMIT 2` 104·102 → `OFFSET 2` 101·103, `PREFIX` 누락 시 파싱 에러)
-- 직전 완료: O2-2. 검증이 아니라 추론: `domain`과 `range`의 반전
-- 다음 액션: 다음 세션에서 스텝 4(`DISTINCT`·`ORDER BY`·`LIMIT`/`OFFSET`, 다중 분류 중복 행 실패·복구 + JUnit)를 안내한다. SPARQL 보강 `O1-7`~`O1-10`을 마친 뒤 `O2-3`으로 돌아간다.
+- 상태: 완료
+- 현재 스텝: 스텝 4 / 4 완료 (O1-7 완료. 다음 소단원 O1-8은 학습자가 `넘어가자`라고 하면 준비)
+- 직전 완료: O1-7. SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표
+- 다음 액션: 학습자가 `넘어가자`라고 하면 O1-8(`FILTER`와 값의 타입, `BIND`) 준비 커밋 후 스텝 1을 안내한다. SPARQL 보강 `O1-7`~`O1-10`을 마친 뒤 `O2-3`으로 돌아간다.
 
 ## 커리큘럼 조정 기록
 
@@ -38,7 +38,7 @@
 | **O1-4** | 이름 없는 임시 노드(Blank Node)의 함정과 고정 ID | 익명 노드 저장·재로드 시 내부 ID 변경으로 참조가 끊기는 현상을 체험하고 결정론적 IRI로 복구 | O1-3 | 완료 | `O14BlankNodeAndFixedId.java` · `O14BlankNodeAndFixedIdTest.java` · `check.ps1` 통과 |
 | **O1-5** | SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본) | Jena ARQ `QueryExecution`으로 `PREFIX`·`SELECT`·1~2홉 기본 패턴 조회와 변수 오타 실패 확인 | O1-4 | 완료 | `O15SparqlBasics.java` · `O15SparqlBasicsTest.java` · `check.ps1` 통과 |
 | **O1-6** | 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`) | `LEFT JOIN`에 해당하는 `OPTIONAL`과 재귀 CTE를 대체하는 경로 연산자 `+`로 다중 홉 탐색 | O1-5 | 완료 | `O16OptionalAndPropertyPath.java` · `O16OptionalAndPropertyPathTest.java` · `check.ps1` 통과 |
-| **O1-7** | SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표 | `?변수` 빈칸이 있는 패턴에 값이 채워져 결과 행이 되는 원리, 변수 위치 자유, 축약 문법, `DISTINCT`·`ORDER BY`·`LIMIT` | O2-2 | 진행 중 | - |
+| **O1-7** | SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표 | `?변수` 빈칸이 있는 패턴에 값이 채워져 결과 행이 되는 원리, 변수 위치 자유, 축약 문법, `DISTINCT`·`ORDER BY`·`LIMIT` | O2-2 | 완료 | `O17SparqlPatternMatching.java` · `O17SparqlPatternMatchingTest.java` · `check.sh` 통과 |
 | **O1-8** | 조건 걸기: `FILTER`와 값의 타입, `BIND` | SQL `WHERE` 조건에 해당하는 `FILTER`(숫자·날짜·문자열·언어)와 계산 열 `BIND`, 타입 불일치로 조용히 빠지는 행 | O1-7 | 대기 | - |
 | **O1-9** | 묶고, 합치고, 없는 것 찾기: 집계 · `UNION` · 부정 | `GROUP BY`·`COUNT`·`HAVING`, `UNION`·`VALUES`, `FILTER NOT EXISTS`·`MINUS`로 "없는 것" 찾기 | O1-8 | 대기 | - |
 | **O1-10** | 경로 연산자 · `ASK`/`CONSTRUCT` · 추론 그래프 질의 | `/`·`^`·`*`·`\|` 경로, 참/거짓 `ASK`와 새 그래프 `CONSTRUCT`, 원본 vs 추론 모델 질의 차이, 안전한 쿼리 조립 | O1-9 | 대기 | - |
@@ -127,9 +127,9 @@
 ### O1-7. SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표
 
 - 계획: 헬퍼(`Lab.loadShopOps`·`Lab.show`)로 전체 그래프를 읽어 `?s ?p ?o` 결과 표와 그래프 문장의 대응 확인(스텝 1) → 주어·관계·목적어 자리별 변수로 세 가지 질문(스텝 2) → 패턴을 한 줄씩 늘리며 행 수 변화 관찰과 `;`·`,`·`a` 축약(스텝 3) → `DISTINCT`·`ORDER BY`·`LIMIT`/`OFFSET`과 다중 분류 중복 행 실패·복구 + JUnit(스텝 4). 준비: fixture `shopops_sparql.ttl`, 공용 헬퍼 `support/Lab.java`, 빈 골격 `O17SparqlPatternMatching.java`.
-- 관찰 증거:
-- 실패와 복구:
-- 배운 점:
+- 관찰 증거: `Main` 실행으로 `?s ?p ?o` 97행 = `model.size()` 97, 주어·관계·목적어 고정 8·4·2행, 패턴을 한 줄씩 늘릴 때 4→4→3→4행(`;` 축약 후에도 4행), 다중 분류 고객 `SEGMENT_DUP` 3행(minsu 2번) → `SEGMENT_DISTINCT` 2행, 주문일 정렬 없음(104·103·102·101) vs `ORDER BY DESC` 최신순(104·102·101·103) → `LIMIT 2`(104·102) → `OFFSET 2`(101·103)를 확인하고 `O17SparqlPatternMatchingTest`(5건) 및 `scripts/check.sh` 통과.
+- 실패와 복구: 다중 분류(`VipCustomer`·`EnterpriseCustomer`) 고객 `minsu`가 투영에서 `?type`이 버려지며 2행으로 중복된 실패를 `SELECT DISTINCT ?customer`로 복구. 쿼리에 `PREFIX shop:`을 빼먹어 `Unresolved prefixed name` 파싱 에러를 겪고 선언 추가로 복구(출력 표의 `shop:`은 `Lab.show` 표시용일 뿐 쿼리 해석에는 쓰이지 않음).
+- 배운 점: `WHERE`의 각 줄은 빈칸 뚫린 문장 틀이고, 엔진은 그래프에 **글자 그대로 적힌** 문장과 짝을 맞춰 행을 만든다(짝 0개면 탈락, N개면 N행, 같은 변수 = JOIN). 변수는 주어·관계·목적어 어느 자리든 올 수 있다. 엔진 처리 순서는 `WHERE → ORDER BY → SELECT 투영 → DISTINCT → OFFSET → LIMIT`이며, 중복은 대개 투영에서 열을 버릴 때 생긴다. `ORDER BY` 없는 행 순서는 보장되지 않으므로 `LIMIT`은 정렬과 짝으로 쓴다. 원본에 없는 "당연한 사실"(`Customer subClassOf Customer`, `minsu a Customer`)은 짝이 안 되며, `*` 경로나 RDFS 추론 모델로 메울 수 있다(추론 모델에서는 같은 쿼리가 6행).
 
 ### O1-8. 조건 걸기: `FILTER`와 값의 타입, `BIND`
 

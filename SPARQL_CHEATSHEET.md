@@ -75,7 +75,58 @@ WHERE { <시작IRI> shop:dependsOn+ ?target . }
 
 ## O1-7. 패턴 매칭과 결과 표
 
-(O1-7 완료 후 작성)
+- **한 줄 = 빈칸 뚫린 문장 틀**
+  - 그래프에 *적힌* 문장과 짝을 맞춰 행을 만든다
+  - `?s ?p ?o` → 문장 1개 = 행 1개 (97행 = model.size())
+  - 짝 0개 → 탈락, 짝 N개 → N행
+- **변수는 어느 자리든**
+
+```sparql
+shop:order101 ?p ?o .        # 주어 고정: 8행
+?s shop:ownedBy ?o .         # 관계 고정: 4행
+?s ?p shop:teamPay .         # 목적어 고정(역방향): 2행
+```
+
+- **축약**: `;` 같은 주어, `,` 같은 주어·관계, `a` = rdf:type
+
+```sparql
+?order a shop:Order ;
+    shop:usesService ?service ;
+    shop:contains ?product .
+```
+
+- **`DISTINCT`** = SQL `SELECT DISTINCT`
+  - 다중 분류 minsu: `?type`을 버리면 2번 나온다
+
+```sparql
+SELECT DISTINCT ?customer      # 3행 → 2행
+WHERE {
+  ?customer a ?type .
+  ?type rdfs:subClassOf shop:Customer .
+}
+```
+
+- **`ORDER BY`·`LIMIT`·`OFFSET`** = SQL과 같다
+
+```sparql
+SELECT ?order ?date
+WHERE { ?order shop:orderDate ?date }
+ORDER BY DESC(?date)
+LIMIT 2
+OFFSET 2                       # 2페이지: 101, 103
+```
+
+- **처리 순서** (적은 순서와 다름)
+  - `WHERE → ORDER BY → SELECT → DISTINCT`
+    `→ OFFSET → LIMIT`
+- **함정**
+  - `ORDER BY` 없는 행 순서는 보장 안 됨
+    → `LIMIT`은 항상 정렬과 짝
+  - `PREFIX` 누락 → `Unresolved prefixed name`
+    (출력 표의 `shop:`은 표시용일 뿐)
+  - 원본에 없는 "당연한 사실"은 짝이 안 된다
+    (`Customer subClassOf Customer` 없음 → jisoo 탈락)
+    → `rdfs:subClassOf*`(O1-10) 또는 추론 모델
 
 ## O1-8. `FILTER`와 값의 타입, `BIND`
 
