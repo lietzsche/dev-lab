@@ -44,6 +44,33 @@ public final class O17SparqlPatternMatching {
         }
         """;
 
+    public static final String ONLY = """
+        PREFIX shop: <https://shopops.example/ns#>
+        select ?order ?date
+        where { ?order shop:orderDate ?date }
+        """;
+    public static final String ORDER_BY = """
+        PREFIX shop: <https://shopops.example/ns#>
+        select ?order ?date
+        where { ?order shop:orderDate ?date }
+        order by desc(?date)
+        """;
+    public static final String ORDER_BY_LIMIT = """
+        PREFIX shop: <https://shopops.example/ns#>
+        select ?order ?date
+        where { ?order shop:orderDate ?date }
+        order by desc(?date)
+        limit 2
+        """;
+    public static final String ORDER_BY_LIMIT_OFFSET = """
+        PREFIX shop: <https://shopops.example/ns#>
+        select ?order ?date
+        where { ?order shop:orderDate ?date }
+        order by desc(?date)
+        limit 2
+        offset 2
+        """;
+
     private O17SparqlPatternMatching() {
     }
 
@@ -80,5 +107,10 @@ public final class O17SparqlPatternMatching {
 
         Lab.show(model, SEGMENT_DUP);
         Lab.show(model, SEGMENT_DISTINCT);
+
+        Lab.show(model, ONLY);
+        Lab.show(model, ORDER_BY);
+        Lab.show(model, ORDER_BY_LIMIT);
+        Lab.show(model, ORDER_BY_LIMIT_OFFSET);
     }
 }
