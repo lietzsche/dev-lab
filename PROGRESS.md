@@ -5,9 +5,9 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-8. 조건 걸기: `FILTER`와 값의 타입, `BIND`
 - 상태: 진행 중
-- 현재 스텝: 스텝 1 / 4 (숫자·날짜 비교 `FILTER`와 `&&`·`||`)
+- 현재 스텝: 스텝 1 / 4 완료 (다음: 스텝 2 문자열·언어 조건 `lang()`·`CONTAINS`·`STR()`)
 - 직전 완료: O1-7. SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표
-- 다음 액션: 학습자가 `O18FilterAndBind.java`에 스텝 1 쿼리(금액·주문일 `FILTER`)를 작성·실행하면 결과를 해설한다. 준비: 빈 골격 `O18FilterAndBind.java`, `Main` 연결 (fixture는 O1-7의 `shopops_sparql.ttl`을 그대로 쓴다).
+- 다음 액션: 스텝 1 복습(FILTER는 패턴이 꺼낸 값만 판정, 없는 변수·타입 불일치 비교는 오류 → 행 조용히 버림) 후 스텝 2를 안내한다. 선택 실험으로 `||` 시 order103이 빠지는 이유를 스텝 4 예고로 남겨 둠.
 
 ## 커리큘럼 조정 기록
 
