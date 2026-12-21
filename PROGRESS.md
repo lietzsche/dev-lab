@@ -3,11 +3,11 @@
 ## 현재
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
-- 단계: O1-7. SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표 (SPARQL 보강 시작)
-- 상태: 완료
-- 현재 스텝: 스텝 4 / 4 완료 (O1-7 완료. 다음 소단원 O1-8은 학습자가 `넘어가자`라고 하면 준비)
+- 단계: O1-8. 조건 걸기: `FILTER`와 값의 타입, `BIND`
+- 상태: 진행 중
+- 현재 스텝: 스텝 1 / 4 (숫자·날짜 비교 `FILTER`와 `&&`·`||`)
 - 직전 완료: O1-7. SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표
-- 다음 액션: 학습자가 `넘어가자`라고 하면 O1-8(`FILTER`와 값의 타입, `BIND`) 준비 커밋 후 스텝 1을 안내한다. SPARQL 보강 `O1-7`~`O1-10`을 마친 뒤 `O2-3`으로 돌아간다.
+- 다음 액션: 학습자가 `O18FilterAndBind.java`에 스텝 1 쿼리(금액·주문일 `FILTER`)를 작성·실행하면 결과를 해설한다. 준비: 빈 골격 `O18FilterAndBind.java`, `Main` 연결 (fixture는 O1-7의 `shopops_sparql.ttl`을 그대로 쓴다).
 
 ## 커리큘럼 조정 기록
 
@@ -39,7 +39,7 @@
 | **O1-5** | SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본) | Jena ARQ `QueryExecution`으로 `PREFIX`·`SELECT`·1~2홉 기본 패턴 조회와 변수 오타 실패 확인 | O1-4 | 완료 | `O15SparqlBasics.java` · `O15SparqlBasicsTest.java` · `check.ps1` 통과 |
 | **O1-6** | 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`) | `LEFT JOIN`에 해당하는 `OPTIONAL`과 재귀 CTE를 대체하는 경로 연산자 `+`로 다중 홉 탐색 | O1-5 | 완료 | `O16OptionalAndPropertyPath.java` · `O16OptionalAndPropertyPathTest.java` · `check.ps1` 통과 |
 | **O1-7** | SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표 | `?변수` 빈칸이 있는 패턴에 값이 채워져 결과 행이 되는 원리, 변수 위치 자유, 축약 문법, `DISTINCT`·`ORDER BY`·`LIMIT` | O2-2 | 완료 | `O17SparqlPatternMatching.java` · `O17SparqlPatternMatchingTest.java` · `check.sh` 통과 |
-| **O1-8** | 조건 걸기: `FILTER`와 값의 타입, `BIND` | SQL `WHERE` 조건에 해당하는 `FILTER`(숫자·날짜·문자열·언어)와 계산 열 `BIND`, 타입 불일치로 조용히 빠지는 행 | O1-7 | 대기 | - |
+| **O1-8** | 조건 걸기: `FILTER`와 값의 타입, `BIND` | SQL `WHERE` 조건에 해당하는 `FILTER`(숫자·날짜·문자열·언어)와 계산 열 `BIND`, 타입 불일치로 조용히 빠지는 행 | O1-7 | 진행 중 | - |
 | **O1-9** | 묶고, 합치고, 없는 것 찾기: 집계 · `UNION` · 부정 | `GROUP BY`·`COUNT`·`HAVING`, `UNION`·`VALUES`, `FILTER NOT EXISTS`·`MINUS`로 "없는 것" 찾기 | O1-8 | 대기 | - |
 | **O1-10** | 경로 연산자 · `ASK`/`CONSTRUCT` · 추론 그래프 질의 | `/`·`^`·`*`·`\|` 경로, 참/거짓 `ASK`와 새 그래프 `CONSTRUCT`, 원본 vs 추론 모델 질의 차이, 안전한 쿼리 조립 | O1-9 | 대기 | - |
 | **O2-1** | Java/TS 상속과 다른 "다중 분류" 계층 | 한 개체가 동시에 `VIP고객`이자 `기업고객`이 되는 계층을 TBox/ABox `.ttl` 파일로 분리 | O1-6 | 완료 | `shopops_tbox.ttl` · `shopops_abox.ttl` · `O21MultiClassification.java` · `O21MultiClassificationTest.java` · `check.ps1` 통과 |
@@ -133,7 +133,7 @@
 
 ### O1-8. 조건 걸기: `FILTER`와 값의 타입, `BIND`
 
-- 계획:
+- 계획: 숫자·날짜 비교 `FILTER`와 `&&`·`||`(스텝 1) → `lang()`·`CONTAINS`·`STR()`로 문자열·언어 조건(스텝 2) → `BIND`·`IF`로 금액 구간 라벨 계산 열(스텝 3) → 문자열 금액 `"25000"`(order103)이 숫자 `FILTER`에서 조용히 빠지는 실패 재현·`datatype()`·`xsd:integer()` 복구 + JUnit(스텝 4). 준비: 빈 골격 `O18FilterAndBind.java`, fixture는 `shopops_sparql.ttl` 재사용.
 - 관찰 증거:
 - 실패와 복구:
 - 배운 점:
