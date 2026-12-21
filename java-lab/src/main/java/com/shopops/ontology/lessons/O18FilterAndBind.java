@@ -28,7 +28,7 @@ public final class O18FilterAndBind {
     public static final String BOTH = """
         PREFIX shop: <https://shopops.example/ns#>
         PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-        select ?s ?amount
+        select ?s ?amount ?date
         where {
             ?s shop:amount ?amount .
             ?s shop:orderDate ?date .
