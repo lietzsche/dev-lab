@@ -36,6 +36,30 @@ public final class O18FilterAndBind {
         }
         """;
 
+    public static final String LABEL_ALL = """
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        select ?x ?name
+        where {
+            ?x rdfs:label ?name .
+        }
+        """;
+    public static final String LABEL_KO = """
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        select ?x ?name
+        where {
+            ?x rdfs:label ?name .
+            FILTER(lang(?name) = "ko")
+        }
+        """;
+    public static final String LABEL_API = """
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        select ?x ?name
+        where {
+            ?x rdfs:label ?name .
+            FILTER(CONTAINS(?name, "API"))
+        }
+        """;
+
     private O18FilterAndBind() {
     }
 
@@ -47,5 +71,9 @@ public final class O18FilterAndBind {
         Lab.show(model, AMOUNT);
         Lab.show(model, DATE);
         Lab.show(model, BOTH);
+
+        Lab.show(model, LABEL_ALL);
+        Lab.show(model, LABEL_KO);
+        Lab.show(model, LABEL_API);
     }
 }
