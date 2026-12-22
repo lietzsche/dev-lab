@@ -130,7 +130,50 @@ OFFSET 2                       # 2페이지: 101, 103
 
 ## O1-8. `FILTER`와 값의 타입, `BIND`
 
-(O1-8 완료 후 작성)
+- **`FILTER`** = SQL `WHERE` 조건
+  - 패턴이 만든 행을 검사해 true만 남긴다
+  - 필요한 값은 패턴이 먼저 꺼내 와야 한다
+
+```sparql
+?s shop:amount ?amount .
+?s shop:orderDate ?date .
+FILTER(?amount >= 100000
+    && ?date >= "2026-12-01"^^xsd:date)   # 2행
+```
+
+- **문자열·언어·IRI**
+  - `lang(?name) = "ko"` → 언어 태그 검사 (17 → 14행)
+  - `CONTAINS(?name, "API")` → `LIKE '%API%'`
+    (글자만 본다. 대소문자 구분)
+  - `CONTAINS(STR(?x), "Api")` → IRI는 `STR()` 먼저
+
+- **`BIND(식 AS ?변수)`** = 계산 열
+  - `IF(조건, 참, 거짓)` = `CASE WHEN` / 삼항 연산자
+  - 값을 채우는 패턴보다 뒤에 쓴다
+
+```sparql
+?order shop:amount ?amount .
+BIND(IF(?amount >= 100000, "고액", "일반")
+     AS ?grade)
+```
+
+- **타입 확인과 변환**
+
+```sparql
+BIND(datatype(?amount) AS ?type)      # 진단
+FILTER(xsd:integer(?amount) < 100000) # CAST
+```
+
+- **함정: 계산 오류는 예외가 아니다**
+  - `FILTER` → 행이 사라진다 (false와 구별 불가)
+  - `BIND` → 행은 남고 칸만 빈다
+  - 흔한 원인: 패턴에 없는 변수, 날짜 vs 숫자,
+    IRI에 문자열 함수, 문자열 `"25000"` vs 숫자
+  - 행이 모자라면 변수 이름 → `datatype()` 순서로 확인
+- **함정: `FILTER(A) && FILTER(B)`는 문법 오류**
+  → `FILTER(A && B)`
+- **복구 기준**: 데이터의 타입을 고치는 것이 기본,
+  변환은 직접 못 고치는 외부 데이터에만
 
 ## O1-9. 집계 · `UNION` · 부정
 

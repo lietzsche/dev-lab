@@ -22,6 +22,6 @@ class SmokeTest {
         }
 
         String output = buffer.toString(StandardCharsets.UTF_8);
-        assertTrue(output.contains("O1-7 SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표 시작"));
+        assertTrue(output.contains("O1-8 조건 걸기: FILTER와 값의 타입, BIND 시작"));
     }
 }

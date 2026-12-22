@@ -4,10 +4,10 @@
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-8. 조건 걸기: `FILTER`와 값의 타입, `BIND`
-- 상태: 진행 중
-- 현재 스텝: 스텝 4-b / 4 (쿼리 변환 vs 데이터 타입 통일 비교 → JUnit·완료 정리. 4-a `datatype()`·`xsd:integer()` 복구 통과)
-- 직전 완료: O1-7. SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표
-- 다음 액션: 학습자가 `shopops_sparql.ttl`의 order103 금액을 `25000`(정수)으로 잠시 바꿔 변환 없는 `LOW_RAW`·`GRADE`가 정상화되는지 확인하고 `"25000"`으로 되돌리면, 결과 해설 후 JUnit 테스트·`SPARQL_CHEATSHEET.md`·완료 기록을 정리한다.
+- 상태: 완료
+- 현재 스텝: 스텝 4 / 4 완료 (O1-8 완료. 다음 소단원 O1-9는 학습자가 `넘어가자`라고 하면 준비)
+- 직전 완료: O1-8. 조건 걸기: `FILTER`와 값의 타입, `BIND`
+- 다음 액션: 학습자가 `넘어가자`라고 하면 O1-9(집계 · `UNION` · 부정) 준비 커밋 후 스텝 1을 안내한다. SPARQL 보강 `O1-7`~`O1-10`을 마친 뒤 `O2-3`으로 돌아간다.
 
 ## 커리큘럼 조정 기록
 
@@ -39,7 +39,7 @@
 | **O1-5** | SQL `SELECT/JOIN`과 비교하는 첫 그래프 질의(SPARQL 기본) | Jena ARQ `QueryExecution`으로 `PREFIX`·`SELECT`·1~2홉 기본 패턴 조회와 변수 오타 실패 확인 | O1-4 | 완료 | `O15SparqlBasics.java` · `O15SparqlBasicsTest.java` · `check.ps1` 통과 |
 | **O1-6** | 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`) | `LEFT JOIN`에 해당하는 `OPTIONAL`과 재귀 CTE를 대체하는 경로 연산자 `+`로 다중 홉 탐색 | O1-5 | 완료 | `O16OptionalAndPropertyPath.java` · `O16OptionalAndPropertyPathTest.java` · `check.ps1` 통과 |
 | **O1-7** | SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표 | `?변수` 빈칸이 있는 패턴에 값이 채워져 결과 행이 되는 원리, 변수 위치 자유, 축약 문법, `DISTINCT`·`ORDER BY`·`LIMIT` | O2-2 | 완료 | `O17SparqlPatternMatching.java` · `O17SparqlPatternMatchingTest.java` · `check.sh` 통과 |
-| **O1-8** | 조건 걸기: `FILTER`와 값의 타입, `BIND` | SQL `WHERE` 조건에 해당하는 `FILTER`(숫자·날짜·문자열·언어)와 계산 열 `BIND`, 타입 불일치로 조용히 빠지는 행 | O1-7 | 진행 중 | - |
+| **O1-8** | 조건 걸기: `FILTER`와 값의 타입, `BIND` | SQL `WHERE` 조건에 해당하는 `FILTER`(숫자·날짜·문자열·언어)와 계산 열 `BIND`, 타입 불일치로 조용히 빠지는 행 | O1-7 | 완료 | `O18FilterAndBind.java` · `O18FilterAndBindTest.java` · `check.ps1` 통과 |
 | **O1-9** | 묶고, 합치고, 없는 것 찾기: 집계 · `UNION` · 부정 | `GROUP BY`·`COUNT`·`HAVING`, `UNION`·`VALUES`, `FILTER NOT EXISTS`·`MINUS`로 "없는 것" 찾기 | O1-8 | 대기 | - |
 | **O1-10** | 경로 연산자 · `ASK`/`CONSTRUCT` · 추론 그래프 질의 | `/`·`^`·`*`·`\|` 경로, 참/거짓 `ASK`와 새 그래프 `CONSTRUCT`, 원본 vs 추론 모델 질의 차이, 안전한 쿼리 조립 | O1-9 | 대기 | - |
 | **O2-1** | Java/TS 상속과 다른 "다중 분류" 계층 | 한 개체가 동시에 `VIP고객`이자 `기업고객`이 되는 계층을 TBox/ABox `.ttl` 파일로 분리 | O1-6 | 완료 | `shopops_tbox.ttl` · `shopops_abox.ttl` · `O21MultiClassification.java` · `O21MultiClassificationTest.java` · `check.ps1` 통과 |
@@ -134,9 +134,9 @@
 ### O1-8. 조건 걸기: `FILTER`와 값의 타입, `BIND`
 
 - 계획: 숫자·날짜 비교 `FILTER`와 `&&`·`||`(스텝 1) → `lang()`·`CONTAINS`·`STR()`로 문자열·언어 조건(스텝 2) → `BIND`·`IF`로 금액 구간 라벨 계산 열(스텝 3) → 문자열 금액 `"25000"`(order103)이 숫자 `FILTER`에서 조용히 빠지는 실패 재현·`datatype()`·`xsd:integer()` 복구 + JUnit(스텝 4). 준비: 빈 골격 `O18FilterAndBind.java`, fixture는 `shopops_sparql.ttl` 재사용.
-- 관찰 증거:
-- 실패와 복구:
-- 배운 점:
+- 관찰 증거: `Main` 실행으로 금액 10만 이상 2행·12월 이후 3행·`&&` 결합 2행, 라벨 전체 17행 → `lang` ko 14행, `CONTAINS "API"` 5행(영어 라벨·매뉴얼 포함), IRI에 `CONTAINS` 0행 → `STR()` 3행, `BIND(IF())` 등급 4행(order103만 빈칸) → 고액 2행을 확인하고 `O18FilterAndBindTest`(6건) 및 `scripts/check.ps1` 통과.
+- 실패와 복구: ① 패턴에 없는 변수(`?amount`·`?orderData`)와 날짜 vs 숫자 비교로 예외 없이 0행 → 필요한 값을 패턴에서 각각 다른 변수로 꺼내 복구. ② `FILTER(A) && FILTER(B)`는 `QueryParseException` → `FILTER(A && B)`로 복구. ③ 문자열 금액 `"25000"`(order103)이 `?amount < 100000`에서 누락(1행) → `datatype()`으로 `xsd:string` 확인 → `xsd:integer(?amount)` 변환으로 2행 복구. 데이터를 `25000`으로 고치면 변환 없이도 `LOW_RAW` 2행·`GRADE` `"일반"`이 됨을 확인하고, 실패 재현용으로 fixture는 `"25000"`으로 되돌림.
+- 배운 점: 패턴은 값을 꺼내 행을 만들고 `FILTER`는 그 행을 판정만 한다. SPARQL은 문자열을 숫자로 자동 변환하지 않으며, 비교 오류가 나면 `FILTER`는 행을 버리고(false와 구별 불가) `BIND`는 행을 남기고 칸만 비운다. `CONTAINS`는 글자, `lang()`은 언어 태그, `datatype()`은 타입을 보며 IRI는 `STR()`로 바꿔야 글자 검색이 된다. RDF는 저장할 때 타입을 검사하지 않고 `rdfs:range`도 검증이 아니라 추론이므로, 원인은 데이터에서 고치는 것이 기본이고 쿼리 변환은 못 고치는 외부 데이터용이다(입구 검사는 O3-3 SHACL). "무엇인가"는 이름 글자가 아니라 타입 패턴으로 묻는다.
 
 ### O1-9. 묶고, 합치고, 없는 것 찾기: 집계 · `UNION` · 부정
 

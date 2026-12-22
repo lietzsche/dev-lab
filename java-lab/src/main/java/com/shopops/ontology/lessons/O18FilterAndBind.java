@@ -138,11 +138,11 @@ public final class O18FilterAndBind {
         // Lab.show(model, IRI_RAW);
         // Lab.show(model, IRI_STR);
 
-        // Lab.show(model, GRADE);
+        Lab.show(model, GRADE);
         // Lab.show(model, GRADE_HIGH);
 
         Lab.show(model, LOW_RAW);
         Lab.show(model, TYPE_CHECK);
-        Lab.show(model, LOW_CAST);
+        // Lab.show(model, LOW_CAST);
     }
 }
