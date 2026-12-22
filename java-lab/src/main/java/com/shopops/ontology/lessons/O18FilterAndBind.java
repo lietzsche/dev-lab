@@ -94,6 +94,32 @@ public final class O18FilterAndBind {
         }
         """;
 
+    public static final String LOW_RAW = """
+        PREFIX shop: <https://shopops.example/ns#>
+        select ?order ?amount
+        where {
+            ?order shop:amount ?amount .
+            FILTER(?amount < 100000)
+        }
+        """;
+    public static final String TYPE_CHECK = """
+        PREFIX shop: <https://shopops.example/ns#>
+        select ?order ?amount ?type
+        where {
+            ?order shop:amount ?amount .
+            BIND(datatype(?amount) AS ?type)
+        }
+        """;
+    public static final String LOW_CAST = """
+        PREFIX shop: <https://shopops.example/ns#>
+        PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+        select ?order ?amount
+        where {
+            ?order shop:amount ?amount .
+            FILTER(xsd:integer(?amount) < 100000)
+        }
+        """;
+
     private O18FilterAndBind() {
     }
 
@@ -112,7 +138,11 @@ public final class O18FilterAndBind {
         // Lab.show(model, IRI_RAW);
         // Lab.show(model, IRI_STR);
 
-        Lab.show(model, GRADE);
-        Lab.show(model, GRADE_HIGH);
+        // Lab.show(model, GRADE);
+        // Lab.show(model, GRADE_HIGH);
+
+        Lab.show(model, LOW_RAW);
+        Lab.show(model, TYPE_CHECK);
+        Lab.show(model, LOW_CAST);
     }
 }

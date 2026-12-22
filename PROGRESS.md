@@ -5,9 +5,9 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-8. 조건 걸기: `FILTER`와 값의 타입, `BIND`
 - 상태: 진행 중
-- 현재 스텝: 스텝 4-a / 4 (`datatype()`로 문자열 금액 찾기, `?amount < 100000`에서 order103 누락 재현, `xsd:integer()` 변환으로 복구)
+- 현재 스텝: 스텝 4-b / 4 (쿼리 변환 vs 데이터 타입 통일 비교 → JUnit·완료 정리. 4-a `datatype()`·`xsd:integer()` 복구 통과)
 - 직전 완료: O1-7. SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표
-- 다음 액션: 학습자가 `TYPE_CHECK`·`LOW_RAW`(1행)·`LOW_CAST`(2행)를 실행해 오면 해설한다. 이어서 4-b(복구 방식 비교: 쿼리 변환 vs 데이터 타입 통일 + JUnit, 완료 정리).
+- 다음 액션: 학습자가 `shopops_sparql.ttl`의 order103 금액을 `25000`(정수)으로 잠시 바꿔 변환 없는 `LOW_RAW`·`GRADE`가 정상화되는지 확인하고 `"25000"`으로 되돌리면, 결과 해설 후 JUnit 테스트·`SPARQL_CHEATSHEET.md`·완료 기록을 정리한다.
 
 ## 커리큘럼 조정 기록
 
