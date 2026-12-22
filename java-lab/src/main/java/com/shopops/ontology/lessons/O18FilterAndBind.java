@@ -59,8 +59,24 @@ public final class O18FilterAndBind {
             FILTER(CONTAINS(?name, "API"))
         }
         """;
+    public static final String IRI_RAW = """
+        PREFIX shop: <https://shopops.example/ns#>
+        select ?x ?team
+        where {
+            ?x shop:ownedBy ?team .
+            FILTER(CONTAINS(?x, "Api"))
+        }
+        """;
+    public static final String IRI_STR = """
+        PREFIX shop: <https://shopops.example/ns#>
+        select ?x ?team
+        where {
+            ?x shop:ownedBy ?team .
+            FILTER(CONTAINS(STR(?x), "Api"))
+        }
+        """;
 
-    private O18FilterAndBind() {
+        private O18FilterAndBind() {
     }
 
     public static void run() {
@@ -75,5 +91,7 @@ public final class O18FilterAndBind {
         Lab.show(model, LABEL_ALL);
         Lab.show(model, LABEL_KO);
         Lab.show(model, LABEL_API);
+        Lab.show(model, IRI_RAW);
+        Lab.show(model, IRI_STR);
     }
 }

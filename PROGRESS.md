@@ -5,9 +5,9 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-8. 조건 걸기: `FILTER`와 값의 타입, `BIND`
 - 상태: 진행 중
-- 현재 스텝: 스텝 2-b / 4 (`STR()`로 IRI를 문자열로 바꿔 검사. 2-a `lang()`·`CONTAINS` 완료)
+- 현재 스텝: 스텝 2 / 4 완료 (2-a `lang()`·`CONTAINS`, 2-b `STR()` 통과. 다음: 스텝 3 `BIND`·`IF` 계산 열)
 - 직전 완료: O1-7. SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표
-- 다음 액션: 학습자가 `STR()` 없이 IRI에 `CONTAINS`를 걸어 0행(조용한 실패)을 보고, `STR(?x)`로 복구한 결과를 가져오면 해설한다. 그 뒤 스텝 3(`BIND`·`IF`).
+- 다음 액션: 스텝 2 복습(IRI는 문자열이 아니라 `CONTAINS(?x, …)`는 오류 → 0행, `STR(?x)`로 복구 3행 / 오류·false 모두 행을 버려 결과만으로는 구별 불가) 후 스텝 3(`BIND`·`IF`로 금액 구간 라벨)을 안내한다.
 
 ## 커리큘럼 조정 기록
 
