@@ -76,7 +76,25 @@ public final class O18FilterAndBind {
         }
         """;
 
-        private O18FilterAndBind() {
+    public static final String GRADE = """
+        PREFIX shop: <https://shopops.example/ns#>
+        select ?order ?amount ?grade
+        where {
+            ?order shop:amount ?amount .
+            BIND(IF(?amount >= 100000, "고액", "일반") AS ?grade)
+        }
+        """;
+    public static final String GRADE_HIGH = """
+        PREFIX shop: <https://shopops.example/ns#>
+        select ?order ?amount ?grade
+        where {
+            ?order shop:amount ?amount .
+            BIND(IF(?amount >= 100000, "고액", "일반") AS ?grade)
+            FILTER(?grade = "고액")
+        }
+        """;
+
+    private O18FilterAndBind() {
     }
 
     public static void run() {
@@ -84,14 +102,17 @@ public final class O18FilterAndBind {
 
         Model model = Lab.loadShopOps();
 
-        Lab.show(model, AMOUNT);
-        Lab.show(model, DATE);
-        Lab.show(model, BOTH);
+        // Lab.show(model, AMOUNT);
+        // Lab.show(model, DATE);
+        // Lab.show(model, BOTH);
 
-        Lab.show(model, LABEL_ALL);
-        Lab.show(model, LABEL_KO);
-        Lab.show(model, LABEL_API);
-        Lab.show(model, IRI_RAW);
-        Lab.show(model, IRI_STR);
+        // Lab.show(model, LABEL_ALL);
+        // Lab.show(model, LABEL_KO);
+        // Lab.show(model, LABEL_API);
+        // Lab.show(model, IRI_RAW);
+        // Lab.show(model, IRI_STR);
+
+        Lab.show(model, GRADE);
+        Lab.show(model, GRADE_HIGH);
     }
 }
