@@ -11,11 +11,22 @@ $venvDir = Join-Path $projectRoot ".venv"
 $pythonBin = if ($env:PYTHON_BIN) { $env:PYTHON_BIN } else { "python" }
 
 Write-Host "==> [1/2] Java (java-lab)"
-if (-not (Get-Command java -ErrorAction SilentlyContinue)) {
-    throw "JDK 17 이상이 필요합니다. (예: winget install EclipseAdoptium.Temurin.17.JDK)"
+if ($env:JAVA_HOME -and (Test-Path (Join-Path $env:JAVA_HOME "bin/java.exe"))) {
+    $javaExe = Join-Path $env:JAVA_HOME "bin/java.exe"
+} else {
+    $javaExe = (Get-Command java.exe -ErrorAction SilentlyContinue).Source
 }
-# java -version은 stderr로 출력하므로 cmd를 거쳐 한 줄만 표시한다.
-cmd /c "java -version 2>&1" | Select-Object -First 1 | Write-Host
+if (-not $javaExe) {
+    throw "JDK 25 LTS가 필요합니다. (예: winget install EclipseAdoptium.Temurin.25.JDK)"
+}
+$javaVersion = cmd /c "`"$javaExe`" -version 2>&1" | Select-Object -First 1
+$javaVersion | Write-Host
+if ($javaVersion -notmatch 'version "?([0-9]+)') {
+    throw "Java 버전을 확인할 수 없습니다."
+}
+if ([int]$Matches[1] -lt 25) {
+    throw "JDK 25 LTS가 필요합니다. 현재: $($Matches[1])"
+}
 
 # 전역 mvn 설치 없이 Wrapper가 Maven을 사용자 홈의 .m2\wrapper 아래에 내려받는다.
 Push-Location (Join-Path $projectRoot "java-lab")

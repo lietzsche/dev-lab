@@ -12,7 +12,7 @@ Context Factory 아키텍처까지 연결하는 독립 학습 브랜치다.
 
 - **어려운 약어부터 던지지 않는다**: JSON, SQL 테이블, Java/TS 클래스에서 출발해 문제를 눈으로 본 뒤, 마지막에 온톨로지 용어(한 번에 1~2개)를 붙인다.
 - **친숙한 도메인 (`ShopOps`)**: 고객(`Customer`), 주문(`Order`), 상품(`Product`), 결제 서비스(`Service`), 주문 집계 파이프라인(`DataPipeline`), 담당 팀(`Team`)으로 끝까지 확장한다.
-- **백문이 불여일타 (Java-first → Python 전환)**: 핵심 온톨로지(`O0`~`O4`)는 가장 익숙한 **Java 17 (`java-lab/`, Maven + Apache Jena)**로 처음부터 직접 코딩하며 개념을 100% 체화한 뒤, `O5`~`O6`에서 **Python (`src/ontology_lab/`)**으로 이어 붙여 OntoBricks·FastMCP까지 완성한다.
+- **백문이 불여일타 (Java-first → Python 전환)**: 핵심 온톨로지(`O0`~`O4`)는 **Java 25 LTS (`java-lab/`, Maven + Apache Jena)**로 처음부터 직접 코딩하며 개념을 100% 체화한 뒤, `O5`~`O6`에서 **Python (`src/ontology_lab/`)**으로 이어 붙여 OntoBricks·FastMCP까지 완성한다.
 
 ## 최종적으로 만들 것: `ShopOps Context Lab`
 
@@ -47,11 +47,11 @@ FastMCP · REST/GraphQL · 근거 인용 AX AI 에이전트 (O6, Python)
 
 ### 사전 준비 (공통)
 
-- **JDK 17 이상** (`java -version`으로 확인). Maven은 따로 설치하지 않는다 — `java-lab/mvnw`(Maven Wrapper)가 첫 실행 때 Maven 3.9.16을 사용자 홈의 `.m2/wrapper` 아래에 자동으로 내려받는다.
-  - Ubuntu: `sudo apt install openjdk-17-jdk`
-  - Windows: `winget install EclipseAdoptium.Temurin.17.JDK`
+- **JDK 25 LTS** (`java -version`으로 확인). Maven은 따로 설치하지 않는다 — `java-lab/mvnw`(Maven Wrapper)가 첫 실행 때 Maven 3.9.16을 사용자 홈의 `.m2/wrapper` 아래에 자동으로 내려받는다.
+  - Ubuntu: 시스템 패키지 매니저로 OpenJDK 25를 설치한다.
+  - Windows: `winget install EclipseAdoptium.Temurin.25.JDK`
 - **Python 3.12 이상** (통합 검증과 `O5`~`O6` Python 구간용)
-- Apache Jena는 JDK 17 호환 마지막 계열인 **5.x**(`5.6.0`)를 쓴다. Jena 6.x는 Java 21 이상이 필요하다.
+- Apache Jena **6.4.0**을 사용하며 Java 25 LTS로 빌드하고 실행한다.
 
 ### Ubuntu / macOS / WSL (bash)
 
@@ -79,8 +79,8 @@ cd ..; powershell -ExecutionPolicy Bypass -File scripts/check.ps1
 
 ```text
 dev-lab/
-├── java-lab/                # Java 17 (Maven) 온톨로지 핵심 실습 프로젝트 (O0~O4)
-│   ├── pom.xml              # JDK 17 · JUnit 5 · Apache Jena 5.x (O1부터 사용)
+├── java-lab/                # Java 25 LTS (Maven) 온톨로지 핵심 실습 프로젝트 (O0~O4)
+│   ├── pom.xml              # JDK 25 · JUnit 5 · Apache Jena 6.x (O1부터 사용)
 │   ├── mvnw / mvnw.cmd      # Maven Wrapper (Linux·macOS / Windows, 전역 mvn 설치 불필요)
 │   └── src/main/java/com/shopops/ontology/
 ├── src/ontology_lab/        # Python 전환 & OntoBricks 실습 패키지 (O5~O6)

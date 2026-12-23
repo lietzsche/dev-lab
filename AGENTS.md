@@ -3,7 +3,7 @@
 ## 문서와 진도
 
 - 작업을 시작하기 전에 루트의 `README.md`, `CURRICULUM.md`, `PROGRESS.md`를 확인한다. 현재 위치, 현재 스텝, 다음 할 일은 `PROGRESS.md`의 `## 현재` 섹션이 정본이다.
-- 새 머신이나 새 클론에서는 먼저 환경 준비 스크립트를 실행한다: Linux·macOS·WSL은 `./scripts/setup.sh`, Windows는 `powershell -ExecutionPolicy Bypass -File scripts/setup.ps1` (JDK 17 이상 필요, Maven은 Wrapper가 자동 설치).
+- 새 머신이나 새 클론에서는 먼저 환경 준비 스크립트를 실행한다: Linux·macOS·WSL은 `./scripts/setup.sh`, Windows는 `powershell -ExecutionPolicy Bypass -File scripts/setup.ps1` (JDK 25 LTS 필요, Maven은 Wrapper가 자동 설치).
 - 한 번에 `O1-1` 같은 한 소단원만 진행하고, 그 안에서도 **한 턴에 새 스텝은 최대 1개**만 제시한다. 한 스텝이 질문·재시도로 여러 턴에 걸쳐도 된다.
 - 소단원을 시작할 때 `PROGRESS.md` 상태를 `진행 중`으로 바꾸고 `현재 스텝`을 남긴다. 완료 검증이 끝나면 `완료`로 기록한 뒤 멈춘다.
 - 사용자가 명시적으로 `넘어가자`고 요청하기 전에는 다음 소단원을 시작하지 않는다.
@@ -95,7 +95,7 @@
        - 이미 한 번 익힌 Jena 배관 코드(`.ttl` 파일 로드, SPARQL 실행, 결과를 표로 출력, 모델 합치기 등)는 AI가 공용 헬퍼(`java-lab/src/main/java/com/shopops/ontology/support/`)로 준비하고, 학습자는 헬퍼를 호출해 쿼리·규칙 작성에 집중한다.
        - 헬퍼는 학습자가 이미 직접 써 본 API만 감싼다. **처음 나오는 Jena 개념**(예: 추론 모델 만들기, SHACL 검증 실행)은 그 개념이 학습 대상이므로 학습자가 한 번은 직접 쓰고, 이후 반복되면 헬퍼로 옮긴다.
        - 헬퍼를 추가·변경하면 어떤 Jena API를 감쌌는지 채팅에 3줄 이내로 알리고, 해당 단원 `준비` 커밋에 함께 담는다.
-     - **Java-first → Python 전환 전략**: 온톨로지 핵심 개념(`O0`~`O4`, 25소단원)은 가장 익숙한 **Java 17 (`java-lab/`, Maven + Apache Jena 등)**로 1단원(`O0-1`)부터 처음부터 직접 코딩해 개념을 100% 체화한다. Java 구간이 끝난 뒤 `O5-1`(표준 Python 문법 브릿지) → `O5-2`(Jena→Python 온톨로지 라이브러리 전환)를 거쳐 OntoBricks·Databricks·MCP(`O5~O6`, 10소단원)를 완성한다.
+     - **Java-first → Python 전환 전략**: 온톨로지 핵심 개념(`O0`~`O4`, 25소단원)은 **Java 25 LTS (`java-lab/`, Maven + Apache Jena 등)**로 1단원(`O0-1`)부터 처음부터 직접 코딩해 개념을 100% 체화한다. Java 구간이 끝난 뒤 `O5-1`(표준 Python 문법 브릿지) → `O5-2`(Jena→Python 온톨로지 라이브러리 전환)를 거쳐 OntoBricks·Databricks·MCP(`O5~O6`, 10소단원)를 완성한다.
      - 대표 실패 실험도 학습자가 직접 실패 코드를 작성하거나 일부러 깨뜨려 에러를 확인한 뒤 복구한다.
 4. **친숙한 도메인 우선**:
    - 생소한 운영 약어 대신 **이커머스 + 서비스 운영(`ShopOps`: 고객·주문·상품·결제서비스·담당팀·데이터 파이프라인)**처럼 바로 머릿속에 그려지는 직관적 이름을 우선 사용한다.
@@ -137,10 +137,10 @@
 
 ## 라이브러리 도입 원칙
 
-- **Java-first 핵심 구간 (`java-lab/`, Maven · JDK 17)**:
+- **Java-first 핵심 구간 (`java-lab/`, Maven · JDK 25 LTS)**:
   - `O0-1`~`O0-2`는 외부 라이브러리 없이 표준 Java(`record`, `Set`, `Map`, `List`)만으로 JSON/DB-그래프 감각과 TBox/ABox 분리를 익힌다.
   - `O1-1`부터 `org.apache.jena:apache-jena-libs`(RDF · Turtle · SPARQL · OWL 추론 · SHACL)를 단계별로 도입하고, `O4`에서 JDBC SQLite를 연결한다.
-  - Jena는 JDK 17 호환 마지막 계열인 `5.x`를 쓴다(6.x는 Java 21 필요). Maven은 전역 설치 대신 `java-lab/mvnw`(Linux·macOS) / `java-lab/mvnw.cmd`(Windows) Maven Wrapper로 실행한다.
+  - Jena는 Java 25 LTS 호환 계열인 `6.4.0`을 사용한다. Maven은 전역 설치 대신 `java-lab/mvnw`(Linux·macOS) / `java-lab/mvnw.cmd`(Windows) Maven Wrapper로 실행한다.
 - **Python 전환 및 OntoBricks 구간 (`src/ontology_lab/`)**:
   - Java 핵심 구간(`O0`~`O4`)이 끝난 뒤 `O5-1`(표준 Python 문법 브릿지)과 `O5-2`(Jena→Python `rdflib`·`owlrl`·`pyshacl` 전환)를 거쳐 `O6-4`(OntoBricks Context Factory · `fastapi` · `fastmcp`)로 이어 붙여 Python 문법과 생태계를 단계적으로 연결한다.
 - 외부 LLM과 Databricks Workspace 호출은 비용과 비결정성이 있으므로 로컬 fixture·fake client·in-process MCP를 먼저 만들고 테스트한다.

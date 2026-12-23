@@ -5,7 +5,7 @@
 services:
   fuseki:
     build: ./docker/fuseki
-    image: shopops-fuseki:5.6.0
+    image: shopops-fuseki:6.4.0
     container_name: shopops-fuseki
     ports:
       - "127.0.0.1:3030:3030"
@@ -14,7 +14,7 @@ services:
 
   fuseki-rdfs:
     build: ./docker/fuseki
-    image: shopops-fuseki:5.6.0
+    image: shopops-fuseki:6.4.0
     container_name: shopops-fuseki-rdfs
     depends_on:
       - fuseki

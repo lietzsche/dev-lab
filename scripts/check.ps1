@@ -150,8 +150,20 @@ try {
     }
 
     Write-Host "==> java-lab maven test (Maven Wrapper)"
-    if (-not (Get-Command java -ErrorAction SilentlyContinue)) {
-        throw "JDK 17 이상이 필요합니다. (예: winget install EclipseAdoptium.Temurin.17.JDK)"
+    if ($env:JAVA_HOME -and (Test-Path (Join-Path $env:JAVA_HOME "bin/java.exe"))) {
+        $javaExe = Join-Path $env:JAVA_HOME "bin/java.exe"
+    } else {
+        $javaExe = (Get-Command java.exe -ErrorAction SilentlyContinue).Source
+    }
+    if (-not $javaExe) {
+        throw "JDK 25 LTS가 필요합니다."
+    }
+    $javaVersion = cmd /c "`"$javaExe`" -version 2>&1" | Select-Object -First 1
+    if ($javaVersion -notmatch 'version "?([0-9]+)') {
+        throw "Java 버전을 확인할 수 없습니다."
+    }
+    if ([int]$Matches[1] -lt 25) {
+        throw "JDK 25 LTS가 필요합니다. 현재: $($Matches[1])"
     }
     Push-Location "java-lab"
     try {

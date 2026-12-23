@@ -103,8 +103,18 @@ if [ -x "${project_root}/.venv/bin/python" ] && "${project_root}/.venv/bin/pytho
 fi
 
 printf '%s\n' '==> java-lab maven test (Maven Wrapper)'
-if ! command -v java >/dev/null 2>&1; then
-    printf '%s\n' '오류: JDK 17 이상이 필요합니다. (Ubuntu: sudo apt install openjdk-17-jdk)' >&2
+if [ -n "${JAVA_HOME:-}" ] && [ -x "${JAVA_HOME}/bin/java" ]; then
+    java_bin="${JAVA_HOME}/bin/java"
+elif command -v java >/dev/null 2>&1; then
+    java_bin="$(command -v java)"
+else
+    printf '%s\n' '오류: JDK 25 LTS가 필요합니다.' >&2
+    exit 1
+fi
+java_version="$("${java_bin}" -version 2>&1 | head -n 1)"
+java_major="$(printf '%s\n' "${java_version}" | sed -n 's/.*version "\([0-9]*\).*/\1/p')"
+if [ -z "${java_major}" ] || [ "${java_major}" -lt 25 ]; then
+    printf '%s\n' '오류: JDK 25 LTS가 필요합니다.' >&2
     exit 1
 fi
 (cd java-lab && sh ./mvnw -q -B test)

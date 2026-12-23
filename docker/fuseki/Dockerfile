@@ -1,8 +1,8 @@
 # Apache Jena Fuseki (공식 배포 zip을 받아 체크섬 확인 후 사용)
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:25-jre
 
-ARG FUSEKI_VERSION=5.6.0
-ARG FUSEKI_SHA512=19bfa2eafc6d349f6d98129c587e545656c15659d116c727770f1d65092938767e7b0ed3976355f47ac753560b37fc4872e6e4e53437c3cc2330edef3d56cf46
+ARG FUSEKI_VERSION=6.4.0
+ARG FUSEKI_SHA512=5ca75a0c234328dfb45919b0c91f6bb86ed0d728734e0289fb2227fbb77d45eb4aac766b0fcfda9a2fa5fa40ccec45af80e35af9854a2644779402766dd0ceac
 
 ADD https://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-${FUSEKI_VERSION}.zip /tmp/fuseki.zip
 

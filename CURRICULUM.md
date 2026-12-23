@@ -20,7 +20,7 @@
 
 - **아는 것 → 모르는 것**: 모든 단원은 JSON/DB/Java·TS 비교에서 시작하고, 새 용어는 한 턴에 최대 1~2개만 도입한다.
 - **미세 스텝 & 새 API·문법 1스텝 제한**: 새 라이브러리나 문법(Apache Jena, Turtle, SPARQL, OWL, SHACL, R2RML, `rdflib`, FastMCP 등)을 처음 도입할 때 한 턴에 새 클래스·메서드·문법 요소를 최대 2~3개만 다룬다. 모든 소단원은 `스텝 분해`(3~4개 미세 스텝)대로 1스텝씩 작성·실행하며 진행한다.
-- **백문이 불여일타 (Java-first → Python 전환)**: 핵심 온톨로지(`O0`~`O4`, 25소단원)는 가장 익숙한 **Java 17 (`java-lab/`, Maven + Apache Jena)**로 1단원부터 처음부터 직접 코딩하며 개념을 100% 체화한다. Java 구간이 끝난 뒤 `O5-1`(표준 Python 문법 브릿지)과 `O5-2`(Jena→Python 온톨로지 라이브러리 전환)를 거쳐 OntoBricks와 MCP 에이전트(`O5`~`O6`, 10소단원)를 완성한다.
+- **백문이 불여일타 (Java-first → Python 전환)**: 핵심 온톨로지(`O0`~`O4`, 25소단원)는 **Java 25 LTS (`java-lab/`, Maven + Apache Jena)**로 1단원부터 처음부터 직접 코딩하며 개념을 100% 체화한다. Java 구간이 끝난 뒤 `O5-1`(표준 Python 문법 브릿지)과 `O5-2`(Jena→Python 온톨로지 라이브러리 전환)를 거쳐 OntoBricks와 MCP 에이전트(`O5`~`O6`, 10소단원)를 완성한다.
 - **실패와 복구 필수**: 모든 소단원은 대표 실패 1가지를 직접 재현해 눈으로 확인하고 안전하게 복구한다.
 - **통일된 친숙 도메인 (`ShopOps`)**: 고객(`Customer`), 주문(`Order`), 상품(`Product`), 결제 서비스(`Service`), 주문 집계 파이프라인(`DataPipeline`), 담당 팀(`Team`).
 - **전체 범위**: 7단계(`O0`~`O6`), **35소단원** (Java 온톨로지 핵심 25소단원 + Python 전환·OntoBricks·AX 에이전트 10소단원).
@@ -37,7 +37,7 @@
 
 | 단계 | 주제 | 단원 수 | 핵심 결과물 |
 | :--- | :--- | ---: | :--- |
-| **O0** | 온톨로지 첫 만남 (Java 17) | 2 | JSON·SQLite와 3요소 트리플 비교, 설계도(TBox)-데이터(ABox) 분리 |
+| **O0** | 온톨로지 첫 만남 (Java 25 LTS) | 2 | JSON·SQLite와 3요소 트리플 비교, 설계도(TBox)-데이터(ABox) 분리 |
 | **O1** | 표준 그래프로 한 걸음씩 (RDF · Turtle · SPARQL, Java/Jena) | 10 | Jena 첫 걸음(IRI), Literal·XSD 타입, Turtle 왕복, Blank Node 함정, SPARQL 기본·`OPTIONAL`·`+` 경로, SPARQL 체계 보강(패턴 매칭·FILTER·집계·부정·경로·ASK/CONSTRUCT) |
 | **O2** | 설계도와 추론의 규칙 (RDFS · OWL, Java/Jena) | 5 | `shopops_tbox.ttl` 설계 및 다중 분류·`domain`/`range`·OWA/CWA·관계 확장/충돌 규칙 |
 | **O3** | 자동 추론과 품질 검사 (OWL 추론 · 규칙 · SHACL, Java/Jena) | 5 | OWL 추론 diff, 결정론적 비즈니스 규칙, SHACL 기본·추론 결합 순서, 안전장치 |
@@ -87,10 +87,10 @@
 
 ---
 
-## O0. 온톨로지 첫 만남 (Java 17)
+## O0. 온톨로지 첫 만남 (Java 25 LTS)
 
 - **관찰 축**: 익숙한 Java DTO·JSON·SQL 테이블 ↔ 3요소 문장(Triple), 설계도(TBox) vs 실제 데이터(ABox)
-- **실습 방식**: 외부 라이브러리 없이 표준 **Java 17**(`record`, `Set`, `Map`, `List`, Stream)으로 처음부터 직접 코딩하며 온톨로지 핵심 감각을 잡는다.
+- **실습 방식**: 외부 라이브러리 없이 표준 **Java 25 LTS**(`record`, `Set`, `Map`, `List`, Stream)으로 처음부터 직접 코딩하며 온톨로지 핵심 감각을 잡는다.
 - **핵심 실패**: 관계 이름 오타로 인한 조용한 빈 결과, 설계도와 실제 데이터 혼재
 
 ### [O0-1] 내가 아는 JSON·DB 테이블과 온톨로지의 첫 만남 (Java)
@@ -109,14 +109,14 @@
 
 ### O0 단계 결과물
 
-- 표준 Java 17 기반 JSON/DB vs Triple 비교, 2홉 연결 탐색, TBox/ABox 분리 모듈 및 JUnit 5 테스트.
+- 표준 Java 25 LTS 기반 JSON/DB vs Triple 비교, 2홉 연결 탐색, TBox/ABox 분리 모듈 및 JUnit 5 테스트.
 
 ---
 
 ## O1. 표준 그래프로 한 걸음씩 (RDF · Turtle · SPARQL)
 
 - **관찰 축**: 일반 문자열 vs 전역 ID(IRI) → 값 타입(Literal) → Turtle 파일 저장 → Blank Node 함정 → SPARQL 기본 질의 → `OPTIONAL`과 `+` 경로
-- **실습 방식**: 여기서 처음 Apache Jena(`org.apache.jena:apache-jena-libs` 5.x, JDK 17 호환)를 도입한다. 새 API와 문법이 몰리지 않도록 **소단원당 개념 1개, 스텝당 새 API 2~3개 이내**로 쪼개 직접 코딩한다.
+- **실습 방식**: 여기서 처음 Apache Jena(`org.apache.jena:apache-jena-libs` 6.4.0, JDK 25 호환)를 도입한다. 새 API와 문법이 몰리지 않도록 **소단원당 개념 1개, 스텝당 새 API 2~3개 이내**로 쪼개 직접 코딩한다.
 - **핵심 실패**: 네임스페이스 오타 연결 끊김, 숫자 `1` vs 문자 `"1"` 중복, Turtle 문법 오류, 익명 노드 ID 변경, SPARQL 변수 오타, `OPTIONAL` 누락
 
 ### [O1-1] Apache Jena 첫 걸음과 전역 ID(IRI)
