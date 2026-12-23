@@ -85,6 +85,37 @@ public final class O19AggregateUnionNegation {
         }
         """;
 
+    public static final String RUNBOOK_COUNT_WRONG = """
+        PREFIX shop: <https://shopops.example/ns#>
+        select ?service (count(*) as ?count)
+        where {
+            ?service a shop:Service .
+            optional { ?service shop:hasRunbook ?runbook . }
+        }
+        group by ?service
+        order by ?service
+        """;
+    public static final String RUNBOOK_COUNT_GROUP_MIX_ERROR = """
+        PREFIX shop: <https://shopops.example/ns#>
+        select ?service ?team (count(?runbook) as ?count)
+        where {
+            ?service a shop:Service ;
+                    shop:ownedBy ?team .
+            optional { ?service shop:hasRunbook ?runbook . }
+        }
+        group by ?service
+        """;
+    public static final String RUNBOOK_COUNT_GROUP_MIX_FIXED = """
+        PREFIX shop: <https://shopops.example/ns#>
+        select ?service ?team (count(?runbook) as ?count)
+        where {
+            ?service a shop:Service ;
+                    shop:ownedBy ?team
+            optional { ?service shop:hasRunbook ?runbook . }
+        }
+        group by ?service ?team
+        """;
+
     private O19AggregateUnionNegation() {
     }
 
@@ -106,6 +137,10 @@ public final class O19AggregateUnionNegation {
         Lab.show(model, NO_RUNBOOK_NOT_EXISTS);
         Lab.show(model, NO_RUNBOOK_MINUS);
         Lab.show(model, NO_RUNBOOK_OPTIONAL);
+
         // 스텝 4: COUNT(*) vs COUNT(?var), 그룹 밖 변수 오류 재현·복구
+        Lab.show(model, RUNBOOK_COUNT_WRONG);
+        // Lab.show(model, RUNBOOK_COUNT_GROUP_MIX_ERROR);
+        Lab.show(model, RUNBOOK_COUNT_GROUP_MIX_FIXED);
     }
 }

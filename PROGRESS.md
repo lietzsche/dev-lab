@@ -4,10 +4,10 @@
 
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-9. 묶고, 합치고, 없는 것 찾기: 집계 · `UNION` · 부정
-- 상태: 진행 중
-- 현재 스텝: 스텝 3 / 4 완료 (`FILTER NOT EXISTS`·`MINUS`·`OPTIONAL`+`!BOUND` 모두 2행 — billingApi·shippingApi). 다음은 스텝 4(`COUNT(*)` vs `COUNT(?var)`, 그룹 밖 변수 오류 + JUnit)
-- 직전 완료: O1-8. 조건 걸기: `FILTER`와 값의 타입, `BIND`
-- 다음 액션: 스텝 4(실패·복구: `COUNT(*)` 조용한 실패, 그룹 밖 변수 `QueryParseException` + JUnit)를 안내한다. SPARQL 보강 `O1-7`~`O1-10`을 마친 뒤 `O2-3`으로 돌아간다.
+- 상태: 완료
+- 현재 스텝: 스텝 4 / 4 완료 (O1-9 완료. 다음 소단원 O1-10은 학습자가 `넘어가자`라고 하면 준비)
+- 직전 완료: O1-9. 묶고, 합치고, 없는 것 찾기: 집계 · `UNION` · 부정
+- 다음 액션: 학습자가 `넘어가자`라고 하면 O1-10(경로 연산자 · `ASK`/`CONSTRUCT` · 추론 그래프 질의) 준비 커밋 후 스텝 1을 안내한다. SPARQL 보강 `O1-7`~`O1-10`을 마친 뒤 `O2-3`으로 돌아간다.
 
 ## 커리큘럼 조정 기록
 
@@ -41,7 +41,7 @@
 | **O1-6** | 누락을 막는 `OPTIONAL`과 다중 홉 경로(`+`) | `LEFT JOIN`에 해당하는 `OPTIONAL`과 재귀 CTE를 대체하는 경로 연산자 `+`로 다중 홉 탐색 | O1-5 | 완료 | `O16OptionalAndPropertyPath.java` · `O16OptionalAndPropertyPathTest.java` · `check.ps1` 통과 |
 | **O1-7** | SPARQL은 어떻게 답을 찾나: 트리플 패턴 매칭과 결과 표 | `?변수` 빈칸이 있는 패턴에 값이 채워져 결과 행이 되는 원리, 변수 위치 자유, 축약 문법, `DISTINCT`·`ORDER BY`·`LIMIT` | O2-2 | 완료 | `O17SparqlPatternMatching.java` · `O17SparqlPatternMatchingTest.java` · `check.sh` 통과 |
 | **O1-8** | 조건 걸기: `FILTER`와 값의 타입, `BIND` | SQL `WHERE` 조건에 해당하는 `FILTER`(숫자·날짜·문자열·언어)와 계산 열 `BIND`, 타입 불일치로 조용히 빠지는 행 | O1-7 | 완료 | `O18FilterAndBind.java` · `O18FilterAndBindTest.java` · `check.ps1` 통과 |
-| **O1-9** | 묶고, 합치고, 없는 것 찾기: 집계 · `UNION` · 부정 | `GROUP BY`·`COUNT`·`HAVING`, `UNION`·`VALUES`, `FILTER NOT EXISTS`·`MINUS`로 "없는 것" 찾기 | O1-8 | 대기 | - |
+| **O1-9** | 묶고, 합치고, 없는 것 찾기: 집계 · `UNION` · 부정 | `GROUP BY`·`COUNT`·`HAVING`, `UNION`·`VALUES`, `FILTER NOT EXISTS`·`MINUS`로 "없는 것" 찾기 | O1-8 | 완료 | `O19AggregateUnionNegation.java` · `O19AggregateUnionNegationTest.java` · `check.ps1` 통과 |
 | **O1-10** | 경로 연산자 · `ASK`/`CONSTRUCT` · 추론 그래프 질의 | `/`·`^`·`*`·`\|` 경로, 참/거짓 `ASK`와 새 그래프 `CONSTRUCT`, 원본 vs 추론 모델 질의 차이, 안전한 쿼리 조립 | O1-9 | 대기 | - |
 | **O2-1** | Java/TS 상속과 다른 "다중 분류" 계층 | 한 개체가 동시에 `VIP고객`이자 `기업고객`이 되는 계층을 TBox/ABox `.ttl` 파일로 분리 | O1-6 | 완료 | `shopops_tbox.ttl` · `shopops_abox.ttl` · `O21MultiClassification.java` · `O21MultiClassificationTest.java` · `check.ps1` 통과 |
 | **O2-2** | 검증이 아니라 추론: `domain`과 `range`의 반전 | DB 제약조건처럼 보이지만 실제로는 타입을 자동 추론하는 `domain`/`range`를 `RDFSModel`로 재현 | O2-1 | 완료 | `shopops_tbox.ttl` · `O22DomainRangeInference.java` · `O22DomainRangeInferenceTest.java` · `check.ps1` 통과 |
@@ -141,10 +141,10 @@
 
 ### O1-9. 묶고, 합치고, 없는 것 찾기: 집계 · `UNION` · 부정
 
-- 계획:
-- 관찰 증거:
-- 실패와 복구:
-- 배운 점:
+- 계획: `GROUP BY`·`COUNT`로 팀별 서비스 수(스텝 1-a) → `SUM`·`HAVING`으로 고객별 주문 합계와 그룹 조건(스텝 1-b) → `UNION`·`VALUES`(스텝 2) → 런북 없는 서비스를 `FILTER NOT EXISTS`·`MINUS`·`OPTIONAL`+`!BOUND` 세 방법 비교(스텝 3) → `COUNT(*)` vs `COUNT(?runbook)` 조용한 실패·그룹 밖 변수 `QueryParseException` 재현·복구 + JUnit(스텝 4).
+- 관찰 증거: `SERVICE_COUNT` 3행(teamPay 2, teamData 1, teamLogistics 1), `SERVICE_COUNT_HAVING` 1행(teamPay 2), `CUSTOMER_TOTAL` 3행(minsu 빈칸, younghee 320000, jisoo 89000), `ASSET_UNION` 4행(billingApi·ordersPipe·paymentApi·shippingApi), `CUSTOMER_VALUES` 4행(고객 2명 × 라벨 ko/en), "런북 없는 서비스" 세 방법 모두 2행(billingApi·shippingApi), `RUNBOOK_COUNT_WRONG` 3행 모두 1 → `RUNBOOK_COUNT_GROUP_MIX_FIXED` paymentApi 1 / billingApi 0 / shippingApi 0, 에러 쿼리 `QueryParseException: Non-group key variable in SELECT: ?team`. `O19AggregateUnionNegationTest`(6건) 및 `scripts/check.ps1` 통과.
+- 실패와 복구: ① `CUSTOMER_TOTAL`에서 `minsu` 합계가 `190000`이 아니라 빈칸 — 주문 103 금액이 문자열 `"25000"`이라 `SUM` 오류 → 행은 남고 칸만 빔(조용한 실패). ② `SELECT ?service ?team ... GROUP BY ?service` 실행 시 `QueryParseException: Non-group key variable in SELECT: ?team`(시끄러운 실패) → `GROUP BY ?service ?team`으로 그룹 키에 `?team` 추가해 복구. ③ `OPTIONAL` 뒤 `COUNT(*)`는 런북 없는 서비스도 1로 세는 조용한 실패 → `COUNT(?runbook)`으로 0/0/1 복구.
+- 배운 점: 평가 순서는 `WHERE → FILTER → BIND → GROUP BY → HAVING → SELECT(집계) → ORDER BY → DISTINCT → OFFSET/LIMIT`이며, `BIND`는 그룹 전(행 단위), 집계·`SELECT AS`는 그룹 후(그룹 단위)라 집계 함수는 `BIND`에 못 쓴다. `GROUP BY`는 결과 행의 단위를 그룹 1개로 바꾸고, 그룹 키에 없는 변수를 SELECT하면 파싱 단계에서 막힌다(시끄러운 실패). `COUNT(*)`는 빈 칸이 있어도 행을 세고 `COUNT(?var)`는 값이 결합된 행만 센다(SQL `COUNT(*)` vs `COUNT(col)`과 같음). `;`는 같은 주어로 두 속성을 이어 쓰는 AND이고 목적어 OR는 `,`, 패턴 OR는 `UNION`. `VALUES`는 SQL `IN` 자리이며, 패턴이 여러 매칭(라벨 ko/en)을 만들면 행도 매칭 수만큼 나온다. `BOUND(expr)`은 값이 결합되었는지만 보고(값이 `false`여도 true), `!BOUND`는 `OPTIONAL`의 빈 칸 검사, `MINUS`는 공유 변수 기준 집합 차, `FILTER NOT EXISTS`는 행별 존재 시험이다.
 
 ### O1-10. 경로 연산자 · `ASK`/`CONSTRUCT` · 추론 그래프 질의
 

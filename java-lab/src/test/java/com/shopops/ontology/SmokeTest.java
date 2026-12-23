@@ -22,6 +22,6 @@ class SmokeTest {
         }
 
         String output = buffer.toString(StandardCharsets.UTF_8);
-        assertTrue(output.contains("O1-8 조건 걸기: FILTER와 값의 타입, BIND 시작"));
+        assertTrue(output.contains("O1-9 묶고, 합치고, 없는 것 찾기: 집계 · UNION · 부정 시작"));
     }
 }

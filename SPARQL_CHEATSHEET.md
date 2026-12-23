@@ -177,7 +177,77 @@ FILTER(xsd:integer(?amount) < 100000) # CAST
 
 ## O1-9. 집계 · `UNION` · 부정
 
-(O1-9 완료 후 작성)
+- **`GROUP BY` + 집계** = SQL과 거의 같다
+  - 그룹 1개 = 결과 행 1개
+  - `SELECT ?team (COUNT(?service) AS ?count)` → 괄호 필수
+  - `SELECT ... AS`는 투영 단계 별명(`WHERE`에서 못 씀)
+  - 집계 함수는 `BIND`에 못 넣는다(그룹 후에만 계산)
+
+```sparql
+SELECT ?team (COUNT(?service) AS ?count)
+WHERE { ?service shop:ownedBy ?team . }
+GROUP BY ?team
+ORDER BY DESC(?count)     # 3행, teamPay 2
+```
+
+- **`SUM`·`HAVING`**
+  - `HAVING` = 그룹이 만들어진 뒤 그룹 단위 조건
+  - `WHERE`/`FILTER`는 그룹 전 개별 행 조건
+
+```sparql
+GROUP BY ?customer
+HAVING (COUNT(?service) >= 2)
+```
+
+  - 함정: 문자열 금액 `"25000"`이 섞이면 `SUM` 오류
+    → 행은 남고 칸만 빈다(minsu)
+
+- **`UNION` = 패턴의 OR** (SQL `UNION` 자리)
+  - 중복 제거는 `DISTINCT`의 몫
+
+```sparql
+{ ?asset a shop:Service . }
+UNION
+{ ?asset a shop:DataPipeline . }
+```
+
+- **`VALUES` = SQL `IN (...)`**
+
+```sparql
+VALUES ?customer { shop:minsu shop:jisoo }
+```
+
+  - 패턴이 여러 매칭(라벨 ko/en)을 만들면 행도 N×M
+
+- **"없는 것 찾기" 세 방법**
+
+```sparql
+# 1. 행별 존재 시험
+FILTER NOT EXISTS { ?service shop:hasRunbook ?r . }
+
+# 2. 집합 차 (공유 변수 기준)
+MINUS { ?service shop:hasRunbook ?r . }
+
+# 3. OPTIONAL 빈 칸 검사
+OPTIONAL { ?service shop:hasRunbook ?runbook . }
+FILTER(!BOUND(?runbook))
+```
+
+  - `BOUND(expr)`은 값이 결합되었는지만 본다
+    (값이 `false`여도 true). 빈 문자열도 bound
+
+- **함정 두 가지**
+  - 조용한 실패: `COUNT(*)`는 `OPTIONAL`이 실패한
+    빈 칸 행도 1로 센다 → `COUNT(?runbook)`
+  - 시끄러운 실패: 그룹 키에 없는 변수를 SELECT
+    → `QueryParseException: Non-group key variable`
+    → `GROUP BY ?service ?team`처럼 키를 추가
+
+- **평가 순서**
+  - `WHERE → FILTER → BIND → GROUP BY → HAVING`
+    `→ SELECT(집계) → ORDER BY → DISTINCT → OFFSET/LIMIT`
+- **축약 재확인**
+  - `;` 같은 주어(AND), `,` 같은 주어·관계(목적어 OR)
 
 ## O1-10. 경로 · `ASK`/`CONSTRUCT` · 추론 모델
 
