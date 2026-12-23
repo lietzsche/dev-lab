@@ -5,9 +5,9 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-9. 묶고, 합치고, 없는 것 찾기: 집계 · `UNION` · 부정
 - 상태: 진행 중
-- 현재 스텝: 스텝 1-b / 4 완료 (`SUM`·`HAVING` 확인: `CUSTOMER_TOTAL` 3행 — minsu 합계 빈칸(문자열 금액 `"25000"`), `SERVICE_COUNT_HAVING` 1행 teamPay 2). 학습자 요청으로 여기서 중단, 다음은 스텝 2(`UNION`·`VALUES`)
+- 현재 스텝: 스텝 2 / 4 완료 (`UNION` 자산 4행, `VALUES` 고객 2명 × 라벨 ko/en = 4행). 다음은 스텝 3(`FILTER NOT EXISTS`·`MINUS`·`OPTIONAL`+`!BOUND`)
 - 직전 완료: O1-8. 조건 걸기: `FILTER`와 값의 타입, `BIND`
-- 다음 액션: 스텝 2(`UNION`으로 자산 목록 합치기, `VALUES`로 특정 고객만 조회)를 안내한다. SPARQL 보강 `O1-7`~`O1-10`을 마친 뒤 `O2-3`으로 돌아간다.
+- 다음 액션: 스텝 3(런북이 없는 서비스를 세 가지 방법으로 찾아 비교)을 안내한다. SPARQL 보강 `O1-7`~`O1-10`을 마친 뒤 `O2-3`으로 돌아간다.
 
 ## 커리큘럼 조정 기록
 

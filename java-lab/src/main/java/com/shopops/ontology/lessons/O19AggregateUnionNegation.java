@@ -39,6 +39,26 @@ public final class O19AggregateUnionNegation {
         order by desc(?count)
         """;
 
+    public static final String ASSET_UNION = """
+        PREFIX shop: <https://shopops.example/ns#>
+        select distinct ?asset
+        where {
+             { ?asset a shop:Service . }
+             UNION
+             { ?asset a shop:DataPipeline . }
+        }
+        order by ?asset
+        """;
+    public static final String CUSTOMER_VALUES = """
+        PREFIX shop: <https://shopops.example/ns#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        select ?customer ?name
+        where {
+            values ?customer { shop:minsu shop:jisoo }
+            ?customer rdfs:label ?name .
+        }
+        """;
+
     private O19AggregateUnionNegation() {
     }
 
@@ -51,7 +71,10 @@ public final class O19AggregateUnionNegation {
         Lab.show(model, SERVICE_COUNT);
         Lab.show(model, CUSTOMER_TOTAL);
         Lab.show(model, SERVICE_COUNT_HAVING);
+
         // 스텝 2: UNION · VALUES
+        Lab.show(model, ASSET_UNION);
+        Lab.show(model, CUSTOMER_VALUES);
         // 스텝 3: FILTER NOT EXISTS · MINUS · OPTIONAL + !BOUND
         // 스텝 4: COUNT(*) vs COUNT(?var), 그룹 밖 변수 오류 재현·복구
     }
