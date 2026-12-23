@@ -5,9 +5,9 @@
 - 프로젝트: AX Ontology & OntoBricks Lab (`learn/ax-ontology`)
 - 단계: O1-9. 묶고, 합치고, 없는 것 찾기: 집계 · `UNION` · 부정
 - 상태: 진행 중
-- 현재 스텝: 스텝 1 / 4 (진행 예정)
+- 현재 스텝: 스텝 1-a / 4 완료 (팀별 서비스 수 `GROUP BY`·`COUNT` 확인: teamPay 2, teamLogistics 1, teamData 1). 다음은 1-b(`SUM`·`HAVING`)
 - 직전 완료: O1-8. 조건 걸기: `FILTER`와 값의 타입, `BIND`
-- 다음 액션: 스텝 1(팀별 서비스 수, 고객별 주문 합계 — `GROUP BY`·`COUNT`·`SUM`·`HAVING`)을 안내한다. SPARQL 보강 `O1-7`~`O1-10`을 마친 뒤 `O2-3`으로 돌아간다.
+- 다음 액션: 스텝 1-b(고객별 주문 합계 `SUM`, `HAVING`으로 거르기)를 안내한다. SPARQL 보강 `O1-7`~`O1-10`을 마친 뒤 `O2-3`으로 돌아간다.
 
 ## 커리큘럼 조정 기록
 
