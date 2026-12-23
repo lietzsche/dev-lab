@@ -59,6 +59,32 @@ public final class O19AggregateUnionNegation {
         }
         """;
 
+    public static final String NO_RUNBOOK_NOT_EXISTS = """
+        PREFIX shop: <https://shopops.example/ns#>
+        select ?service
+        where {
+            ?service a shop:Service .
+            filter not exists { ?service shop:hasRunbook ?r . }
+        }
+        """;
+    public static final String NO_RUNBOOK_MINUS = """
+        PREFIX shop: <https://shopops.example/ns#>
+        select ?service
+        where {
+            ?service a shop:Service .
+            minus { ?service shop:hasRunbook ?r }
+        }
+        """;
+    public static final String NO_RUNBOOK_OPTIONAL = """
+        PREFIX shop: <https://shopops.example/ns#>
+        select ?service ?runbook
+        where {
+            ?service a shop:Service .
+            optional { ?service shop:hasRunbook ?runbook . }
+            filter(!bound(?runbook))
+        }
+        """;
+
     private O19AggregateUnionNegation() {
     }
 
@@ -75,7 +101,11 @@ public final class O19AggregateUnionNegation {
         // 스텝 2: UNION · VALUES
         Lab.show(model, ASSET_UNION);
         Lab.show(model, CUSTOMER_VALUES);
+
         // 스텝 3: FILTER NOT EXISTS · MINUS · OPTIONAL + !BOUND
+        Lab.show(model, NO_RUNBOOK_NOT_EXISTS);
+        Lab.show(model, NO_RUNBOOK_MINUS);
+        Lab.show(model, NO_RUNBOOK_OPTIONAL);
         // 스텝 4: COUNT(*) vs COUNT(?var), 그룹 밖 변수 오류 재현·복구
     }
 }
