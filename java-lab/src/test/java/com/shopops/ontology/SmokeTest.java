@@ -22,6 +22,6 @@ class SmokeTest {
         }
 
         String output = buffer.toString(StandardCharsets.UTF_8);
-        assertTrue(output.contains("O1-9 묶고, 합치고, 없는 것 찾기: 집계 · UNION · 부정 시작"));
+        assertTrue(output.contains("O1-10 경로 연산자 · ASK/CONSTRUCT · 추론 그래프 질의 시작"));
     }
 }
