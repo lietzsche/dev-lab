@@ -9,16 +9,22 @@
   },
   "scripts": {
     "lesson": "node --env-file=../.env --import tsx",
+    "agent": "flue run --env ../.env",
     "typecheck": "tsc --noEmit",
     "test": "npm run typecheck && node --import tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "@ai-sdk/deepseek": "3.0.105",
+    "@earendil-works/pi-ai": "1.12.0",
+    "@flue/runtime": "2.3.1",
     "ai": "7.1.23",
+    "valibot": "1.6.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@flue/cli": "2.3.1",
     "@types/node": "22.20.8",
+    "node": "22.24.0",
     "tsx": "4.23.18",
     "typescript": "7.1.2"
   }
