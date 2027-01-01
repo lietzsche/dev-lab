@@ -5,7 +5,7 @@
 - 프로젝트: AX Agent Tools Lab (`learn/ax-agent-tools`)
 - 단계: X6-1 Cloudflare AI Gateway: 캐시·한도·폴백·로그 (앞당겨 진행)
 - 상태: 진행 중
-- 현재 스텝: 스텝 3/3 (호출 한도와 폴백) 안내함. 스텝 2 결과: 바로 다시 보낸 같은 요청은 `MISS`, 2분 20초 뒤에는 4회 모두 `HIT`(로그 비용 $0). 저장된 것은 두 번째 답이었다
+- 현재 스텝: 스텝 3-a/3 (호출 한도) 안내함. 스텝 3은 3-a 호출 한도, 3-b 폴백(동적 라우트)으로 나눔. 스텝 2 결과: 바로 다시 보낸 같은 요청은 `MISS`, 2분 20초 뒤에는 4회 모두 `HIT`(로그 비용 $0). 저장된 것은 두 번째 답이었다
 - 직전 완료: X1-1 (2027-01-01)
 - 다음 액션: 학습자가 호출 한도·폴백 예제 출력을 가져오면 해설하고, `다음`이라고 하면 X6-1 완료 기록을 남긴다. 실습용으로 낮춘 호출 한도는 끝나면 되돌리게 한다. X6-1 뒤에는 X3-1부터 원래 순서로 간다. 건너뛰는 범위는 Claude Code 기능(X1-2~X1-5)과 책에서 본 X2-1~X2-3뿐이다. 학습자의 목적은 개념 이해와 실전 도구 적응이고 시간이 많지 않으므로, 개념 설명과 완성된 예제를 먼저 주고 코드를 채우게 하지 않는다.
 
@@ -91,6 +91,7 @@
 | 2027-01-01 | X2-1 | Vercel AI SDK | ai 7.1.23, @ai-sdk/deepseek 3.0.105, zod 4.6.7 | npm registry, ai-sdk.dev/docs | 지시는 `instructions`, 출력 상한은 `maxOutputTokens`, 재시도 기본 2회. 테스트용 가짜 모델은 `ai/test`의 `MockLanguageModelV4` |
 | 2027-01-01 | X2-4 | DeepSeek 컨텍스트 캐시 | 기본으로 켜짐 | api-docs.deepseek.com/guides/kv_cache | 앞부분이 일치해야 적중. 적중은 보장되지 않고, 안 쓰면 몇 시간~며칠 뒤 지워진다 |
 | 2027-01-01 | X6-1 | Cloudflare AI Gateway | 관리형 서비스 | developers.cloudflare.com/ai-gateway (get-started, authentication, logging, caching, pricing) | 새 게이트웨이는 인증이 기본. 주소는 `gateway.ai.cloudflare.com/v1/{계정}/{게이트웨이}/deepseek`, 토큰은 `cf-aig-authorization: Bearer`. 로그에는 프롬프트와 답 본문도 남는다. 로그 보관 기간은 확인 필요 |
+| 2027-01-01 | X6-1 스텝 3 | AI Gateway 한도·폴백 | 관리형 서비스 | developers.cloudflare.com/ai-gateway (rate-limiting, dynamic-routing, policies, universal) | 횟수 초과는 429. 폴백용 Universal Endpoint는 사용 중단 예정이라 동적 라우트를 쓴다(제공자 키를 BYOK로 저장해야 함). 금액 한도는 spend limits 대신 policies |
 
 ## 비용 기록
 
