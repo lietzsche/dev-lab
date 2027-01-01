@@ -68,6 +68,7 @@ Python 완료
 
 - `learn/data-pipelines`: 증분 처리, idempotency, backfill, lineage로 데이터 신뢰성을 다룬다.
 - `learn/llm-systems`: evaluation, tracing, 비용, tool/agent reliability를 결과물로 만든다.
+- `learn/ax-agent-tools`: 코딩 에이전트(Claude Code·Codex·OpenCode), 에이전트 프레임워크(Flue·Mastra·PydanticAI), MCP 서버·OAuth, 에이전트 플랫폼, AI Gateway를 예제 하나로 직접 써 보는 도구 실전 과정이다. 지금 업무에서 바로 쓰는 도구 감각이 필요하면 LLM Systems보다 먼저 해도 되고, 평가·추적의 원리는 LLM Systems에서 깊게 다룬다.
 - Java/Spring은 API나 transaction 경계가 필요한 실습 구현체로 계속 활용한다.
 
 ### Java 백엔드 역할
@@ -107,6 +108,7 @@ redirection이나 pipeline은 해당 시점에 최소 설명으로 사용하고,
 | `learn/kubernetes` | 실제 지원 직무나 배포 환경에서 cluster 운영을 요구할 때 |
 | `learn/typescript` | Agent UI, Playwright 플랫폼, Node 자동화 도구를 만들 때 |
 | `learn/rust` | 고성능 CLI, sandbox, native extension이라는 명확한 결과물이 있을 때 |
+| `learn/ax-agent-tools` | AI 코딩 에이전트·에이전트 개발 도구를 실무에 바로 적용해야 할 때 (LLM Systems와 병행 가능) |
 
 ## 공통 품질 기준
 

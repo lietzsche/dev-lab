@@ -14,3 +14,12 @@ build/
 dist/
 data/*.db
 data/*.sqlite3
+
+# Node 실습 폴더 (ts-lab, playground)
+node_modules/
+.wrangler/
+.mastra/
+*.log
+
+# 개인 계정 Claude Code 설정·로그인 정보
+.claude-me/
