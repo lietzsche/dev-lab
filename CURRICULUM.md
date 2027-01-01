@@ -74,10 +74,12 @@ Cloudflare 무료 플랜 안에서 돌아가는 개인 비서를 처음부터 �
 무료 플랜에서 되는 것(2027-01-02 가격 문서 확인):
 
 - Durable Objects: SQLite 저장소 방식만 가능(Agents SDK가 쓰는 방식)
-- Workers AI: 하루 10,000 Neuron 무료. 기본 모델은 GLM-4.7-Flash(`@cf/zai-org/glm-4.7-flash`, 도구 호출 지원)이고 입력 100만 토큰당 5,500, 출력 100만 토큰당 36,400 Neuron이다. 하루 입력 10만·출력 5만 토큰이면 약 2,370 Neuron으로 무료 한도 안이다. Workers AI의 DeepSeek V4·V4.1 계열은 유료 플랜이나 선불 AI Gateway 크레딧이 있어야 쓸 수 있다
+- Workers AI: 하루 10,000 Neuron 무료. C1-6에서 비교하는 모델은 GLM-4.7-Flash(`@cf/zai-org/glm-4.7-flash`, 도구 호출 지원)이고 입력 100만 토큰당 5,500, 출력 100만 토큰당 36,400 Neuron이다. 하루 입력 10만·출력 5만 토큰이면 약 2,370 Neuron으로 무료 한도 안이다. Workers AI의 DeepSeek V4·V4.1 계열은 유료 플랜이나 선불 AI Gateway 크레딧이 있어야 쓸 수 있다
 - Workflows·Vectorize·Browser: 무료 플랜에 포함(한도 있음)
 - 이메일 보내기: 무료 플랜은 계정에서 인증한 주소로만 보낼 수 있다
 - 안 되는 것: 컨테이너·Sandbox(유료 플랜 전용). 그래서 OpenClaw 본체는 무료로 못 돌리고, 여기서는 Workers에 맞는 가벼운 비서를 직접 만든다
+
+**기본 모델은 학습자의 DeepSeek API 키**(`deepseek-flash`, AI Gateway 경유)다. Cloudflare 쪽은 무료 플랜 안에서 쓰고, 모델 호출만 DeepSeek 단가로 단원당 수 원 이하가 든다. 아래 단원의 `무료 한도 안`은 Cloudflare 사용량을 뜻한다. 키는 로컬에서는 `cf-lab/.dev.vars`, 배포 때는 Worker secret에 둔다.
 
 Agents SDK에는 두 가지 작성 방식이 있다. 이 단계는 `Agent`·`AIChatAgent` 클래스를 상속하는 방식(ClawClone 강의 예시와 같음)을 기본으로 쓰고, 새 방식(`DurableObject` + `Lifecycle`·capability)은 C1-20에서 비교한다. 둘 다 단원 시작 때 문서로 다시 확인한다.
 
@@ -115,16 +117,16 @@ Agents SDK에는 두 가지 작성 방식이 있다. 이 단계는 `Agent`·`AIC
 - 문서: `cf:agents/runtime/capabilities/websockets`, `cf:agents/agent-class/protocol-messages`
 - 비용: 무료
 
-### [C1-5] AI 채팅: `AIChatAgent`와 Workers AI
-- 개념: `AIChatAgent`는 대화 저장과 스트리밍을 대신하고, 답은 AI SDK의 `streamText`로 만든다. 모델은 Workers AI 바인딩이라 키가 필요 없다
-- 예제: `cf-lab/src/agents/assistant.ts` — Workers AI의 GLM-4.7-Flash로 답하는 채팅 비서
-- 볼 것: 한 번 대화에 쓴 Neuron(대시보드), 대화가 자동 저장되는 것
-- 실패: 모델 이름을 틀려 나는 오류
-- 문서: `cf:agents/agent-class/communication-channels/chat/chat-agents`, `cf:agents/models/ai-sdk`, `cf:workers-ai/platform/pricing`
-- 비용: 무료 한도 안(Workers AI는 로컬 개발에서도 Cloudflare 계정의 사용량을 쓴다)
+### [C1-5] AI 채팅: `AIChatAgent`와 DeepSeek
+- 개념: `AIChatAgent`는 대화 저장과 스트리밍을 대신하고, 답은 AI SDK의 `streamText`로 만든다. 모델은 학습자의 DeepSeek 키로 게이트웨이를 거쳐 부른다
+- 예제: `cf-lab/src/agents/assistant.ts` — DeepSeek API로 답하는 채팅 비서
+- 볼 것: 한 번 대화에 쓴 토큰과 비용(게이트웨이 로그), 대화가 자동 저장되는 것
+- 실패: 모델 이름을 틀리거나 키가 없어 나는 오류
+- 문서: `cf:agents/agent-class/communication-channels/chat/chat-agents`, `cf:agents/models/ai-sdk`, `ai:` provider 문서
+- 비용: 수 원 이하
 
-### [C1-6] 모델 바꾸기: Workers AI ↔ 게이트웨이 DeepSeek
-- 개념: 같은 비서의 모델을 Workers AI와 DeepSeek API(게이트웨이 경유) 사이에서 바꾼다. 무료 한도와 단가를 비교한다
+### [C1-6] 모델 바꾸기: 게이트웨이 DeepSeek ↔ Workers AI
+- 개념: 같은 비서의 모델을 DeepSeek API(게이트웨이 경유)와 Workers AI의 GLM-4.7-Flash(키 없이 바인딩으로 호출, 무료) 사이에서 바꾼다. 무료 한도와 단가를 비교한다
 - 예제: 환경 변수 하나로 두 모델을 오가는 설정. DeepSeek 키는 Worker secret으로 둔다
 - 볼 것: 같은 질문의 토큰·시간·비용(Neuron ↔ 달러)
 - 실패: secret 없이 배포해 나는 오류

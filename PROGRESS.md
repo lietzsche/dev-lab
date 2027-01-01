@@ -17,6 +17,7 @@
 - 2027-01-02 (초기 설정): X3-1 스텝 1에서 `doc-reviewer`를 한 번 실행해 본 적이 있다(모델 호출 7번, `read_file` 12번, 약 $0.00224). F5-2는 이 결과를 복습하는 데서 시작할 수 있다.
 - 2027-01-02 (C1 추가): 학습자 요청으로 Cloudflare Agents SDK 무료 비서 단계(C1, 21단원)를 맨 앞에 넣었다. 노마드코더 ClawClone 강의가 무료 플랜에서 비서를 만든다는 점을 보고 정한 것이다. OpenClaw 본체(Moltworker)는 Sandbox가 유료 플랜 전용이라 제외했다. 모델은 Workers AI의 DeepSeek V4.1 Flash를 기본으로 해 키 없이 무료 한도 안에서 쓰고, C1-6에서 게이트웨이 DeepSeek와 비교한다. F 단계보다 먼저 하므로 도구·루프 개념은 튜터가 필요한 만큼 먼저 설명한다. 전체 136단원.
 - 2027-01-02 (C1-1): C1의 기본 모델을 Workers AI의 DeepSeek V4.1 Flash에서 GLM-4.7-Flash로 바꿨다. 가격 문서에 DeepSeek V4·V4.1 계열은 유료 플랜이나 선불 AI Gateway 크레딧이 필요하다고 적혀 있어 무료 플랜 목표와 맞지 않는다. C1-6의 비교 상대(게이트웨이 DeepSeek API)는 그대로 둔다.
+- 2027-01-02 (C1-1): 학습자가 이미 쓰는 DeepSeek API 키를 쓰자고 해, C1의 기본 모델을 DeepSeek API(게이트웨이 경유)로 다시 정했다. Workers AI의 GLM-4.7-Flash는 C1-6의 비교 상대로 옮겼다. C1-5·C1-6 제목과 내용을 맞췄다.
 
 ## 건너뜀·보류 목록
 
@@ -45,8 +46,8 @@
 | **C1-2** | 프로젝트 만들기와 로컬 실행 | C1-1 | 대기 | - |
 | **C1-3** | 첫 Agent: 상태와 `@callable` | C1-2 | 대기 | - |
 | **C1-4** | 실시간 연결: WebSocket | C1-3 | 대기 | - |
-| **C1-5** | AI 채팅: `AIChatAgent`와 Workers AI | C1-4 | 대기 | - |
-| **C1-6** | 모델 바꾸기: Workers AI ↔ 게이트웨이 DeepSeek | C1-5 | 대기 | - |
+| **C1-5** | AI 채팅: `AIChatAgent`와 DeepSeek | C1-4 | 대기 | - |
+| **C1-6** | 모델 바꾸기: 게이트웨이 DeepSeek ↔ Workers AI | C1-5 | 대기 | - |
 | **C1-7** | 기억 1: 대화 기록과 내장 SQLite | C1-6 | 대기 | - |
 | **C1-8** | 기억 2: 사용자 메모와 맥락 넣기 | C1-7 | 대기 | - |
 | **C1-9** | 도구 사용 | C1-8 | 대기 | - |

@@ -102,7 +102,7 @@ dev-lab/ (learn/ax-agent-frameworks)
 ## 비용과 안전 경계
 
 - **유료 API 호출은 학습자가 직접 실행한다.** 튜터는 실행 전에 예상 비용의 크기를 알려 주고, 실행 후 실제 사용량을 `PROGRESS.md`의 `비용 기록`에 남긴다.
-- C1은 Cloudflare 무료 플랜 안에서 하고, 모델은 Workers AI의 GLM-4.7-Flash(하루 10,000 Neuron 무료)를 쓴다.
+- C1은 Cloudflare 무료 플랜 안에서 하고, 모델만 학습자의 DeepSeek API 키로 부른다(단원당 수 원 이하). 무료 모델인 Workers AI의 GLM-4.7-Flash는 C1-6에서 비교한다.
 - F 단계의 기본 모델은 비용이 낮은 DeepSeek API이고, 호출은 Cloudflare AI Gateway를 거쳐 로그로 확인한다. 대부분의 단원은 몇 원 이하다.
 - API 키·토큰은 `.env`에만 두고 커밋하지 않는다. `check.sh`가 키 모양의 문자열을 검사한다.
 - 파일·셸 도구를 가진 에이전트는 `playground/`나 전용 컨테이너 안만 보게 한다.
