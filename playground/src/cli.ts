@@ -1,5 +1,6 @@
 import { parseArgs } from "node:util";
 import { formatPaper, formatTagCounts } from "./format.ts";
+import { rejectUnusedOptions } from "./options.ts";
 import {
   countTags,
   filterBySource,
@@ -13,7 +14,7 @@ import type { Paper } from "./types.ts";
 
 const USAGE = `사용법:
   paperdesk list [--since YYYY-MM-DD] [--source <출처>] [--tag <태그>]
-  paperdesk search <검색어>
+  paperdesk search <검색어> [--tag <태그>]
   paperdesk tags`;
 
 function printPapers(papers: Paper[]): void {
@@ -46,10 +47,14 @@ async function main(): Promise<void> {
       printPapers(result);
       return;
     }
-    case "search":
+    case "search": {
       if (!argument) throw new Error("검색어가 필요합니다.");
-      printPapers(searchPapers(papers, argument));
+      rejectUnusedOptions("search", values, ["tag"]);
+      let result = searchPapers(papers, argument);
+      if (values.tag !== undefined) result = filterByTag(result, values.tag);
+      printPapers(result);
       return;
+    }
     case "tags":
       console.log(formatTagCounts(countTags(papers)));
       return;

@@ -38,6 +38,14 @@ test("제목에서 검색어를 찾는다", () => {
   assert.deepEqual(result.map((p) => p.id), ["a"]);
 });
 
+test("초록의 대문자 단어도 대소문자 구분 없이 찾는다", () => {
+  const result = searchPapers(
+    [paper({ id: "a", abstract: "How JSON breaks" }), paper({ id: "b" })],
+    "json",
+  );
+  assert.deepEqual(result.map((p) => p.id), ["a"]);
+});
+
 test("기준일보다 오래된 논문은 제외한다", () => {
   const result = filterSince(
     [

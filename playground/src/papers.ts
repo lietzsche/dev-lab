@@ -11,7 +11,7 @@ export function searchPapers(papers: Paper[], keyword: string): Paper[] {
   return papers.filter(
     (paper) =>
       paper.title.toLowerCase().includes(needle) ||
-      paper.abstract.includes(needle),
+      paper.abstract.toLowerCase().includes(needle),
   );
 }
 
