@@ -18,6 +18,7 @@ data/*.sqlite3
 # Node 실습 폴더 (ts-lab, playground)
 node_modules/
 .wrangler/
+.cloudflare/
 .dev.vars*
 .mastra/
 *.log

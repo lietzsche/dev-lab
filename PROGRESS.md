@@ -5,9 +5,9 @@
 - 프로젝트: AX Agent Frameworks Lab (`learn/ax-agent-frameworks`)
 - 단계: C1 Cloudflare Agents SDK로 무료 비서
 - 상태: 진행 중
-- 현재 스텝: C1-1 스텝 1/1 — 지도와 무료 한도 해설을 전달함(실행·실패 항목 없음). 학습자 질문을 받는 중
-- 직전 완료: -
-- 다음 액션: 학습자가 `다음`이라고 하면 C1-1을 완료로 기록하고 C1-2를 준비한다. C1-2는 Node 22.19 이상이 필요하다. 학습자는 순서를 바꾸거나 단원을 건너뛸 수 있다(`AGENTS.md`의 "순서 바꾸기와 건너뛰기").
+- 현재 스텝: C1-2 스텝 1/3 — `cf-lab/` 준비 완료. 학습자가 로컬 서버를 띄우고 `alice`·`bob`을 불러 볼 차례
+- 직전 완료: C1-1
+- 다음 액션: 학습자가 가져온 실행 결과를 해설하고 스텝 2(한 곳 바꾸기)를 제안한다. 학습자는 순서를 바꾸거나 단원을 건너뛸 수 있다(`AGENTS.md`의 "순서 바꾸기와 건너뛰기").
 - 학습 방식: 학습자의 목적은 개념 이해와 실전 도구 적응이고 시간이 많지 않다. 개념 설명과 완성된 예제를 먼저 주고, 코드를 채우게 하지 않는다.
 
 ## 커리큘럼 조정 기록
@@ -42,8 +42,8 @@
 
 | ID | 소단원 | 권장 선행 | 상태 | 완료 증거 |
 | :--- | :--- | :--- | :--- | :--- |
-| **C1-1** | 무료 비서의 지도: Worker·Durable Object·Agent | - | 진행 중 | - |
-| **C1-2** | 프로젝트 만들기와 로컬 실행 | C1-1 | 대기 | - |
+| **C1-1** | 무료 비서의 지도: Worker·Durable Object·Agent | - | 완료 | 세 겹 구조와 무료 한도 해설, 기본 모델을 DeepSeek API로 결정 |
+| **C1-2** | 프로젝트 만들기와 로컬 실행 | C1-1 | 진행 중 | - |
 | **C1-3** | 첫 Agent: 상태와 `@callable` | C1-2 | 대기 | - |
 | **C1-4** | 실시간 연결: WebSocket | C1-3 | 대기 | - |
 | **C1-5** | AI 채팅: `AIChatAgent`와 DeepSeek | C1-4 | 대기 | - |
@@ -196,6 +196,7 @@
 | 2027-01-02 | (C1 추가) | Cloudflare Agents SDK | 최신 `agents` 0.39.0, `wrangler` 4.177.0, `workers-ai-provider` 4.0.1 (설치 전) | npm registry, developers.cloudflare.com/agents/llms.txt, quick-start·chat-agents·callable-methods·scheduler·mcp·browser 문서 | 두 작성 방식이 있다: `Agent`·`AIChatAgent`(`@cloudflare/ai-chat`, `@callable`, `this.schedule`, `useAgentChat`)와 `DurableObject` + `Lifecycle`·capability(`agents/lifecycle`, `agents/websockets`, `agents/schedules`, Pi 하네스). quick-start는 `cf` CLI와 `cloudflare.config.ts`를 쓰고 Node 22.19 이상이 필요하다. C1-2에서 버전 고정 |
 | 2027-01-02 | (C1 추가) | Cloudflare 무료 플랜 | Workers Free | developers.cloudflare.com 가격 문서(durable-objects, workers-ai, workflows, vectorize, browser-rendering, email-service) | Durable Objects는 SQLite 방식만. Workers AI는 하루 10,000 Neuron 무료, 넘기면 유료 플랜 필요. `@cf/deepseek-ai/deepseek-v4.1-flash-1017`은 입력 27,273·출력 109,091 Neuron/100만 토큰. 이메일은 인증한 주소로만. Workflows는 무료 플랜 상태 보관 3일 |
 | 2027-01-02 | C1-1 | Workers Free 한도·모델 재확인 | `@cf/zai-org/glm-4.7-flash` (실행 전) | developers.cloudflare.com의 workers·durable-objects·workers-ai 가격 문서, 모델 문서 | 위 줄의 `deepseek-v4.1-flash-1017`은 무료 플랜에서 못 쓴다. GLM-4.7-Flash는 입력 5,500·출력 36,400 Neuron/100만 토큰, 문맥 131,072 토큰, 도구 호출 지원. Workers 하루 10만 요청·호출당 CPU 10ms, DO 하루 10만 요청·13,000 GB-s, SQLite 총 5GB. 한도는 00:00 UTC(KST 09:00)에 초기화되고 넘기면 오류가 난다 |
+| 2027-01-02 | C1-2 | Cloudflare 로컬 개발 도구 | agents 0.39.0, cf 1.4.0, @cloudflare/vite-plugin 2.2.3, @cloudflare/vitest-plugin 1.13.2, vite 8.4.6, vitest 5.1.2, typescript 7.1.2, node 22.24.0(폴더 안) | npm registry, docs `agents/getting-started`·`cf/projects/cloudflare-config`·`workers/testing/vitest-integration`, `cf init` 템플릿 | 새 프로젝트 권장 CLI는 `wrangler`가 아니라 `cf`이고 설정은 `cloudflare.config.ts`다. `cf`는 Node 22.19 이상 필요 |
 
 ## 비용 기록
 
@@ -214,3 +215,8 @@
 - 실패·복구: 재현한 실패와 복구 방법
 - 배운 점: 이 기능을 언제·어떻게 쓰면 유용한지 (TOOLS_CHEATSHEET.md에도 반영)
 ```
+
+### [C1-1] 무료 비서의 지도 — 완료 2027-01-02
+- 본 것: Worker(상태 없는 길 안내) → Durable Object(이름마다 하나, 자기 SQLite) → Agent(그 위의 채팅·상태·일정·도구). 에이전트 루프는 Durable Object 안에서 돈다
+- 실패·복구: 실행 없는 단원. 커리큘럼의 기본 모델(Workers AI의 DeepSeek V4.1 Flash)이 무료 플랜에서 안 되는 것을 가격 문서에서 찾아, 학습자의 DeepSeek API 키를 쓰기로 했다
+- 배운 점: 무료 한도는 넘기면 오류가 나고 매일 00:00 UTC(KST 09:00)에 초기화된다

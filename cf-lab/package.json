@@ -1,0 +1,28 @@
+{
+  "name": "paperdesk-cf-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cloudflare Agents SDK로 만드는 무료 비서 실습 (C1)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "dev": "cf dev",
+    "types": "cf workers types",
+    "typecheck": "npm run types --silent && tsc --noEmit",
+    "test": "npm run typecheck && vitest run"
+  },
+  "dependencies": {
+    "agents": "0.39.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.2.3",
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "cf": "1.4.0",
+    "node": "22.24.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}
