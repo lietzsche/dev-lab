@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "cf dev",
+    "lesson": "node",
     "types": "cf workers types",
     "typecheck": "npm run types --silent && tsc --noEmit",
     "test": "npm run typecheck && vitest run"

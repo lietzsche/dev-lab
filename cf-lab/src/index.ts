@@ -1,6 +1,7 @@
 import { routeAgentRequest } from "agents";
 
 // Durable Object 클래스는 Worker의 진입 파일에서 export해야 한다.
+export { CounterAgent } from "./agents/counter.ts";
 export { HelloAgent } from "./agents/hello.ts";
 
 export default {
