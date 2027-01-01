@@ -5,7 +5,7 @@ import { createGatewayDeepSeek } from "../src/gateway.ts";
 
 const ENV = {
   DEEPSEEK_API_KEY: "deepseek-key",
-  CLOUDFLARE_ACCOUNT_ID: "acc",
+  CLOUDFLARE_ACCOUNT_ID: "0123456789abcdef".repeat(2),
   CLOUDFLARE_AI_GATEWAY_ID: "gw",
   CLOUDFLARE_API_TOKEN: "cf-token",
 };
@@ -38,7 +38,7 @@ test("게이트웨이 주소로 두 가지 인증 헤더를 보낸다", async (t
   ];
   assert.equal(
     String(url),
-    "https://gateway.ai.cloudflare.com/v1/acc/gw/deepseek/chat/completions",
+    `https://gateway.ai.cloudflare.com/v1/${ENV.CLOUDFLARE_ACCOUNT_ID}/gw/deepseek/chat/completions`,
   );
   const headers = new Headers(init.headers);
   assert.equal(headers.get("authorization"), "Bearer deepseek-key");
@@ -48,4 +48,9 @@ test("게이트웨이 주소로 두 가지 인증 헤더를 보낸다", async (t
 test("설정이 비면 어떤 값인지 알려 준다", () => {
   Object.assign(process.env, ENV, { CLOUDFLARE_ACCOUNT_ID: "" });
   assert.throws(() => createGatewayDeepSeek(), /CLOUDFLARE_ACCOUNT_ID/);
+});
+
+test("계정 ID 자리에 이메일을 넣으면 호출 전에 막는다", () => {
+  Object.assign(process.env, ENV, { CLOUDFLARE_ACCOUNT_ID: "me@example.com" });
+  assert.throws(() => createGatewayDeepSeek(), /32자리/);
 });
