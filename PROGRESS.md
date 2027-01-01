@@ -3,15 +3,17 @@
 ## 현재
 
 - 프로젝트: AX Agent Tools Lab (`learn/ax-agent-tools`)
-- 단계: X0-1 실습 환경·비용·키 경계와 PaperDesk
-- 상태: 완료 (다음 소단원 대기)
-- 현재 스텝: -
+- 단계: X1-1 Claude Code 작업 단위: 규칙 파일·계획 모드·권한 모드
+- 상태: 진행 중
+- 현재 스텝: 스텝 1/4 (규칙 파일 없이 태그 필터 맡기기) 안내함
 - 직전 완료: X0-1 (2027-01-01)
-- 다음 액션: 학습자가 `넘어가자`고 하면 `X1-1`(규칙 파일·계획 모드·권한 모드)을 `진행 중`으로 바꾸고, Claude Code 공식 문서 확인과 `playground/` 준비 후 스텝 1을 안내한다.
+- 다음 액션: 학습자가 실습 세션에 준 지시문과 `/usage` 결과를 가져오면 `git diff -- playground`와 테스트를 확인해 해설한다. 스텝 2에서 같은 지시문을 다시 쓰므로 지시문과 diff 요약을 여기에 남긴다.
 
 ## 커리큘럼 조정 기록
 
 - 2027-01-01 (초기 설정): 노마드코더 AX School(2026-09 시작, 1년 멤버십)의 공개 커리큘럼에서 다루는 도구(Claude Code·Codex·OpenCode·Amp·Cursor Agent, Vercel AI SDK·Flue·Mastra·PydanticAI, MCP·OAuth, Hermes Agent·OpenClaw·OpenAI Agents API, Cloudflare AI Gateway·Evals·보안·프롬프트 캐싱·System One 모델)를 "예제 하나(`PaperDesk`)를 키워 가며 튜터와 대화로 익히는" 과정으로 재구성했다. 도구가 빠르게 바뀌므로 커리큘럼은 개념·과제 수준으로 쓰고, 구체적인 명령·API는 단원을 시작할 때 공식 문서로 확인해 아래 `도구 버전 기록`에 남기기로 했다. 8단계 26소단원(필수 25 + 선택 `X5-3`). 모델 이론·평가 심화는 `learn/llm-systems`와 겹치지 않게 도구 사용 중심으로 한정했다.
+
+- 2027-01-01 (X1-1 준비): `playground/`가 이 저장소 안에 있어 실습 세션이 루트의 튜터 지침까지 읽는다. "규칙 파일 없음" 조건을 만들려고 `playground/.claude/settings.json`에 루트 `CLAUDE.md`·`AGENTS.md` 제외와 자동 기억 끄기를 넣었다. 실습 세션은 개인 메일 등 연결된 외부 도구가 빠지도록 `claude --strict-mcp-config`로 띄운다. 버그 2개는 심어 두었고 위치는 적지 않는다.
 
 ## 체크포인트 지도
 
@@ -27,7 +29,7 @@
 | ID | 소단원 | 선행 | 상태 | 완료 증거 |
 | :--- | :--- | :--- | :--- | :--- |
 | **X0-1** | 실습 환경·비용·키 경계와 PaperDesk | - | 완료 | DeepSeek 호출 3회 `usage` 기록, `check.sh` 키 탐지·복구 확인 |
-| **X1-1** | Claude Code 작업 단위: 규칙 파일·계획 모드·권한 모드 | X0-1 | 대기 | - |
+| **X1-1** | Claude Code 작업 단위: 규칙 파일·계획 모드·권한 모드 | X0-1 | 진행 중 | - |
 | **X1-2** | 반복 절차는 스킬로, 강제할 규칙은 훅으로 | X1-1 | 대기 | - |
 | **X1-3** | 서브에이전트와 컨텍스트 관리 | X1-2 | 대기 | - |
 | **X1-4** | 헤드리스 실행과 병렬 작업 | X1-3 | 대기 | - |
@@ -60,6 +62,8 @@
 | 날짜 | 단원 | 도구 | 고정한 버전 | 확인한 출처 | 메모 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 2027-01-01 | X0-1 | DeepSeek API | `deepseek-flash` (DeepSeek-V4.1-Flash-1214) | api-docs.deepseek.com (pricing, 첫 호출 문서) | `POST https://api.deepseek.com/chat/completions`. 생각 모드가 기본값. 비피크 단가(100만 토큰): 입력 $0.15, 캐시 적중 $0.003, 출력 $0.6. 피크(평일 KST 10~13시·15~19시)는 2배 |
+| 2027-01-01 | X1-1 | Claude Code | 2.1.353 (설치된 버전) | code.claude.com/docs (memory, permission-modes, costs, commands) | 상위 폴더의 `CLAUDE.md`도 읽는다. `claudeMdExcludes`로 제외. `/cost`는 `/usage`의 별칭. 터미널 기본 권한 모드는 `auto` |
+| 2027-01-01 | X1-1 | playground 의존성 | typescript 7.1.2, tsx 4.23.18, @types/node 22.20.8 | npm registry | 테스트는 Node 내장 `node --test` |
 
 ## 비용 기록
 

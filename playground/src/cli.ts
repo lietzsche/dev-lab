@@ -1,0 +1,52 @@
+import { parseArgs } from "node:util";
+import { formatPaper, formatTagCounts } from "./format.ts";
+import {
+  countTags,
+  filterSince,
+  searchPapers,
+  sortByDateDesc,
+} from "./papers.ts";
+import { loadPapers } from "./store.ts";
+import type { Paper } from "./types.ts";
+
+const USAGE = `사용법:
+  paperdesk list [--since YYYY-MM-DD]
+  paperdesk search <검색어>
+  paperdesk tags`;
+
+function printPapers(papers: Paper[]): void {
+  if (papers.length === 0) {
+    console.log("결과가 없습니다.");
+    return;
+  }
+  for (const paper of sortByDateDesc(papers)) console.log(formatPaper(paper));
+}
+
+async function main(): Promise<void> {
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: { since: { type: "string" } },
+  });
+  const [command, argument] = positionals;
+  const papers = await loadPapers();
+
+  switch (command) {
+    case "list":
+      printPapers(values.since ? filterSince(papers, values.since) : papers);
+      return;
+    case "search":
+      if (!argument) throw new Error("검색어가 필요합니다.");
+      printPapers(searchPapers(papers, argument));
+      return;
+    case "tags":
+      console.log(formatTagCounts(countTags(papers)));
+      return;
+    default:
+      throw new Error(USAGE);
+  }
+}
+
+main().catch((error: unknown) => {
+  console.error(error instanceof Error ? error.message : error);
+  process.exitCode = 1;
+});

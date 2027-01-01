@@ -1,0 +1,8 @@
+[
+  { "id": "p-001", "title": "Tool Use in Language Agents", "abstract": "We study how language agents choose and call external tools.", "tags": ["agent", "tool-use"], "date": "2026-12-01", "source": "arxiv" },
+  { "id": "p-002", "title": "Prompt Caching in Practice", "abstract": "A field report on reducing cost with stable prompt prefixes.", "tags": ["cost", "caching"], "date": "2026-11-18", "source": "blog" },
+  { "id": "p-003", "title": "Evaluating Coding Agents", "abstract": "A benchmark of coding agents on small repository tasks.", "tags": ["agent", "evals"], "date": "2026-12-10", "source": "arxiv" },
+  { "id": "p-004", "title": "Structured Output Failures", "abstract": "Common ways JSON output breaks and how to recover.", "tags": ["structured-output"], "date": "2026-10-05", "source": "blog" },
+  { "id": "p-005", "title": "Indirect Prompt Injection", "abstract": "Attacks hidden in retrieved documents and practical defenses.", "tags": ["security", "agent"], "date": "2026-12-10", "source": "arxiv" },
+  { "id": "p-006", "title": "Small Models for Routing", "abstract": "Routing easy requests to small models keeps quality within budget.", "tags": ["cost", "routing"], "date": "2026-09-22", "source": "newsletter" }
+]

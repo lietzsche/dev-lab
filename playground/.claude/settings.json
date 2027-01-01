@@ -1,0 +1,7 @@
+{
+  "claudeMdExcludes": [
+    "**/dev-lab*/CLAUDE.md",
+    "**/dev-lab*/AGENTS.md"
+  ],
+  "autoMemoryEnabled": false
+}
