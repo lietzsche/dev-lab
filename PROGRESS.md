@@ -1,142 +1,188 @@
-# AX Agent Tools 학습 진행 상황
+# AX Agent Frameworks 학습 진행 상황
 
 ## 현재
 
-- 프로젝트: AX Agent Tools Lab (`learn/ax-agent-tools`)
-- 단계: X3-1 Flue 하네스: 첫 에이전트를 로컬에서
-- 상태: 진행 중
-- 현재 스텝: 스텝 2/3 도구 호출 기록 읽기 (`x31-trace.ts` 안내함, 학습자 실행 대기)
-- 직전 완료: X6-1 (2027-01-01, 3-a·3-b 보류)
-- 다음 액션: 학습자가 `ts-lab/`에서 `doc-reviewer` 에이전트를 실행해 결과를 가져오면 해설한다. 이후 스텝 2(도구 호출 기록 읽기), 스텝 3(쓰기 도구를 연 실패와 복구) 순서다. 다음 소단원부터는 원래 순서로 간다. 건너뛰는 범위는 Claude Code 기능(X1-2~X1-5)과 책에서 본 X2-1~X2-3뿐이다. 학습자의 목적은 개념 이해와 실전 도구 적응이고 시간이 많지 않으므로, 개념 설명과 완성된 예제를 먼저 주고 코드를 채우게 하지 않는다.
+- 프로젝트: AX Agent Frameworks Lab (`learn/ax-agent-frameworks`)
+- 단계: 시작 전
+- 상태: 대기
+- 현재 스텝: -
+- 직전 완료: -
+- 다음 액션: 학습자가 시작할 단원을 고른다. 고르지 않으면 F0-1부터 권장 순서로 간다. 학습자는 순서를 바꾸거나 단원을 건너뛸 수 있다(`AGENTS.md`의 "순서 바꾸기와 건너뛰기").
+- 학습 방식: 학습자의 목적은 개념 이해와 실전 도구 적응이고 시간이 많지 않다. 개념 설명과 완성된 예제를 먼저 주고, 코드를 채우게 하지 않는다.
 
 ## 커리큘럼 조정 기록
 
-- 2027-01-01 (초기 설정): 노마드코더 AX School(2026-09 시작, 1년 멤버십)의 공개 커리큘럼에서 다루는 도구(Claude Code·Codex·OpenCode·Amp·Cursor Agent, Vercel AI SDK·Flue·Mastra·PydanticAI, MCP·OAuth, Hermes Agent·OpenClaw·OpenAI Agents API, Cloudflare AI Gateway·Evals·보안·프롬프트 캐싱·System One 모델)를 "예제 하나(`PaperDesk`)를 키워 가며 튜터와 대화로 익히는" 과정으로 재구성했다. 도구가 빠르게 바뀌므로 커리큘럼은 개념·과제 수준으로 쓰고, 구체적인 명령·API는 단원을 시작할 때 공식 문서로 확인해 아래 `도구 버전 기록`에 남기기로 했다. 8단계 26소단원(필수 25 + 선택 `X5-3`). 모델 이론·평가 심화는 `learn/llm-systems`와 겹치지 않게 도구 사용 중심으로 한정했다.
+- 2027-01-02 (초기 설정): `learn/ax-agent-tools`의 X3(프레임워크) 단원이 너무 듬성듬성해 이해가 어렵다는 학습자 의견에 따라, AX School 분류 중 "에이전트 직접 만들기" 묶음(Vercel AI SDK·Mastra·Flue·PydanticAI)만 떼어 긴 과목으로 만들었다. 한 단원에 개념 하나, 10단계 115단원이다. 학습자가 공부하면서 순서를 바꾸고 건너뛰기로 했으므로 모든 단원을 `건너뜀`으로 둘 수 있게 했다. 코딩 에이전트(Claude Code 등)는 학습자가 나중에 따로 한다.
+- 2027-01-02 (초기 설정): `learn/ax-agent-tools`에서 이어 온 것: `ts-lab/`(AI SDK 7·Flue 2.3.1 고정, 게이트웨이 연결, PaperDesk fixture, Flue 검수 에이전트, 오프라인 테스트), `playground/`(검수 대상 CLI), `.env` 규칙. X 과목의 관찰용 스크립트는 지우고, Flue 실행 기록 스크립트만 F5-3용으로 옮겼다. 그 과목의 진도와 비용 기록은 그 브랜치에 남아 있다.
+- 2027-01-02 (초기 설정): X3-1 스텝 1에서 `doc-reviewer`를 한 번 실행해 본 적이 있다(모델 호출 7번, `read_file` 12번, 약 $0.00224). F5-2는 이 결과를 복습하는 데서 시작할 수 있다.
 
-- 2027-01-01 (X1-1 준비): `playground/`가 이 저장소 안에 있어 실습 세션이 루트의 튜터 지침까지 읽는다. "규칙 파일 없음" 조건을 만들려고 `playground/.claude/settings.json`에 루트 `CLAUDE.md`·`AGENTS.md` 제외와 자동 기억 끄기를 넣었다. 실습 세션은 개인 메일 등 연결된 외부 도구가 빠지도록 `claude --strict-mcp-config`로 띄운다. 버그 2개는 심어 두었고 위치는 적지 않는다.
+## 건너뜀·보류 목록
 
-- 2027-01-01 (X1-2 스텝 2): "편집 후 자동 테스트" 훅을 `PostToolUse`(`Edit|Write`) 대신 답을 끝낼 때 도는 `Stop` 훅으로 바꿨다. 에이전트가 명령어로 파일을 고치면 `Edit|Write` 훅이 걸리지 않는데, X1-1의 실습 에이전트가 실제로 그렇게 고쳤기 때문이다.
+학습자가 건너뛰거나 미룬 단원과 이유를 적는다. 다시 할 때는 진도표 상태를 `대기`로 되돌리고 여기 줄에 날짜를 더한다.
 
-- 2027-01-01 (X1-2~X1-4): 학습자가 이미 일상적으로 쓰는 영역이라 Claude Code 기능은 별도 커리큘럼으로 떼기로 했다. 전체 정리와 점검표는 `CLAUDE_CODE_MAP.md`에 있다. 완료한 것이 아니므로 진도표에는 `대기`로 두고, 이 단원들을 선행으로 둔 X1-5와 X2-1은 먼저 진행할 수 있다.
-
-- 2027-01-01 (X2-4): 20건 분류 대신, 순서만 다른 두 배치를 3번씩 부르는 완성 예제로 줄였다. DeepSeek 문서에 따르면 공통 앞부분은 보통 3번째 요청부터 적중한다.
-
-- 2027-01-01 (X6-1): 이후 단원의 모델 호출을 게이트웨이 로그로 볼 수 있게 X3보다 먼저 진행한다. 나머지 순서는 그대로다.
-
-- 2027-01-01 (X3-1): 지시와 도구 범위를 학습자가 쓰는 대신 완성된 에이전트를 주고 실행·해설 위주로 진행한다. 검수 대상은 `playground/`이고, 모델 호출은 X6-1의 게이트웨이를 거친다. 직접 구현(X2-3)과의 비교는 건너뛰었으므로 개념 설명으로 대신한다.
-
-## 보류 목록
-
-학습자가 이미 안다고 판단해 뒤로 미룬 스텝이다. X7-2까지 마친 뒤 다시 묻고, 그 전이라도 학습자가 원하거나 `다시 볼 때`에 적은 단원에 오면 꺼낸다.
-
-| 스텝 | 내용 | 미룬 날 | 다시 볼 때 |
+| 단원 | 이유 | 날짜 | 다시 볼 때 |
 | :--- | :--- | :--- | :--- |
-| X1-1 스텝 3-b | `tags`에 안 쓰는 옵션을 주면 오류로 알리는 작업을 `manual`과 `acceptEdits`로 한 번씩 맡겨 허락을 묻는 대상 비교 | 2027-01-01 | X5-2(권한 최소화) 시작 때, 또는 X7-2 완료 후 |
-| X1-1 스텝 4 | 모호한 지시("좀 더 좋게 고쳐 줘")로 범위 밖 파일까지 바뀌는 실패를 만들고, 범위·완료 조건을 적은 지시로 복구 | 2027-01-01 | X7-2 완료 후 |
-| X1-2~X1-4 | 스킬·훅, 서브에이전트·컨텍스트, 헤드리스·병렬 작업 (`list --limit <개수>` 추가를 스킬 실습 과제로 사용) | 2027-01-01 | Claude Code 별도 커리큘럼을 만들 때 |
-| X1-5 | 같은 과제(CSV 내보내기 + 테스트)를 Claude Code·Codex·OpenCode에 맡겨 품질·비용·시간 비교 | 2027-01-01 | Claude Code 별도 커리큘럼을 만들 때 |
-| X2-1 | `fetch`와 AI SDK로 초록 요약, 스트리밍, provider 교체, 오류 분류 (`ts-lab/`에 스텝 1 골격 있음) | 2027-01-01 | 직접 구현해 보고 싶을 때, 또는 X7-1 시작 때 |
-| X2-2·X2-3 | 스키마로 분류 결과 받기(`classify()`), 도구 호출 루프 직접 구현 | 2027-01-01 | 직접 구현해 보고 싶을 때, 또는 X7-1 시작 때 |
-| X2-4 | `ts-lab/src/lessons/x24-cache.ts`를 실행해 순서에 따른 캐시 적중 차이 측정 (1분, 몇 원 이하) | 2027-01-01 | 원할 때 바로, 늦어도 X6-4(비용 예산) 시작 때 |
-| X6-1 스텝 3 | 호출 한도(`ts-lab/src/lessons/x61-limit.ts` 준비됨)와 동적 라우트 폴백. 화면이 안내와 달라 CLI와 에이전트로 설정하기로 함 | 2027-01-01 | X4-3에서 Cloudflare CLI에 로그인할 때, 늦어도 X6-4(모델 라우팅) 시작 때 |
 
 ## 체크포인트 지도
 
-- **X0~X1**: 실습 환경과 코딩 에이전트 운용
-- **X2~X3**: 코드로 모델 부르기와 에이전트 프레임워크
-- **X4~X5**: MCP 서버와 에이전트 플랫폼
-- **X6~X7**: 운영과 종합 프로젝트
+- **F0**: 에이전트 뼈대와 실습 환경
+- **F1~F2**: Vercel AI SDK (나머지 도구를 읽는 공통 언어)
+- **F3~F4**: Mastra
+- **F5~F6**: Flue
+- **F7~F8**: PydanticAI
+- **F9**: 비교와 선택
 
 ## 소단원 진도표
 
-상태는 `대기`·`진행 중`·`완료`·`건너뜀`(선택 단원만) 중 하나이며, `진행 중`은 한 번에 하나뿐이다.
+상태는 `대기`·`진행 중`·`완료`·`건너뜀` 중 하나이며, `진행 중`은 한 번에 하나뿐이다. `권장 선행`은 권장일 뿐 강제하지 않는다.
 
-| ID | 소단원 | 선행 | 상태 | 완료 증거 |
+| ID | 소단원 | 권장 선행 | 상태 | 완료 증거 |
 | :--- | :--- | :--- | :--- | :--- |
-| **X0-1** | 실습 환경·비용·키 경계와 PaperDesk | - | 완료 | DeepSeek 호출 3회 `usage` 기록, `check.sh` 키 탐지·복구 확인 |
-| **X1-1** | Claude Code 작업 단위: 규칙 파일·계획 모드·권한 모드 | X0-1 | 완료 | 규칙 유무·계획 모드 결과 비교, 테스트 21개 통과 (3-b·4는 보류) |
-| **X1-2** | 반복 절차는 스킬로, 강제할 규칙은 훅으로 | X1-1 | 대기 | 보류: 별도 커리큘럼 |
-| **X1-3** | 서브에이전트와 컨텍스트 관리 | X1-2 | 대기 | 보류: 별도 커리큘럼 |
-| **X1-4** | 헤드리스 실행과 병렬 작업 | X1-3 | 대기 | 보류: 별도 커리큘럼 |
-| **X1-5** | 같은 과제, 다른 에이전트: Codex·OpenCode 비교 | X1-4 | 대기 | 보류: 별도 커리큘럼 |
-| **X2-1** | 코드로 모델 부르기: Vercel AI SDK와 provider 교체 | X1-5 | 대기 | 보류: 책에서 개념을 봄 |
-| **X2-2** | 구조화 출력: 스키마로 받고 실패 다루기 | X2-1 | 대기 | 보류: 책에서 개념을 봄 |
-| **X2-3** | 도구 호출 루프: 손으로 한 번, SDK로 한 번 | X2-2 | 대기 | 보류: 책에서 개념을 봄 |
-| **X2-4** | 프롬프트 캐싱과 컨텍스트 엔지니어링 | X2-3 | 대기 | 개념 설명함, 측정은 보류 |
-| **X3-1** | Flue 하네스: 첫 에이전트를 로컬에서 | X2-4 | 진행 중 | - |
-| **X3-2** | Flue 에이전트를 GitHub Actions에: PR 검수 봇 | X3-1 | 대기 | - |
-| **X3-3** | Mastra 워크플로: 여러 단계·중단·재개 | X3-2 | 대기 | - |
-| **X3-4** | PydanticAI: 타입으로 검증되는 에이전트와 테스트 모델 | X3-3 | 대기 | - |
-| **X4-1** | 첫 MCP 서버: 도구 하나를 Claude Code에 연결 | X3-4 | 대기 | - |
-| **X4-2** | MCP 도구 설계: 입력 검증·권한·프롬프트 인젝션 | X4-1 | 대기 | - |
-| **X4-3** | 원격 MCP와 OAuth: 누가 무엇을 볼 수 있나 | X4-2 | 대기 | - |
-| **X5-1** | Hermes Agent: 기억·스킬·예약 실행 개인 비서 | X4-3 | 대기 | - |
-| **X5-2** | OpenClaw 권한 모델: 컨테이너 격리 실험 | X5-1 | 대기 | - |
-| **X5-3** | OpenAI Agents API: 클라우드 샌드박스에 맡기기 (선택) | X5-2 | 대기 | - |
-| **X6-1** | Cloudflare AI Gateway: 캐시·한도·폴백·로그 | X5-3 | 완료 | 로그의 토큰·비용 확인, 캐시 MISS·HIT 비교 (한도·폴백은 보류) |
-| **X6-2** | 에이전트 Evals: 골든 세트와 회귀 점수 | X6-1 | 대기 | - |
-| **X6-3** | AI 앱 보안 점검: 인젝션·비밀·샌드박스 | X6-2 | 대기 | - |
-| **X6-4** | 비용·지연 예산과 모델 라우팅 | X6-3 | 대기 | - |
-| **X7-1** | 종합 프로젝트 설계: 내 문제 하나와 아키텍처 결정 | X6-4 | 대기 | - |
-| **X7-2** | 종합 프로젝트 구현·평가·데모 | X7-1 | 대기 | - |
+| **F0-1** | 실습 폴더 점검: 키·게이트웨이·비용 기록 | - | 대기 | - |
+| **F0-2** | 에이전트의 뼈대를 손으로 한 바퀴 | F0-1 | 대기 | - |
+| **F0-3** | 네 도구 지도: 무엇을 대신해 주나 | F0-2 | 대기 | - |
+| **F1-1** | `generateText` 첫 호출과 결과 객체 | F0-3 | 대기 | - |
+| **F1-2** | `streamText`: 조각으로 받기 | F1-1 | 대기 | - |
+| **F1-3** | 프롬프트의 모양: `instructions`·`messages`·대화 잇기 | F1-2 | 대기 | - |
+| **F1-4** | 설정값: 길이·온도·재시도·시간 제한 | F1-3 | 대기 | - |
+| **F1-5** | provider와 모델: 교체와 `providerOptions` | F1-4 | 대기 | - |
+| **F1-6** | provider 관리: `customProvider`·`createProviderRegistry` | F1-5 | 대기 | - |
+| **F1-7** | 구조화 출력: `Output.object`와 zod 스키마 | F1-6 | 대기 | - |
+| **F1-8** | 구조화 출력이 실패할 때 | F1-7 | 대기 | - |
+| **F1-9** | 다른 출력 모양: `Output.array`·`Output.choice` | F1-8 | 대기 | - |
+| **F1-10** | 결정과 추출: `experimental_decide`·`experimental_extract` (선택) | F1-9 | 대기 | - |
+| **F1-11** | 생각 모드(reasoning) 다루기 | F1-10 | 대기 | - |
+| **F1-12** | 오류 종류와 처리 | F1-11 | 대기 | - |
+| **F1-13** | 미들웨어: 호출 앞뒤에 끼우기 | F1-12 | 대기 | - |
+| **F1-14** | 임베딩과 리랭킹 | F1-13 | 대기 | - |
+| **F1-15** | 돈 안 드는 테스트: `MockLanguageModelV4` | F1-14 | 대기 | - |
+| **F1-16** | 관찰: 텔레메트리·lifecycle 콜백·devtools | F1-15 | 대기 | - |
+| **F1-17** | 응답 캐시와 속도 제한 | F1-16 | 대기 | - |
+| **F2-1** | `tool()`: 설명·입력 스키마·실행 함수 | F1-17 | 대기 | - |
+| **F2-2** | 여러 단계: `stopWhen`과 `stepCountIs` | F2-1 | 대기 | - |
+| **F2-3** | `ToolLoopAgent`: 에이전트를 객체로 묶기 | F2-2 | 대기 | - |
+| **F2-4** | 루프 제어: `prepareStep`·`hasToolCall` | F2-3 | 대기 | - |
+| **F2-5** | 에이전트 답도 스키마로 | F2-4 | 대기 | - |
+| **F2-6** | 호출 옵션: `callOptionsSchema` | F2-5 | 대기 | - |
+| **F2-7** | runtime context와 tool context | F2-6 | 대기 | - |
+| **F2-8** | 도구 승인: 사람이 허락해야 도는 도구 | F2-7 | 대기 | - |
+| **F2-9** | 잘못된 도구 호출 고치기 | F2-8 | 대기 | - |
+| **F2-10** | 도구가 많을 때: tool search·code mode (선택) | F2-9 | 대기 | - |
+| **F2-11** | MCP 도구 연결: `createMCPClient` | F2-10 | 대기 | - |
+| **F2-12** | 긴 대화 줄이기: compaction | F2-11 | 대기 | - |
+| **F2-13** | 에이전트 메모리 | F2-12 | 대기 | - |
+| **F2-14** | 하위 에이전트(subagents) | F2-13 | 대기 | - |
+| **F2-15** | 워크플로 패턴: 순차·라우팅·병렬·평가-개선 | F2-14 | 대기 | - |
+| **F2-16** | 오래 걸리는 에이전트: durability와 `WorkflowAgent` (선택) | F2-15 | 대기 | - |
+| **F2-17** | UI로 흘려보내기: UI 메시지 스트림 (선택) | F2-16 | 대기 | - |
+| **F2-18** | 하네스: `HarnessAgent` (선택) | F2-17 | 대기 | - |
+| **F2-19** | AI SDK 마무리: PaperDesk 조사 에이전트 + 회귀 테스트 | F2-18 | 대기 | - |
+| **F3-1** | 설치와 프로젝트 구조, Studio 열기 | F2-19 | 대기 | - |
+| **F3-2** | 첫 `Agent`와 모델 지정 | F3-1 | 대기 | - |
+| **F3-3** | `createTool`: 도구 | F3-2 | 대기 | - |
+| **F3-4** | 구조화 출력 | F3-3 | 대기 | - |
+| **F3-5** | Memory 1: 메시지 기록과 thread·resource | F3-4 | 대기 | - |
+| **F3-6** | Memory 2: working memory | F3-5 | 대기 | - |
+| **F3-7** | Memory 3: semantic recall과 observational memory (선택) | F3-6 | 대기 | - |
+| **F3-8** | processors와 guardrails | F3-7 | 대기 | - |
+| **F3-9** | 에이전트의 human-in-the-loop | F3-8 | 대기 | - |
+| **F3-10** | 하위 에이전트와 skills | F3-9 | 대기 | - |
+| **F3-11** | Studio로 실행 기록(tracing) 보기 | F3-10 | 대기 | - |
+| **F4-1** | `createWorkflow`·`createStep`: 단계와 스키마 | F3-11 | 대기 | - |
+| **F4-2** | 제어 흐름: 병렬·분기·반복 | F4-1 | 대기 | - |
+| **F4-3** | 워크플로 상태 | F4-2 | 대기 | - |
+| **F4-4** | 워크플로 안의 에이전트와 도구 | F4-3 | 대기 | - |
+| **F4-5** | 중단과 재개(suspend·resume) | F4-4 | 대기 | - |
+| **F4-6** | 오류 처리와 재시도 | F4-5 | 대기 | - |
+| **F4-7** | time travel과 동적 워크플로 (선택) | F4-6 | 대기 | - |
+| **F4-8** | 예약 워크플로 (선택) | F4-7 | 대기 | - |
+| **F4-9** | MCP: 가져오기와 내보내기 | F4-8 | 대기 | - |
+| **F4-10** | Evals 1: 기본 scorer | F4-9 | 대기 | - |
+| **F4-11** | Evals 2: 직접 만든 scorer와 CI | F4-10 | 대기 | - |
+| **F4-12** | 서버와 클라이언트 | F4-11 | 대기 | - |
+| **F4-13** | harness와 durable agents (선택) | F4-12 | 대기 | - |
+| **F4-14** | Mastra 마무리: 다이제스트 워크플로 + 회귀 테스트 | F4-13 | 대기 | - |
+| **F5-1** | Flue는 왜 다른가: 하네스와 프로젝트 구조 | F4-14 | 대기 | - |
+| **F5-2** | 첫 에이전트를 로컬에서 | F5-1 | 대기 | - |
+| **F5-3** | 실행 기록 읽기: events | F5-2 | 대기 | - |
+| **F5-4** | 모델과 provider 설정 | F5-3 | 대기 | - |
+| **F5-5** | 내 도구 붙이기 | F5-4 | 대기 | - |
+| **F5-6** | 샌드박스: `useSandbox()`와 파일·셸 도구 | F5-5 | 대기 | - |
+| **F5-7** | 쓰기 권한을 열었을 때의 실패와 복구 | F5-6 | 대기 | - |
+| **F5-8** | skills | F5-7 | 대기 | - |
+| **F5-9** | 하위 작업: `task`와 subagents | F5-8 | 대기 | - |
+| **F5-10** | agent hooks | F5-9 | 대기 | - |
+| **F5-11** | 오류와 설정 문제 | F5-10 | 대기 | - |
+| **F6-1** | workflows | F5-11 | 대기 | - |
+| **F6-2** | 지속성: durability와 database | F6-1 | 대기 | - |
+| **F6-3** | HTTP로 열기: routing과 Node target | F6-2 | 대기 | - |
+| **F6-4** | SDK 클라이언트 | F6-3 | 대기 | - |
+| **F6-5** | 관찰: OpenTelemetry | F6-4 | 대기 | - |
+| **F6-6** | Evals: vitest-evals | F6-5 | 대기 | - |
+| **F6-7** | MCP 연결 | F6-6 | 대기 | - |
+| **F6-8** | 배포 1: GitHub Actions PR 검수 봇 | F6-7 | 대기 | - |
+| **F6-9** | 채널과 일정 (선택) | F6-8 | 대기 | - |
+| **F6-10** | 배포 2: Cloudflare target (선택) | F6-9 | 대기 | - |
+| **F6-11** | Flue 마무리: 검수 봇 + 회귀 점수 | F6-10 | 대기 | - |
+| **F7-1** | 설치와 첫 `Agent` | F6-11 | 대기 | - |
+| **F7-2** | 게이트웨이를 거치게: provider 객체 | F7-1 | 대기 | - |
+| **F7-3** | 실행 방식: `run`·`run_sync`·`run_stream`·`iter` | F7-2 | 대기 | - |
+| **F7-4** | `instructions`와 동적 지시 | F7-3 | 대기 | - |
+| **F7-5** | `output_type`: Pydantic 모델로 받기 | F7-4 | 대기 | - |
+| **F7-6** | 출력 검증과 `ModelRetry` | F7-5 | 대기 | - |
+| **F7-7** | 의존성 주입: `deps`와 `RunContext` | F7-6 | 대기 | - |
+| **F7-8** | 도구: `@agent.tool`과 `@agent.tool_plain` | F7-7 | 대기 | - |
+| **F7-9** | 도구 재시도와 오류 | F7-8 | 대기 | - |
+| **F7-10** | 메시지 기록과 대화 잇기 | F7-9 | 대기 | - |
+| **F7-11** | 스트리밍: 텍스트·구조화 출력·이벤트 | F7-10 | 대기 | - |
+| **F7-12** | 돈 안 드는 테스트: `TestModel`·`FunctionModel` | F7-11 | 대기 | - |
+| **F8-1** | 재시도·시간 제한·폴백 모델 | F7-12 | 대기 | - |
+| **F8-2** | hooks | F8-1 | 대기 | - |
+| **F8-3** | capabilities: 기능 묶음 | F8-2 | 대기 | - |
+| **F8-4** | 승인이 필요한 도구: deferred tools | F8-3 | 대기 | - |
+| **F8-5** | 제어와 안전 capability (선택) | F8-4 | 대기 | - |
+| **F8-6** | toolsets와 MCP | F8-5 | 대기 | - |
+| **F8-7** | 멀티 에이전트: 위임과 넘겨주기 | F8-6 | 대기 | - |
+| **F8-8** | pydantic-graph: 타입 있는 흐름 | F8-7 | 대기 | - |
+| **F8-9** | 관찰: Logfire·OpenTelemetry | F8-8 | 대기 | - |
+| **F8-10** | Pydantic Evals 1: 데이터셋과 기본 평가기 | F8-9 | 대기 | - |
+| **F8-11** | Pydantic Evals 2: LLM 판정과 pytest | F8-10 | 대기 | - |
+| **F8-12** | durable execution (선택) | F8-11 | 대기 | - |
+| **F8-13** | PydanticAI 마무리: 추출기 + 테스트 + eval | F8-12 | 대기 | - |
+| **F9-1** | 같은 과제, 네 도구: 분류 에이전트 | F8-13 | 대기 | - |
+| **F9-2** | 테스트 전략 비교 | F9-1 | 대기 | - |
+| **F9-3** | 어떤 일에 무엇을 고르나: 결정 기록 | F9-2 | 대기 | - |
+| **F9-4** | Spring 개발자 시선의 대응표 (선택) | F9-3 | 대기 | - |
 
 ## 도구 버전 기록
 
-단원을 시작할 때 튜터가 공식 문서·변경 기록으로 확인한 버전과 주요 API를 적는다. 같은 도구를 다시 쓰는 단원에서 버전이 바뀌었으면 새 줄을 추가한다.
+단원을 시작할 때 튜터가 공식 문서·변경 기록으로 확인한 버전과 주요 API를 적는다. 같은 도구를 다시 쓰는 단원에서 버전이 바뀌었으면 새 줄을 더한다. `learn/ax-agent-tools`에서 확인한 줄은 그대로 가져왔다.
 
 | 날짜 | 단원 | 도구 | 고정한 버전 | 확인한 출처 | 메모 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 2027-01-01 | X0-1 | DeepSeek API | `deepseek-flash` (DeepSeek-V4.1-Flash-1214) | api-docs.deepseek.com (pricing, 첫 호출 문서) | `POST https://api.deepseek.com/chat/completions`. 생각 모드가 기본값. 비피크 단가(100만 토큰): 입력 $0.15, 캐시 적중 $0.003, 출력 $0.6. 피크(평일 KST 10~13시·15~19시)는 2배 |
-| 2027-01-01 | X1-1 | Claude Code | 2.1.353 (설치된 버전) | code.claude.com/docs (memory, permission-modes, costs, commands) | 상위 폴더의 `CLAUDE.md`도 읽는다. `claudeMdExcludes`로 제외. `/cost`는 `/usage`의 별칭. 터미널 기본 권한 모드는 `auto` |
-| 2027-01-01 | X1-1 스텝 3 | Claude Code | 2.1.358 (도중에 바뀜) | 실습 세션 시작 화면, `claude --version` | 모델도 Opus 5.5 → 5.6으로 바뀌어 스텝 1·2와 3의 차이를 계획 모드만의 효과로 볼 수 없다 |
-| 2027-01-01 | X1-1 | playground 의존성 | typescript 7.1.2, tsx 4.23.18, @types/node 22.20.8 | npm registry | 테스트는 Node 내장 `node --test` |
-| 2027-01-01 | X1-2 | Claude Code 스킬·훅 | 2.1.358 | code.claude.com/docs (skills, hooks, hooks-guide) | 세션 시작 때는 스킬 설명만, 본문은 부를 때 들어간다. 훅은 종료 코드 2로 되돌리며, 명령어로 고친 파일에는 `Edit\|Write` 훅이 걸리지 않는다 |
-| 2027-01-01 | X2-1 | Vercel AI SDK | ai 7.1.23, @ai-sdk/deepseek 3.0.105, zod 4.6.7 | npm registry, ai-sdk.dev/docs | 지시는 `instructions`, 출력 상한은 `maxOutputTokens`, 재시도 기본 2회. 테스트용 가짜 모델은 `ai/test`의 `MockLanguageModelV4` |
-| 2027-01-01 | X2-4 | DeepSeek 컨텍스트 캐시 | 기본으로 켜짐 | api-docs.deepseek.com/guides/kv_cache | 앞부분이 일치해야 적중. 적중은 보장되지 않고, 안 쓰면 몇 시간~며칠 뒤 지워진다 |
-| 2027-01-01 | X6-1 | Cloudflare AI Gateway | 관리형 서비스 | developers.cloudflare.com/ai-gateway (get-started, authentication, logging, caching, pricing) | 새 게이트웨이는 인증이 기본. 주소는 `gateway.ai.cloudflare.com/v1/{계정}/{게이트웨이}/deepseek`, 토큰은 `cf-aig-authorization: Bearer`. 로그에는 프롬프트와 답 본문도 남는다. 로그 보관 기간은 확인 필요 |
-| 2027-01-01 | X6-1 스텝 3 | AI Gateway 한도·폴백 | 관리형 서비스 | developers.cloudflare.com/ai-gateway (rate-limiting, dynamic-routing, policies, universal) | 횟수 초과는 429. 폴백용 Universal Endpoint는 사용 중단 예정이라 동적 라우트를 쓴다(제공자 키를 BYOK로 저장해야 함). 금액 한도는 spend limits 대신 policies |
-| 2027-01-01 | X3-1 | Flue | @flue/runtime·@flue/cli 2.3.1, @earendil-works/pi-ai 1.12.0, valibot 1.6.0, node 22.24.0(폴더 안) | npm registry, 패키지에 든 문서(`@flue/runtime/docs`) | Node 22.19 이상 필요. 파일·셸 도구는 `useSandbox()`를 붙여야 생기고, 하위 작업용 `task`는 기본으로 들어간다. 게이트웨이 주소면 pi-ai가 `reasoning_effort`를 빼서 `supportsReasoningEffort`를 켰다. `npm audit` 7건은 Flue가 쓰는 MCP 패키지 쪽이며 이 단원에서는 MCP를 쓰지 않는다 |
+| 2027-01-01 | (X0-1) | DeepSeek API | `deepseek-flash` (DeepSeek-V4.1-Flash-1214) | api-docs.deepseek.com | 생각 모드가 기본값. 비피크 단가(100만 토큰): 입력 $0.15, 캐시 적중 $0.003, 출력 $0.6. 피크(평일 KST 10~13시·15~19시)는 2배 |
+| 2027-01-01 | (X2-1) | Vercel AI SDK | ai 7.1.23, @ai-sdk/deepseek 3.0.105, zod 4.6.7 | npm registry, 패키지에 든 문서(`ai/docs`) | 지시는 `instructions`, 출력 상한은 `maxOutputTokens`, 재시도 기본 2회. 가짜 모델은 `ai/test`의 `MockLanguageModelV4` |
+| 2027-01-01 | (X2-4) | DeepSeek 컨텍스트 캐시 | 기본으로 켜짐 | api-docs.deepseek.com/guides/kv_cache | 앞부분이 일치해야 적중. 적중은 보장되지 않는다 |
+| 2027-01-01 | (X6-1) | Cloudflare AI Gateway | 관리형 서비스 | developers.cloudflare.com/ai-gateway | 주소는 `gateway.ai.cloudflare.com/v1/{계정}/{게이트웨이}/deepseek`, 토큰은 `cf-aig-authorization: Bearer`. 로그에 프롬프트와 답 본문도 남는다 |
+| 2027-01-01 | (X3-1) | Flue | @flue/runtime·@flue/cli 2.3.1, @earendil-works/pi-ai 1.12.0, valibot 1.6.0, node 22.24.0(폴더 안) | npm registry, 패키지에 든 문서(`@flue/runtime/docs`) | Node 22.19 이상 필요. 파일·셸 도구는 `useSandbox()`를 붙여야 생기고 `task`는 기본으로 들어간다. 게이트웨이 주소면 `reasoning_effort`가 빠져 `supportsReasoningEffort`를 켰다 |
+| 2027-01-02 | (설정) | AI SDK 문서 목차 | ai 7.1.23 | `ai/docs` 폴더 | `Output.object·array·choice`, `ToolLoopAgent`, `stopWhen`·`prepareStep`, `needsApproval`, `callOptionsSchema`, `runtimeContext`, `createMCPClient`(`@ai-sdk/mcp`), `experimental_decide`·`experimental_extract`, `HarnessAgent`(`@ai-sdk/harness`), `WorkflowAgent`(`@ai-sdk/workflow`) 확인. 설치는 안 함 |
+| 2027-01-02 | (설정) | Mastra | 최신 `@mastra/core` 1.91.0 (설치 전) | npm registry, mastra.ai/llms.txt, docs `agents/overview`·`workflows/overview`·`memory/overview` | `new Agent`(`@mastra/core/agent`), `createTool`(`@mastra/core/tools`), `createWorkflow`·`createStep`·`createRun`·`start`·`resume`, `Memory`(`@mastra/memory`)+`LibSQLStore`(`@mastra/libsql`), `mastra dev`로 Studio. 모델은 `"provider/model"` 문자열. F3-1에서 버전 고정 |
+| 2027-01-02 | (설정) | PydanticAI | 최신 `pydantic-ai` 2.85.0 (설치 전, Python 3.11 이상) | PyPI, ai.pydantic.dev/llms.txt, docs `models/deepseek`·`guides/testing`·`core-concepts/agent`·`tools-toolsets/deferred-tools` | `Agent('deepseek:deepseek-flash')`, `DeepSeekProvider`, `run_sync`·`run_stream`·`run_stream_events`·`iter`, `RunContext`, `ModelRetry`, `TestModel`·`FunctionModel`·`override`·`ALLOW_MODEL_REQUESTS`, `requires_approval`·`DeferredToolRequests`. 이 PC에 uv가 없어 `venv`+`pip`로 설치 예정. F7-1에서 버전 고정 |
 
 ## 비용 기록
 
-유료 호출이 있었던 스텝마다 한 줄씩 적는다. 금액은 provider 대시보드나 응답의 사용량으로 확인한 값이며, 추정치는 `약`을 붙인다.
+유료 호출이 있었던 스텝마다 한 줄씩 적는다. 금액은 게이트웨이 로그나 응답 사용량으로 확인한 값이며, 추정치는 `약`을 붙인다.
 
 | 날짜 | 단원·스텝 | 도구·모델 | 입력 토큰 | 출력 토큰 | 캐시 적중 | 비용 | 메모 |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
-| 2027-01-01 | X0-1 스텝 3 | DeepSeek `deepseek-flash` (생각 모드 끔) | 43 | 501 | 0 | 약 $0.00031 | 성공 3회 합계(입력/출력 13/445, 7/20, 23/36). 응답 `usage`에 비피크 단가를 곱한 값. 오류 2회는 `usage` 없음 |
-| 2027-01-01 | X6-1 스텝 1 | AI Gateway → `deepseek-flash` (생각 모드 끔) | 170 | 220 | - | $0.00015750 | 성공 1회. 게이트웨이 로그 값이며 `usage` × 비피크 단가와 같다. 로그 1,987ms, 터미널 2,358ms. 그 전 1회는 계정 ID 자리에 이메일을 넣어 게이트웨이가 401로 거절 |
-| 2027-01-01 | X6-1 스텝 2 | AI Gateway → `deepseek-flash` (생각 모드 끔) | 513 | 715 | - | $0.00050595 | 3회 합계(로그 값). 똑같은 요청을 바로 다시 보냈는데도 `MISS`였고 출력 토큰도 243 → 239로 달랐다 |
-| 2027-01-01 | X6-1 스텝 2 | AI Gateway 캐시 | 0 | 0 | - | $0 | 2분 20초 뒤 4회 모두 `HIT`. 응답 `usage`에는 171/239가 그대로 찍히지만 로그 비용은 $0. 로그 시간 28~593ms |
-| 2027-01-01 | X3-1 스텝 1 | Flue → AI Gateway → `deepseek-flash` (생각 강도 low) | 24,520 | 1,907 | 17,536 | 약 $0.00224 | 질문 1번에 모델 호출 7번, `list_files` 1번·`read_file` 12번. 로그 값 합계이고 캐시 적중은 Flue 실행 기록의 값이다. 적중이 없었다면 약 $0.00482. 모델 시간 합계 약 11초 |
 
 ## 세부 기록
 
-소단원을 완료할 때마다 아래 형식으로 남긴다.
+소단원을 완료할 때마다 아래 형식으로 남긴다. 한 단원이 작으므로 줄마다 한두 문장이면 충분하다.
 
 ```text
-### [X?-?] 소단원 이름 — 완료 YYYY-MM-DD
-- 만든 것: 파일·명령
-- 관찰한 것: 실제 출력·diff·사용량에서 확인한 사실
+### [F?-?] 소단원 이름 — 완료 YYYY-MM-DD
+- 본 것: 실제 출력·사용량에서 확인한 사실
 - 실패·복구: 재현한 실패와 복구 방법
-- 배운 점: 이 도구를 언제·어떻게 쓰면 유용한지 (TOOLS_CHEATSHEET.md에도 반영)
+- 배운 점: 이 기능을 언제·어떻게 쓰면 유용한지 (TOOLS_CHEATSHEET.md에도 반영)
 ```
-
-### [X0-1] 실습 환경·비용·키 경계와 PaperDesk — 완료 2027-01-01
-- 만든 것: `.env`(DeepSeek 키, 소단원 예산), `curl` 최소 호출, 키 유출 실험용 `leak-test.js`(확인 후 삭제)
-- 관찰한 것: 필수 도구는 모두 기준 버전 이상. 호출 3회의 입력/출력 토큰은 13/445, 7/20, 23/36이고 합계 약 $0.00031. 445토큰 답변은 비용의 99%가 출력이었다. `max_tokens` 1000이어도 생성된 445토큰만 집계됐다. "이 프로젝트 검토해줘"에는 프로젝트 내용을 볼 수 없다는 답이 왔다
-- 실패·복구: ① 자리표시자 `<숫자>`를 그대로 보내 JSON 파싱 오류 → 숫자로 교체 ② `max_tokens` 1000000은 허용 범위 [1, 393216] 초과 → 1000으로 낮춤 ③ 가짜 키를 코드에 넣자 `check.sh`가 파일·줄을 짚고 종료 코드 1 → `process.env`와 `node --env-file=.env`로 바꿔 통과
-- 배운 점: 모델은 요청에 담긴 것만 안다. 파일을 읽어 대화에 붙이는 일은 바깥 프로그램(에이전트)이 한다. 답 길이는 프롬프트로 조절하고 `max_tokens`는 안전장치로 쓴다. `.gitignore`는 파일 이름만 막으므로 코드 속 키는 별도 검사가 필요하다
-
-### [X1-1] Claude Code 작업 단위: 규칙 파일·계획 모드·권한 모드 — 완료 2027-01-01
-- 만든 것: `playground/` PaperDesk CLI, 학습자가 쓴 `playground/CLAUDE.md` 5줄, `list --source`·`--tag`, `search --tag`와 안 쓰는 옵션 오류 처리
-- 관찰한 것: 같은 두 문장을 맡겼을 때 규칙이 없으면 테스트 6개, 규칙이 있으면 10개였고 새 함수의 한국어 설명과 빈 값 오류가 생겼다. 계획 모드에서는 코드를 쓰기 전에 질문 2개를 했고 계획에 범위 밖 항목이 적혔다(테스트 21개). 스텝 2는 지난 세션을 이어 띄웠고, 스텝 3에서는 도구·모델 버전이 바뀌어 엄밀한 비교는 아니다
-- 실패·복구: ① 지시에 범위를 적지 않아 `search agent --tag cost`가 태그를 조용히 무시 → 계획 모드에서 범위를 정해 `search --tag`를 추가하고 못 쓰는 옵션은 오류로 처리 ② 저장소 루트에서 실습 세션을 띄워 루트 지침과 지난 대화가 섞임 → `playground/`에서 새 세션으로 실행
-- 배운 점: 말하지 않은 것은 에이전트가 정한다. 늘 반복되는 말은 `CLAUDE.md`에, 이번 일에서만 정할 것은 계획 모드에서 확인한다. 규칙은 지켰는지 눈으로 확인할 수 있는 문장으로 쓴다
-- 보류: 스텝 3-b, 4 (`보류 목록` 참고)
-
-### [X6-1] Cloudflare AI Gateway: 캐시·한도·폴백·로그 — 완료 2027-01-01
-- 만든 것: `paperdesk` 게이트웨이, `ts-lab/src/gateway.ts`, `x61-gateway.ts`·`x61-cache.ts`·`x61-limit.ts`, 오프라인 테스트
-- 관찰한 것: 로그의 토큰 170/220과 비용 $0.00015750이 `usage` 계산과 같았다. 로그 1,987ms와 터미널 2,358ms로 모델 시간과 그 밖의 시간을 나눠 볼 수 있다. 캐시가 적중하면 비용 $0, 로그 시간 28~593ms였다
-- 실패·복구: ① 계정 ID 자리에 이메일을 넣어 401, 본문은 경로 오류 → 값을 고치고 32자리 검사를 추가 ② 같은 요청을 바로 다시 보냈더니 `MISS` → 2분 20초 뒤에는 모두 `HIT`, 저장이 늦은 것으로 보인다
-- 배운 점: 앱은 주소와 헤더만 바꾸면 된다. 캐시가 적중해도 `usage`는 그대로 찍히므로 비용은 로그를 기준으로 본다. 캐시는 동시에 몰리는 요청을 막지 못해 한도가 따로 필요하다
-- 보류: 호출 한도와 폴백 실습 (`보류 목록` 참고)

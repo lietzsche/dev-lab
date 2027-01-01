@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# AX Agent Tools Lab 통합 검사 (소스를 고치지 않는다)
+# AX Agent Frameworks Lab 통합 검사 (소스를 고치지 않는다)
 
 set -euo pipefail
 
 project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${project_root}"
 
-expected_units=26
+# 처음 만든 단원 수. 학습 중 단원을 덧붙일 수는 있지만 줄이지는 않는다.
+min_units=115
 
 printf '%s\n' '==> required files'
 required_files=(
@@ -34,36 +35,38 @@ for script in scripts/setup.sh scripts/check.sh; do
 done
 
 printf '%s\n' '==> curriculum/progress IDs'
-id_re='X[0-9]-[0-9][0-9]*'
-curriculum_heading_ids="$(sed -n "s/^### \[\(${id_re}\)\].*/\1/p" CURRICULUM.md | sort -u)"
-curriculum_table_ids="$(sed -n "s/^| \*\*\(${id_re}\)\*\* |.*/\1/p" CURRICULUM.md | sort -u)"
-progress_ids="$(sed -n "s/^| \*\*\(${id_re}\)\*\* |.*/\1/p" PROGRESS.md | sort -u)"
+# 단원 ID: F<단계>-<번호>, 학습 중 덧붙인 단원은 끝에 소문자 하나(F1-7a)
+id_re='F[0-9]-[0-9][0-9]*[a-z]\{0,1\}'
+curriculum_ids="$(sed -n "s/^### \[\(${id_re}\)\].*/\1/p" CURRICULUM.md | sort)"
+progress_ids="$(sed -n "s/^| \*\*\(${id_re}\)\*\* |.*/\1/p" PROGRESS.md | sort)"
+unit_count="$(printf '%s\n' "${curriculum_ids}" | sed '/^$/d' | wc -l)"
 
-if [ "$(printf '%s\n' "${curriculum_heading_ids}" | sed '/^$/d' | wc -l)" -ne "${expected_units}" ]; then
-    printf '오류: 커리큘럼 소단원은 %s개여야 합니다.\n' "${expected_units}" >&2
+if [ "${unit_count}" -lt "${min_units}" ]; then
+    printf '오류: 커리큘럼 소단원이 %s개 이상이어야 합니다(현재 %s개).\n' "${min_units}" "${unit_count}" >&2
     exit 1
 fi
-if [ "${curriculum_heading_ids}" != "${curriculum_table_ids}" ] || [ "${curriculum_heading_ids}" != "${progress_ids}" ]; then
+if [ -n "$(printf '%s\n' "${curriculum_ids}" | uniq -d)" ]; then
+    printf '%s\n' '오류: CURRICULUM에 같은 단원 ID가 두 번 있습니다.' >&2
+    exit 1
+fi
+if [ "${curriculum_ids}" != "${progress_ids}" ]; then
     printf '%s\n' '오류: CURRICULUM과 PROGRESS의 단원 ID가 일치하지 않습니다.' >&2
+    diff <(printf '%s\n' "${curriculum_ids}") <(printf '%s\n' "${progress_ids}") >&2 || true
     exit 1
 fi
 
-valid_state_count="$(grep -cE '^\| \*\*X[0-9]-[0-9]+\*\* \|.*\| (대기|진행 중|완료|건너뜀) \|.*\|$' PROGRESS.md)"
-in_progress_count="$(grep -cE '^\| \*\*X[0-9]-[0-9]+\*\* \|.*\| 진행 중 \|' PROGRESS.md || true)"
-skipped_required="$(grep -E '^\| \*\*X[0-9]-[0-9]+\*\* \|.*\| 건너뜀 \|' PROGRESS.md | grep -v '\*\*X5-3\*\*' || true)"
-if [ "${valid_state_count}" -ne "${expected_units}" ] || [ "${in_progress_count}" -gt 1 ]; then
+row_re='^\| \*\*F[0-9]-[0-9]+[a-z]?\*\* \|'
+valid_state_count="$(grep -cE "${row_re}.*\| (대기|진행 중|완료|건너뜀) \|.*\|$" PROGRESS.md)"
+in_progress_count="$(grep -cE "${row_re}.*\| 진행 중 \|" PROGRESS.md || true)"
+if [ "${valid_state_count}" -ne "${unit_count}" ] || [ "${in_progress_count}" -gt 1 ]; then
     printf '%s\n' '오류: 진도 상태가 유효하지 않거나 진행 중인 단원이 둘 이상입니다.' >&2
     exit 1
 fi
-if [ -n "${skipped_required}" ]; then
-    printf '%s\n' '오류: 선택 단원(X5-3)만 건너뜀으로 둘 수 있습니다.' >&2
-    exit 1
-fi
-printf '  [OK] %s IDs and valid progress states\n' "${expected_units}"
+printf '  [OK] %s IDs and valid progress states\n' "${unit_count}"
 
 printf '%s\n' '==> roadmap registration'
-grep -q 'learn/ax-agent-tools' STUDY_ROADMAP.md
-printf '%s\n' '  [OK] STUDY_ROADMAP.md lists learn/ax-agent-tools'
+grep -q 'learn/ax-agent-frameworks' STUDY_ROADMAP.md
+printf '%s\n' '  [OK] STUDY_ROADMAP.md lists learn/ax-agent-frameworks'
 
 printf '%s\n' '==> secrets'
 if git ls-files --error-unmatch .env >/dev/null 2>&1; then
@@ -87,7 +90,7 @@ fi
 printf '%s\n' '  [OK] no machine-specific paths'
 
 # 실습 폴더는 해당 단원에서 생긴다. 있는 것만 테스트한다.
-for node_dir in playground ts-lab capstone; do
+for node_dir in playground ts-lab mastra-lab; do
     if [ -f "${node_dir}/package.json" ]; then
         printf '==> %s tests (npm)\n' "${node_dir}"
         if [ ! -d "${node_dir}/node_modules" ]; then
@@ -109,4 +112,4 @@ if [ -d py-lab ]; then
 fi
 
 git diff --check
-printf '%s\n' '[SUCCESS] AX Agent Tools Lab checks passed'
+printf '%s\n' '[SUCCESS] AX Agent Frameworks Lab checks passed'

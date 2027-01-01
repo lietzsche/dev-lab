@@ -4,7 +4,7 @@ import { useModel, useTool } from "@flue/runtime";
 import { connectGateway } from "../flue-gateway.ts";
 import { readOnlyTools } from "../tools/repo-files.ts";
 
-// 모델 호출이 X6-1의 게이트웨이를 지나가게 한다.
+// 모델 호출이 Cloudflare AI Gateway를 지나가게 한다.
 connectGateway();
 
 const PLAYGROUND = fileURLToPath(

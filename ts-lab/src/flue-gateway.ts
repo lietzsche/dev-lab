@@ -4,7 +4,7 @@ import { deepseekProvider } from "@earendil-works/pi-ai/providers/deepseek";
 import { setProvider } from "@flue/runtime";
 import { gatewayConnection } from "./gateway.ts";
 
-/** Flue의 deepseek 연결을 X6-1에서 만든 게이트웨이 주소로 바꾼다. */
+/** Flue의 deepseek 연결을 Cloudflare AI Gateway 주소로 바꾼다. */
 export function connectGateway(): void {
   // 게이트웨이를 설정하지 않았으면 DeepSeek으로 바로 보낸다.
   if (!process.env.CLOUDFLARE_ACCOUNT_ID) return;
