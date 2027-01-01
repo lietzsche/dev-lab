@@ -74,7 +74,7 @@ Cloudflare 무료 플랜 안에서 돌아가는 개인 비서를 처음부터 �
 무료 플랜에서 되는 것(2027-01-02 가격 문서 확인):
 
 - Durable Objects: SQLite 저장소 방식만 가능(Agents SDK가 쓰는 방식)
-- Workers AI: 하루 10,000 Neuron 무료. DeepSeek V4.1 Flash(`@cf/deepseek-ai/deepseek-v4.1-flash-1017`)는 입력 100만 토큰당 27,273, 출력 100만 토큰당 109,091 Neuron이다. 하루 입력 10만·출력 5만 토큰이면 약 8,200 Neuron으로 무료 한도 안이다
+- Workers AI: 하루 10,000 Neuron 무료. 기본 모델은 GLM-4.7-Flash(`@cf/zai-org/glm-4.7-flash`, 도구 호출 지원)이고 입력 100만 토큰당 5,500, 출력 100만 토큰당 36,400 Neuron이다. 하루 입력 10만·출력 5만 토큰이면 약 2,370 Neuron으로 무료 한도 안이다. Workers AI의 DeepSeek V4·V4.1 계열은 유료 플랜이나 선불 AI Gateway 크레딧이 있어야 쓸 수 있다
 - Workflows·Vectorize·Browser: 무료 플랜에 포함(한도 있음)
 - 이메일 보내기: 무료 플랜은 계정에서 인증한 주소로만 보낼 수 있다
 - 안 되는 것: 컨테이너·Sandbox(유료 플랜 전용). 그래서 OpenClaw 본체는 무료로 못 돌리고, 여기서는 Workers에 맞는 가벼운 비서를 직접 만든다
@@ -117,7 +117,7 @@ Agents SDK에는 두 가지 작성 방식이 있다. 이 단계는 `Agent`·`AIC
 
 ### [C1-5] AI 채팅: `AIChatAgent`와 Workers AI
 - 개념: `AIChatAgent`는 대화 저장과 스트리밍을 대신하고, 답은 AI SDK의 `streamText`로 만든다. 모델은 Workers AI 바인딩이라 키가 필요 없다
-- 예제: `cf-lab/src/agents/assistant.ts` — Workers AI의 DeepSeek V4.1 Flash로 답하는 채팅 비서
+- 예제: `cf-lab/src/agents/assistant.ts` — Workers AI의 GLM-4.7-Flash로 답하는 채팅 비서
 - 볼 것: 한 번 대화에 쓴 Neuron(대시보드), 대화가 자동 저장되는 것
 - 실패: 모델 이름을 틀려 나는 오류
 - 문서: `cf:agents/agent-class/communication-channels/chat/chat-agents`, `cf:agents/models/ai-sdk`, `cf:workers-ai/platform/pricing`

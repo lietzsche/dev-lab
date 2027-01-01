@@ -3,11 +3,11 @@
 ## 현재
 
 - 프로젝트: AX Agent Frameworks Lab (`learn/ax-agent-frameworks`)
-- 단계: 시작 전
-- 상태: 대기
-- 현재 스텝: -
+- 단계: C1 Cloudflare Agents SDK로 무료 비서
+- 상태: 진행 중
+- 현재 스텝: C1-1 스텝 1/1 — 지도와 무료 한도 해설을 전달함(실행·실패 항목 없음). 학습자 질문을 받는 중
 - 직전 완료: -
-- 다음 액션: 학습자가 시작할 단원을 고른다. 고르지 않으면 C1-1부터 권장 순서로 간다. 학습자는 순서를 바꾸거나 단원을 건너뛸 수 있다(`AGENTS.md`의 "순서 바꾸기와 건너뛰기").
+- 다음 액션: 학습자가 `다음`이라고 하면 C1-1을 완료로 기록하고 C1-2를 준비한다. C1-2는 Node 22.19 이상이 필요하다. 학습자는 순서를 바꾸거나 단원을 건너뛸 수 있다(`AGENTS.md`의 "순서 바꾸기와 건너뛰기").
 - 학습 방식: 학습자의 목적은 개념 이해와 실전 도구 적응이고 시간이 많지 않다. 개념 설명과 완성된 예제를 먼저 주고, 코드를 채우게 하지 않는다.
 
 ## 커리큘럼 조정 기록
@@ -16,6 +16,7 @@
 - 2027-01-02 (초기 설정): `learn/ax-agent-tools`에서 이어 온 것: `ts-lab/`(AI SDK 7·Flue 2.3.1 고정, 게이트웨이 연결, PaperDesk fixture, Flue 검수 에이전트, 오프라인 테스트), `playground/`(검수 대상 CLI), `.env` 규칙. X 과목의 관찰용 스크립트는 지우고, Flue 실행 기록 스크립트만 F5-3용으로 옮겼다. 그 과목의 진도와 비용 기록은 그 브랜치에 남아 있다.
 - 2027-01-02 (초기 설정): X3-1 스텝 1에서 `doc-reviewer`를 한 번 실행해 본 적이 있다(모델 호출 7번, `read_file` 12번, 약 $0.00224). F5-2는 이 결과를 복습하는 데서 시작할 수 있다.
 - 2027-01-02 (C1 추가): 학습자 요청으로 Cloudflare Agents SDK 무료 비서 단계(C1, 21단원)를 맨 앞에 넣었다. 노마드코더 ClawClone 강의가 무료 플랜에서 비서를 만든다는 점을 보고 정한 것이다. OpenClaw 본체(Moltworker)는 Sandbox가 유료 플랜 전용이라 제외했다. 모델은 Workers AI의 DeepSeek V4.1 Flash를 기본으로 해 키 없이 무료 한도 안에서 쓰고, C1-6에서 게이트웨이 DeepSeek와 비교한다. F 단계보다 먼저 하므로 도구·루프 개념은 튜터가 필요한 만큼 먼저 설명한다. 전체 136단원.
+- 2027-01-02 (C1-1): C1의 기본 모델을 Workers AI의 DeepSeek V4.1 Flash에서 GLM-4.7-Flash로 바꿨다. 가격 문서에 DeepSeek V4·V4.1 계열은 유료 플랜이나 선불 AI Gateway 크레딧이 필요하다고 적혀 있어 무료 플랜 목표와 맞지 않는다. C1-6의 비교 상대(게이트웨이 DeepSeek API)는 그대로 둔다.
 
 ## 건너뜀·보류 목록
 
@@ -40,7 +41,7 @@
 
 | ID | 소단원 | 권장 선행 | 상태 | 완료 증거 |
 | :--- | :--- | :--- | :--- | :--- |
-| **C1-1** | 무료 비서의 지도: Worker·Durable Object·Agent | - | 대기 | - |
+| **C1-1** | 무료 비서의 지도: Worker·Durable Object·Agent | - | 진행 중 | - |
 | **C1-2** | 프로젝트 만들기와 로컬 실행 | C1-1 | 대기 | - |
 | **C1-3** | 첫 Agent: 상태와 `@callable` | C1-2 | 대기 | - |
 | **C1-4** | 실시간 연결: WebSocket | C1-3 | 대기 | - |
@@ -193,6 +194,7 @@
 | 2027-01-02 | (설정) | PydanticAI | 최신 `pydantic-ai` 2.85.0 (설치 전, Python 3.11 이상) | PyPI, ai.pydantic.dev/llms.txt, docs `models/deepseek`·`guides/testing`·`core-concepts/agent`·`tools-toolsets/deferred-tools` | `Agent('deepseek:deepseek-flash')`, `DeepSeekProvider`, `run_sync`·`run_stream`·`run_stream_events`·`iter`, `RunContext`, `ModelRetry`, `TestModel`·`FunctionModel`·`override`·`ALLOW_MODEL_REQUESTS`, `requires_approval`·`DeferredToolRequests`. 이 PC에 uv가 없어 `venv`+`pip`로 설치 예정. F7-1에서 버전 고정 |
 | 2027-01-02 | (C1 추가) | Cloudflare Agents SDK | 최신 `agents` 0.39.0, `wrangler` 4.177.0, `workers-ai-provider` 4.0.1 (설치 전) | npm registry, developers.cloudflare.com/agents/llms.txt, quick-start·chat-agents·callable-methods·scheduler·mcp·browser 문서 | 두 작성 방식이 있다: `Agent`·`AIChatAgent`(`@cloudflare/ai-chat`, `@callable`, `this.schedule`, `useAgentChat`)와 `DurableObject` + `Lifecycle`·capability(`agents/lifecycle`, `agents/websockets`, `agents/schedules`, Pi 하네스). quick-start는 `cf` CLI와 `cloudflare.config.ts`를 쓰고 Node 22.19 이상이 필요하다. C1-2에서 버전 고정 |
 | 2027-01-02 | (C1 추가) | Cloudflare 무료 플랜 | Workers Free | developers.cloudflare.com 가격 문서(durable-objects, workers-ai, workflows, vectorize, browser-rendering, email-service) | Durable Objects는 SQLite 방식만. Workers AI는 하루 10,000 Neuron 무료, 넘기면 유료 플랜 필요. `@cf/deepseek-ai/deepseek-v4.1-flash-1017`은 입력 27,273·출력 109,091 Neuron/100만 토큰. 이메일은 인증한 주소로만. Workflows는 무료 플랜 상태 보관 3일 |
+| 2027-01-02 | C1-1 | Workers Free 한도·모델 재확인 | `@cf/zai-org/glm-4.7-flash` (실행 전) | developers.cloudflare.com의 workers·durable-objects·workers-ai 가격 문서, 모델 문서 | 위 줄의 `deepseek-v4.1-flash-1017`은 무료 플랜에서 못 쓴다. GLM-4.7-Flash는 입력 5,500·출력 36,400 Neuron/100만 토큰, 문맥 131,072 토큰, 도구 호출 지원. Workers 하루 10만 요청·호출당 CPU 10ms, DO 하루 10만 요청·13,000 GB-s, SQLite 총 5GB. 한도는 00:00 UTC(KST 09:00)에 초기화되고 넘기면 오류가 난다 |
 
 ## 비용 기록
 
