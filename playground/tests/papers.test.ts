@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   countTags,
+  filterBySource,
+  filterByTag,
   filterSince,
   searchPapers,
   sortByDateDesc,
@@ -54,4 +56,36 @@ test("태그별 개수를 센다", () => {
   ]);
   assert.equal(counts.get("agent"), 2);
   assert.equal(counts.get("cost"), 1);
+});
+
+const mixed = [
+  paper({ id: "a", source: "arxiv", tags: ["agent", "cost"] }),
+  paper({ id: "b", source: "blog", tags: ["cost"] }),
+  paper({ id: "c", source: "arxiv-lite", tags: ["agents"] }),
+];
+
+test("출처가 같은 논문만 남긴다 (대소문자 무시)", () => {
+  assert.deepEqual(filterBySource(mixed, "ArXiv").map((p) => p.id), ["a"]);
+});
+
+test("없는 출처면 빈 결과를 준다", () => {
+  assert.deepEqual(filterBySource(mixed, "newsletter"), []);
+});
+
+test("빈 출처나 공백 출처는 오류다", () => {
+  assert.throws(() => filterBySource(mixed, ""), /출처를 입력/);
+  assert.throws(() => filterBySource(mixed, "   "), /출처를 입력/);
+});
+
+test("태그를 가진 논문만 남긴다 (정확히 일치, 대소문자 무시)", () => {
+  assert.deepEqual(filterByTag(mixed, "Agent").map((p) => p.id), ["a"]);
+});
+
+test("없는 태그면 빈 결과를 준다", () => {
+  assert.deepEqual(filterByTag(mixed, "security"), []);
+});
+
+test("빈 태그나 공백 태그는 오류다", () => {
+  assert.throws(() => filterByTag(mixed, ""), /태그를 입력/);
+  assert.throws(() => filterByTag(mixed, "   "), /태그를 입력/);
 });

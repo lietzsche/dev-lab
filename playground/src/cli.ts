@@ -2,6 +2,8 @@ import { parseArgs } from "node:util";
 import { formatPaper, formatTagCounts } from "./format.ts";
 import {
   countTags,
+  filterBySource,
+  filterByTag,
   filterSince,
   searchPapers,
   sortByDateDesc,
@@ -10,7 +12,7 @@ import { loadPapers } from "./store.ts";
 import type { Paper } from "./types.ts";
 
 const USAGE = `사용법:
-  paperdesk list [--since YYYY-MM-DD]
+  paperdesk list [--since YYYY-MM-DD] [--source <출처>] [--tag <태그>]
   paperdesk search <검색어>
   paperdesk tags`;
 
@@ -25,15 +27,25 @@ function printPapers(papers: Paper[]): void {
 async function main(): Promise<void> {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { since: { type: "string" } },
+    options: {
+      since: { type: "string" },
+      source: { type: "string" },
+      tag: { type: "string" },
+    },
   });
   const [command, argument] = positionals;
   const papers = await loadPapers();
 
   switch (command) {
-    case "list":
-      printPapers(values.since ? filterSince(papers, values.since) : papers);
+    case "list": {
+      let result = papers;
+      if (values.since) result = filterSince(result, values.since);
+      if (values.source !== undefined)
+        result = filterBySource(result, values.source);
+      if (values.tag !== undefined) result = filterByTag(result, values.tag);
+      printPapers(result);
       return;
+    }
     case "search":
       if (!argument) throw new Error("검색어가 필요합니다.");
       printPapers(searchPapers(papers, argument));
