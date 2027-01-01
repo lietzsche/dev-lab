@@ -1,0 +1,25 @@
+{
+  "name": "paperdesk-ts-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "코드로 모델을 부르는 PaperDesk 실습 (X2~)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lesson": "node --env-file=../.env --import tsx",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && node --import tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/deepseek": "3.0.105",
+    "ai": "7.1.23",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "tsx": "4.23.18",
+    "typescript": "7.1.2"
+  }
+}

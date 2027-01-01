@@ -1,0 +1,26 @@
+[
+  {
+    "id": "p-001",
+    "title": "Tool Use in Language Agents",
+    "abstract": "Language agents increasingly rely on external tools such as search engines, code interpreters, and databases. We study how agents decide when to call a tool, which tool to choose, and how to recover when a call fails. Across 1,200 tasks, we find that most failures come not from poor reasoning but from vague tool descriptions and missing error messages. Rewriting tool descriptions to state inputs, limits, and failure cases raised task success from 61% to 78% without changing the model. We also observe that agents given more than twenty tools often pick a plausible but wrong one. We recommend small tool sets, explicit error text, and step limits to stop repeated calls.",
+    "tags": ["agent", "tool-use"],
+    "date": "2026-12-01",
+    "source": "arxiv"
+  },
+  {
+    "id": "p-002",
+    "title": "Prompt Caching in Practice",
+    "abstract": "Many applications resend the same long instructions with every request. This field report describes how one support team reorganized its prompts so that stable content came first and user-specific content came last. After the change, 83% of input tokens were served from cache, monthly input cost fell by more than half, and time to first token improved by 40%. The main obstacle was hidden variation: a timestamp near the top of the prompt had silently prevented every cache hit for weeks. We share a checklist for finding such variation and explain when caching brings little benefit, such as short or rarely repeated prompts.",
+    "tags": ["cost", "caching"],
+    "date": "2026-11-18",
+    "source": "blog"
+  },
+  {
+    "id": "p-005",
+    "title": "Indirect Prompt Injection",
+    "abstract": "When an assistant reads web pages, emails, or documents, the text it reads can contain instructions written by an attacker. We tested eight assistants with documents that asked them to reveal private data or call unrelated tools. Six followed at least one hidden instruction. Warning the model in its system prompt reduced successful attacks but did not remove them. The most reliable defense was outside the model: separating read tools from write tools, asking for approval before sensitive actions, and limiting which data a session can reach. We argue that retrieved text should always be treated as data, never as commands.",
+    "tags": ["security", "agent"],
+    "date": "2026-12-10",
+    "source": "arxiv"
+  }
+]
