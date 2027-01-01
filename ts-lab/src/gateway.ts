@@ -1,0 +1,21 @@
+import { createDeepSeek } from "@ai-sdk/deepseek";
+
+function required(name: string): string {
+  const value = process.env[name];
+  if (!value) throw new Error(`.env의 ${name}가 비어 있습니다.`);
+  return value;
+}
+
+/** DeepSeek을 Cloudflare AI Gateway를 거쳐 부르는 provider를 만든다. */
+export function createGatewayDeepSeek(headers: Record<string, string> = {}) {
+  const account = required("CLOUDFLARE_ACCOUNT_ID");
+  const gateway = required("CLOUDFLARE_AI_GATEWAY_ID");
+  return createDeepSeek({
+    apiKey: required("DEEPSEEK_API_KEY"),
+    baseURL: `https://gateway.ai.cloudflare.com/v1/${account}/${gateway}/deepseek`,
+    headers: {
+      "cf-aig-authorization": `Bearer ${required("CLOUDFLARE_API_TOKEN")}`,
+      ...headers,
+    },
+  });
+}
