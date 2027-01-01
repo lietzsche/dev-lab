@@ -79,6 +79,7 @@ dev-lab/ (learn/ax-agent-tools)
 ├── README.md · CURRICULUM.md · PROGRESS.md · AGENTS.md · CLAUDE.md
 ├── STUDY_ROADMAP.md          # 저장소 전체 과목 로드맵
 ├── TOOLS_CHEATSHEET.md       # 단원마다 쌓는 도구별 "언제·어떻게" 요약
+├── CLAUDE_CODE_MAP.md        # Claude Code 기능 지도와 점검표 (별도 커리큘럼 준비용)
 ├── .env.example              # API 키 자리 (실제 값은 .env, 커밋 금지)
 ├── scripts/
 │   ├── setup.sh              # 도구 확인 · .env 준비
