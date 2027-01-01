@@ -26,8 +26,8 @@ check_tool() {
 
 printf '%s\n' '==> [1/3] 도구 확인'
 check_tool git required '모든 단원'
-check_tool node required 'F0~F6 (Node 22 이상. Flue는 ts-lab 안의 Node 22.24를 씀)'
-check_tool npm required 'F0~F6'
+check_tool node required 'C1, F0~F6 (Node 22 이상. Flue는 ts-lab 안의 Node 22.24를 씀)'
+check_tool npm required 'C1, F0~F6'
 check_tool python3 required 'F7·F8 (Python 3.11 이상)'
 check_tool gh optional 'F6-8 GitHub Actions·Secrets'
 check_tool docker optional 'F8-12 등 격리·로컬 서버 실습'
@@ -64,4 +64,4 @@ if [ "${missing_required}" -ne 0 ]; then
     printf '%s\n' '필수 도구가 빠졌습니다. 위 목록을 보고 설치한 뒤 다시 실행하세요.' >&2
     exit 1
 fi
-printf '%s\n' '준비 완료. 튜터에게 "공부 시작하자"라고 말하면 F0-1부터 진행합니다. 다른 단원부터 해도 됩니다.'
+printf '%s\n' '준비 완료. 튜터에게 "공부 시작하자"라고 말하면 C1-1부터 진행합니다. 다른 단원부터 해도 됩니다.'

@@ -1,6 +1,6 @@
 # AX Agent Frameworks 커리큘럼
 
-에이전트를 **직접 만드는** 프레임워크 네 가지(Vercel AI SDK·Mastra·Flue·PydanticAI)를 잘게 나눈 긴 목록이다.
+에이전트를 **직접 만드는** 도구를 잘게 나눈 긴 목록이다. 맨 앞에 Cloudflare Agents SDK로 무료 비서를 만드는 단계(C1)가 있고, 이어서 프레임워크 네 가지(Vercel AI SDK·Mastra·Flue·PydanticAI)를 다룬다.
 AX School 분류의 "에이전트 직접 만들기" 묶음에 해당한다. 코딩 에이전트(Claude Code 등)는 이 과목에서 다루지 않는다.
 
 ## 이 목록을 쓰는 법
@@ -33,11 +33,13 @@ AX School 분류의 "에이전트 직접 만들기" 묶음에 해당한다. 코�
 - `pyd:` → `https://pydantic.dev/docs/ai/<경로>/index.md`
 - `pyd-llms:` → `https://ai.pydantic.dev/llms.txt`의 해당 절 (자세한 주소는 단원 시작 때 찾는다)
 
-예제 파일 이름은 단원 ID에서 온다. `F1-1` → `f11-<주제>.ts`, `F1-10` → `f110-<주제>.ts`, Python은 `f71_<주제>.py`.
+예제 파일 이름은 단원 ID에서 온다. `C1-4` → `c14-<주제>.ts`, `F1-1` → `f11-<주제>.ts`, `F1-10` → `f110-<주제>.ts`, Python은 `f71_<주제>.py`.
 
 ## 전체 지도
 
 ```text
+C1  Cloudflare Agents SDK ─ 무료 플랜으로 나만의 비서 (채팅·기억·일정·도구·배포)
+ │
 F0  공통 바탕 ─ 에이전트 = 모델 호출 + 도구 + 반복
  │
 F1  AI SDK Core ─ 모델 부르기·스트리밍·구조화 출력·테스트
@@ -57,10 +59,197 @@ F9  비교와 선택 ─ 같은 과제를 네 도구로
 
 실습 폴더:
 
+- `cf-lab/`: Cloudflare Agents SDK(C1). C1-2에서 만든다.
 - `ts-lab/`: AI SDK(F0~F2)와 Flue(F5·F6). 이미 있는 PaperDesk fixture와 게이트웨이 연결을 그대로 쓴다.
 - `mastra-lab/`: Mastra(F3·F4). F3-1에서 만든다. Mastra가 쓰는 의존성 버전이 ts-lab과 섞이지 않게 나눈다.
 - `py-lab/`: PydanticAI(F7·F8). F7-1에서 만든다.
 - `playground/`: Flue 검수 에이전트와 MCP 실습이 읽는 대상 저장소(이미 있음).
+
+---
+
+## C1. Cloudflare Agents SDK로 무료 비서 만들기
+
+Cloudflare 무료 플랜 안에서 돌아가는 개인 비서를 처음부터 만든다. 노마드코더 ClawClone 강의가 다루는 기능(실시간 채팅·기억·일정·도구·긴 작업·자료 연결·MCP·하위 에이전트·브라우저·이메일)을 단원으로 나눴다.
+
+무료 플랜에서 되는 것(2027-01-02 가격 문서 확인):
+
+- Durable Objects: SQLite 저장소 방식만 가능(Agents SDK가 쓰는 방식)
+- Workers AI: 하루 10,000 Neuron 무료. DeepSeek V4.1 Flash(`@cf/deepseek-ai/deepseek-v4.1-flash-1017`)는 입력 100만 토큰당 27,273, 출력 100만 토큰당 109,091 Neuron이다. 하루 입력 10만·출력 5만 토큰이면 약 8,200 Neuron으로 무료 한도 안이다
+- Workflows·Vectorize·Browser: 무료 플랜에 포함(한도 있음)
+- 이메일 보내기: 무료 플랜은 계정에서 인증한 주소로만 보낼 수 있다
+- 안 되는 것: 컨테이너·Sandbox(유료 플랜 전용). 그래서 OpenClaw 본체는 무료로 못 돌리고, 여기서는 Workers에 맞는 가벼운 비서를 직접 만든다
+
+Agents SDK에는 두 가지 작성 방식이 있다. 이 단계는 `Agent`·`AIChatAgent` 클래스를 상속하는 방식(ClawClone 강의 예시와 같음)을 기본으로 쓰고, 새 방식(`DurableObject` + `Lifecycle`·capability)은 C1-20에서 비교한다. 둘 다 단원 시작 때 문서로 다시 확인한다.
+
+문서 약칭: `cf:` → `https://developers.cloudflare.com/<경로>/index.md` (Agents SDK는 `cf:agents/...`, 목차는 `https://developers.cloudflare.com/agents/llms.txt`)
+
+### [C1-1] 무료 비서의 지도: Worker·Durable Object·Agent
+- 개념: Worker는 요청마다 잠깐 뜨는 함수, Durable Object는 이름 하나에 하나만 있는 상태 있는 객체, Agent는 그 위에 채팅·상태·일정·도구를 얹은 클래스다. 사용자 한 명 = 비서 인스턴스 하나
+- 예제: 그림 하나와 무료 한도표(위 목록)를 튜터가 해설한다. 실행 없음
+- 볼 것: F0-2의 손 루프 중 무엇이 Worker에, 무엇이 Durable Object에 사는지
+- 실패: 없음
+- 문서: `cf:agents/concepts/what-are-agents`, `cf:agents/getting-started/learn-the-runtime`, `cf:durable-objects/platform/pricing`
+- 비용: 무료
+
+### [C1-2] 프로젝트 만들기와 로컬 실행
+- 개념: `cf-lab/`에 Worker 프로젝트를 만들고 로컬에서 띄운다. Cloudflare 로그인은 학습자가 한다
+- 예제: `cf-lab/` 생성(`agents` 등 정확한 버전 고정, CLI는 전역 설치 없이 폴더 안에), 빈 Agent 하나, 로컬 개발 서버 실행
+- 볼 것: 설정 파일의 Durable Object 바인딩, 로컬 주소
+- 실패: SQLite 방식이 아닌 Durable Object 설정으로 무료 플랜 배포가 거절되는 경우(문서로 확인)
+- 문서: `cf:agents/getting-started/add-to-existing-project`, `cf:agents/getting-started/quick-start`, `cf:cf/get-started`
+- 비용: 무료
+
+### [C1-3] 첫 Agent: 상태와 `@callable`
+- 개념: Agent는 `state`를 들고 있고 `setState`로 바꾸면 저장·동기화된다. `@callable` 메서드는 클라이언트가 바로 부를 수 있다
+- 예제: `cf-lab/src/agents/counter.ts` — 부를 때마다 숫자가 느는 Agent, 같은 이름과 다른 이름으로 두 번씩 부르기
+- 볼 것: 이름이 같으면 상태가 이어지고 다르면 따로인 것
+- 실패: 개발 서버를 껐다 켜도 상태가 남는지 확인
+- 문서: `cf:agents/agent-class`, `cf:agents/agent-class/callable-methods`, `cf:agents/runtime/capabilities/state`
+- 비용: 무료
+
+### [C1-4] 실시간 연결: WebSocket
+- 개념: 비서와 화면이 WebSocket으로 붙어 있어 서버 쪽 변화가 바로 밀려온다
+- 예제: `c14-ws.ts` — 터미널 WebSocket 클라이언트 두 개를 같은 Agent에 붙여 한쪽 변화가 다른 쪽에 보이는 것
+- 볼 것: 연결·메시지·끊김 이벤트
+- 실패: 연결을 끊고 다시 붙었을 때 놓친 메시지
+- 문서: `cf:agents/runtime/capabilities/websockets`, `cf:agents/agent-class/protocol-messages`
+- 비용: 무료
+
+### [C1-5] AI 채팅: `AIChatAgent`와 Workers AI
+- 개념: `AIChatAgent`는 대화 저장과 스트리밍을 대신하고, 답은 AI SDK의 `streamText`로 만든다. 모델은 Workers AI 바인딩이라 키가 필요 없다
+- 예제: `cf-lab/src/agents/assistant.ts` — Workers AI의 DeepSeek V4.1 Flash로 답하는 채팅 비서
+- 볼 것: 한 번 대화에 쓴 Neuron(대시보드), 대화가 자동 저장되는 것
+- 실패: 모델 이름을 틀려 나는 오류
+- 문서: `cf:agents/agent-class/communication-channels/chat/chat-agents`, `cf:agents/models/ai-sdk`, `cf:workers-ai/platform/pricing`
+- 비용: 무료 한도 안(Workers AI는 로컬 개발에서도 Cloudflare 계정의 사용량을 쓴다)
+
+### [C1-6] 모델 바꾸기: Workers AI ↔ 게이트웨이 DeepSeek
+- 개념: 같은 비서의 모델을 Workers AI와 DeepSeek API(게이트웨이 경유) 사이에서 바꾼다. 무료 한도와 단가를 비교한다
+- 예제: 환경 변수 하나로 두 모델을 오가는 설정. DeepSeek 키는 Worker secret으로 둔다
+- 볼 것: 같은 질문의 토큰·시간·비용(Neuron ↔ 달러)
+- 실패: secret 없이 배포해 나는 오류
+- 문서: `cf:agents/models`, `cf:ai-gateway`
+- 비용: 수 원 이하
+
+### [C1-7] 기억 1: 대화 기록과 내장 SQLite
+- 개념: 대화 기록은 Agent 안의 SQLite에 남는다. `this.sql`로 직접 표를 만들 수도 있다
+- 예제: 노트 표를 만들어 "이거 기억해"를 저장하는 메서드
+- 볼 것: 저장된 표와 행
+- 실패: 대화가 길어져 한 번에 보내는 메시지가 늘어나는 것(토큰) 확인
+- 문서: `cf:agents/runtime/capabilities/sessions`, `cf:agents/agent-class/internals`
+- 비용: 무료 한도 안
+
+### [C1-8] 기억 2: 사용자 메모와 맥락 넣기
+- 개념: 대화 기록 전체 대신, 필요한 메모만 골라 지시에 넣는다
+- 예제: 관심 주제 메모를 지시문 앞에 붙이는 비서
+- 볼 것: 메모가 있을 때와 없을 때의 답, 입력 토큰
+- 실패: 메모에 지시문이 섞여 비서를 조종하는 위험(메모리 인젝션)
+- 문서: `cf:agents/concepts/context`, `cf:agents/concepts/sessions`
+- 비용: 무료 한도 안
+
+### [C1-9] 도구 사용
+- 개념: 비서에게 AI SDK 도구를 준다(F2-1과 같은 모양)
+- 예제: `searchPapers`·`addNote` 도구
+- 볼 것: 도구 호출이 대화 기록에 어떻게 남는지
+- 실패: 도구 설명이 모호해 안 불리는 경우
+- 문서: `cf:agents/concepts/tools`, `cf:agents/agent-class/communication-channels/chat/chat-agents`
+- 비용: 무료 한도 안
+
+### [C1-10] 사람 확인이 필요한 도구
+- 개념: 지우기·보내기 같은 도구는 사용자 승인을 받고 실행한다(F2-8과 비교)
+- 예제: `deleteNote`에 승인 단계
+- 볼 것: 승인을 기다리는 동안 상태가 어디에 남는지
+- 실패: 승인 없이 실행되는 설정 만들어 보기(가짜 노트)
+- 문서: `cf:agents/concepts/agentic-patterns/human-in-the-loop`
+- 비용: 무료 한도 안
+
+### [C1-11] 예약과 알림
+- 개념: 비서가 스스로 나중에 할 일을 예약한다(몇 분 뒤, 특정 시각, cron). 서버를 켜 두지 않아도 Cloudflare가 깨운다
+- 예제: "10분 뒤 알려 줘" → 예약 → 알림 메시지. 단원이 끝나면 예약을 지운다
+- 볼 것: 예약 목록과 실행 기록
+- 실패: 지우지 않은 반복 예약이 계속 도는 것 확인
+- 문서: `cf:agents/runtime/capabilities/scheduler`, `cf:agents/runtime/lifecycle/job-queue`
+- 비용: 무료 한도 안
+
+### [C1-12] 긴 작업 이어가기: Workflows와 durable execution
+- 개념: 오래 걸리는 일은 단계마다 저장하는 Workflows에 맡기고, 끝나면 비서에게 알린다
+- 예제: 논문 5편을 하나씩 요약하는 Workflow, 중간 단계 실패 후 재시도
+- 볼 것: 단계별 상태, 재시도
+- 실패: 한 단계를 일부러 실패시키기
+- 문서: `cf:agents/concepts/workflows`, `cf:agents/agent-class/durable-execution`, `cf:workflows/reference/pricing`
+- 비용: 무료 한도 안
+
+### [C1-13] 자료 연결: 필요한 문서만 불러오기 (RAG)
+- 개념: 문서를 임베딩으로 저장해 두고 질문과 가까운 것만 찾아 넣는다. RAG는 "찾아서 붙여 답하기"다
+- 예제: 논문 10편을 Workers AI 임베딩 + Vectorize(또는 AI Search)에 넣고 찾기
+- 볼 것: 찾은 문서와 점수, 넣지 않았을 때와 답 비교
+- 실패: 관계없는 문서가 끼어드는 경우
+- 문서: `cf:agents/tools/ai-search`, `cf:vectorize/platform/pricing`
+- 비용: 무료 한도 안
+
+### [C1-14] MCP 도구 연결
+- 개념: 바깥 MCP 서버의 도구를 비서에 붙인다(F2-11과 비교)
+- 예제: 인증이 필요 없는 공개 MCP 서버 하나 연결(단원 시작 때 고른다)
+- 볼 것: 붙은 도구 목록
+- 실패: 서버 주소가 틀리거나 끊겼을 때
+- 문서: `cf:agents/tools/mcp`, `cf:agents/runtime/capabilities/mcp-client-manager`
+- 비용: 무료 한도 안
+
+### [C1-15] 하위 에이전트: 일 나누기
+- 개념: 비서가 다른 Agent(예: 조사 담당)를 도구처럼 부른다
+- 예제: 조사 Agent를 비서의 도구로 감싸기
+- 볼 것: 두 Agent의 대화 기록이 따로 남는 것
+- 실패: 하위 에이전트 결과를 통째로 돌려줘 토큰이 불어나는 것
+- 문서: `cf:agents/agent-class/agent-tools`
+- 비용: 무료 한도 안
+
+### [C1-16] 브라우저 사용 (선택)
+- 개념: 비서에게 탭·쿠키를 기억하는 브라우저를 준다
+- 예제: 공개 페이지 하나를 열어 제목과 요약 가져오기
+- 볼 것: 브라우저 사용 시간(무료 한도)
+- 실패: 로그인이 필요한 페이지
+- 문서: `cf:agents/tools/browser`, `cf:browser-rendering/pricing`
+- 비용: 무료 한도 안
+
+### [C1-17] 외부 채널: 이메일·메신저 (선택)
+- 개념: 이메일을 받아 답하거나, Slack·Telegram 메시지로 비서를 부른다. 실습 전용 주소·봇만 쓴다
+- 예제: 인증한 내 주소로만 보내는 이메일 답장 비서(무료 플랜 조건)
+- 볼 것: 받은 메일이 Agent 입력으로 바뀌는 모양
+- 실패: 인증 안 한 주소로 보내 거절되는 것
+- 문서: `cf:agents/agent-class/communication-channels/email`, `cf:agents/examples/email-agent`, `cf:email-service/platform/pricing`
+- 비용: 무료
+
+### [C1-18] 화면 붙이기: `useAgentChat` (선택)
+- 개념: React 화면이 비서와 바로 대화한다. 화면 코드가 짧은 이유는 연결·저장을 Agent가 하기 때문이다
+- 예제: 채팅 화면 하나
+- 볼 것: 새로고침해도 대화가 남는 것
+- 실패: 서버를 끈 상태에서 화면 동작
+- 문서: `cf:agents/agent-class/communication-channels/chat/client-sdk`
+- 비용: 무료 한도 안
+
+### [C1-19] 배포와 잠그기
+- 개념: 배포하면 인터넷에 열린다. 비밀값은 secret으로, 접근은 인증으로 막는다. 배포 명령과 로그인은 학습자가 실행한다
+- 예제: 인증 없이 열린 주소 확인 → 인증을 붙여 막기 → 배포
+- 볼 것: 대시보드의 요청 수·Neuron 사용량(무료 한도 대비)
+- 실패: 인증 없는 주소를 남이 부를 수 있는 상태 확인(확인 후 바로 막음)
+- 문서: `cf:agents/runtime/routing/authentication`, `cf:workers/platform/pricing`
+- 비용: 무료
+
+### [C1-20] 새 작성 방식 맛보기: Lifecycle·capability·Pi 하네스 (선택)
+- 개념: `DurableObject`에 `Lifecycle`·`WebSockets`·`Scheduler` 같은 capability를 붙이고 Pi 하네스를 얹는 방식. Flue(F5)가 쓰는 Pi와 같은 계열이다
+- 예제: quick-start의 Durable Agent를 그대로 만들어 C1-5 비서와 비교
+- 볼 것: 같은 기능의 코드 모양 차이
+- 실패: 확인 필요(Pi Durable은 실험 기능)
+- 문서: `cf:agents/getting-started/quick-start`, `cf:agents/runtime/capabilities`, `cf:agents/harnesses/pi`
+- 비용: 무료 한도 안
+
+### [C1-21] 마무리: 무료 비서 한 바퀴와 비용 점검
+- 개념: 채팅·기억·도구·예약·자료 연결을 한 비서에 모으고, 한 달 무료 한도 안에 들어오는지 계산한다
+- 예제: C1-5~C1-15를 합친 비서 + 가짜 모델 테스트(`cf:agents/getting-started/testing-your-agent`)
+- 볼 것: 하루 Neuron·요청 수와 무료 한도 비교, 예약이 남아 있지 않은지
+- 실패: 한도를 넘기면 무슨 일이 일어나는지 문서로 확인
+- 문서: 앞 단원 문서
+- 비용: 무료 한도 안
 
 ---
 

@@ -1,7 +1,7 @@
 # AX Agent Frameworks Lab AI 페어 학습 지침
 
 이 파일은 이 브랜치에서 학습자와 대화하는 AI 튜터(주로 Claude)가 따르는 규칙이다.
-과목 범위는 에이전트를 직접 만드는 프레임워크 네 가지(Vercel AI SDK·Mastra·Flue·PydanticAI)다.
+과목 범위는 Cloudflare Agents SDK로 무료 비서 만들기(C1)와, 에이전트를 직접 만드는 프레임워크 네 가지(Vercel AI SDK·Mastra·Flue·PydanticAI)다.
 
 ## 문서와 진도
 
@@ -53,6 +53,7 @@
 - 네 도구 모두 몇 주 단위로 바뀐다. **기억에 의존해 API를 안내하지 않는다.**
 - 소단원 `준비` 때 근거 문서를 먼저 읽는다.
   - AI SDK·Flue: 설치된 패키지 안의 문서(`ts-lab/node_modules/ai/docs`, `ts-lab/node_modules/@flue/runtime/docs`)가 설치된 버전과 맞으므로 먼저 본다.
+  - Cloudflare Agents SDK: `https://developers.cloudflare.com/agents/llms.txt`와 각 문서의 `index.md`. 가격·무료 한도도 단원 시작 때 가격 문서로 다시 확인한다.
   - Mastra·PydanticAI: 공식 문서의 `.md` 주소(`CURRICULUM.md`의 문서 경로 약칭)와 `llms.txt`를 본다.
 - 새 패키지는 정확한 버전으로 고정한다(`npm install --save-exact`, Python은 `==`). 확인한 버전·날짜·출처를 `PROGRESS.md`의 `도구 버전 기록`에 한 줄 남긴다.
 - 확인하지 못한 것은 "확인 필요"라고 말하고 추측하지 않는다. `CURRICULUM.md`의 예제와 실제 API가 다르면 같은 목표를 이루는 현재 방법으로 바꾸고, 학습자에게 알린 뒤 `커리큘럼 조정 기록`에 적는다.
@@ -111,6 +112,7 @@
 ## 실습 폴더와 라이브러리 도입 원칙
 
 - 실습 폴더:
+  - `cf-lab/`: Cloudflare Agents SDK(C1). C1-2를 시작할 때 만든다. Cloudflare CLI도 전역 설치 없이 이 폴더에 고정한다.
   - `ts-lab/`: AI SDK(F0~F2)와 Flue(F5·F6). 이미 있다.
   - `mastra-lab/`: Mastra(F3·F4). F3-1을 시작할 때 만든다.
   - `py-lab/`: PydanticAI(F7·F8). F7-1을 시작할 때 만든다.
@@ -119,17 +121,18 @@
 - TypeScript는 Node 22 이상을 쓰고, 실습 폴더 안에 정확한 버전으로 설치한다. 전역 설치(`npm -g`)는 하지 않는다. CLI가 필요하면 `npx`나 `npm run`으로 실행한다. `ts-lab`은 Flue 때문에 폴더 안에 `node` 22.24.0을 고정해 두었다.
 - Python은 `py-lab/.venv`에 설치하고 `==`로 고정한다. 이 PC에는 uv가 없으므로 `python3 -m venv`와 `pip`를 쓴다(uv 설치는 학습자 동의를 받는다).
 - 테스트는 가능하면 **실제 모델 없이** 가짜 모델(`MockLanguageModelV4`, `TestModel`·`FunctionModel`)과 fixture로 쓴다. 실제 모델 호출은 관찰용 스크립트로 분리한다.
-- 파일명 규칙: 단원 `Fa-b`의 관찰용 스크립트는 `<폴더>/src/lessons/fab-<주제>.ts` 또는 `py-lab/lessons/fab_<주제>.py`(예: `F2-3` → `f23-agent.ts`, `F1-10` → `f110-decide.ts`). 테스트는 같은 폴더의 `tests/`에 둔다.
+- 파일명 규칙: 단원 `C1-4`는 `cf-lab/src/lessons/c14-<주제>.ts`. 단원 `Fa-b`의 관찰용 스크립트는 `<폴더>/src/lessons/fab-<주제>.ts` 또는 `py-lab/lessons/fab_<주제>.py`(예: `F2-3` → `f23-agent.ts`, `F1-10` → `f110-decide.ts`). 테스트는 같은 폴더의 `tests/`에 둔다.
 
 ## 비용·안전·격리 규칙
 
 - **유료 API 호출은 학습자가 직접 실행한다.** 튜터는 비용이 들지 않는 확인(테스트, `check.sh`, 파일 읽기, 가짜 모델 실행)과 준비 작업만 직접 한다.
 - 유료 호출이 있는 스텝은 실행 전에 예상 비용의 크기를 알리고, 반복 횟수를 작게 시작한다.
 - 한 소단원의 유료 사용량이 학습자가 정한 예산(기본: 소단원당 1,000원)을 넘을 것 같으면 먼저 묻는다.
-- 외부 서비스 계정·설정 변경(GitHub Secrets 입력, Cloudflare 설정, 봇 등록, Logfire 가입)은 튜터가 하지 않고 명령·절차만 보여 준다.
+- 외부 서비스 계정·설정 변경(Cloudflare 로그인·배포·secret 입력, GitHub Secrets 입력, 봇 등록, Logfire 가입)은 튜터가 하지 않고 명령·절차만 보여 준다.
 - API key·토큰·OAuth 비밀은 `.env` 또는 해당 서비스의 비밀 저장소에만 둔다. 저장소에 기록하지 않으며 채팅에 키 값을 붙여 달라고 하지 않는다.
 - 파일·셸 도구를 가진 에이전트(Flue 샌드박스, PydanticAI 파일·셸 capability, MCP 파일시스템 서버)는 `playground/`나 전용 Docker 컨테이너 안만 보게 한다. 학습자의 홈 폴더·메일·브라우저·메신저 계정에 연결하지 않는다. 메신저 연결 단원은 실습 전용 계정·봇만 쓴다.
-- 예약 실행(Mastra 예약 워크플로, Flue 일정, cron)은 단원이 끝나면 반드시 끄고 `세부 기록`에 끈 사실을 적는다.
+- C1은 **무료 플랜 안에서** 한다. 유료 플랜(Workers Paid)이 필요한 기능이 나오면 진행 전에 학습자에게 묻는다. 배포한 Worker는 인증을 붙이기 전에는 주소를 남에게 알리지 않는다.
+- 예약 실행(Agent 예약, Mastra 예약 워크플로, Flue 일정, cron)은 단원이 끝나면 반드시 끄고 `세부 기록`에 끈 사실을 적는다.
 - 로컬에 띄운 서버(Mastra Studio, Flue Node target 등)는 스텝이 끝나면 끈다.
 - Docker 이미지·컨테이너는 단원이 끝나면 정리한다(이 PC는 디스크 여유가 크지 않다).
 - 개인 계정용 Claude Code 설정 폴더(`.claude-me` 등)는 읽거나 커밋하지 않는다.

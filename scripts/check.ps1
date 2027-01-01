@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
-$minUnits = 115
+$minUnits = 136
 
 function Fail($msg) { Write-Error $msg; exit 1 }
 
@@ -18,7 +18,7 @@ foreach ($f in $required) {
 Write-Host '==> curriculum/progress IDs'
 $cur = Get-Content CURRICULUM.md -Encoding UTF8
 $pro = Get-Content PROGRESS.md -Encoding UTF8
-$id = 'F\d-\d+[a-z]?'
+$id = '[CF]\d-\d+[a-z]?'
 $heading = @($cur | Select-String "^### \[($id)\]" | ForEach-Object { $_.Matches[0].Groups[1].Value } | Sort-Object)
 $prog = @($pro | Select-String "^\| \*\*($id)\*\* \|" | ForEach-Object { $_.Matches[0].Groups[1].Value } | Sort-Object)
 if ($heading.Count -lt $minUnits) { Fail "커리큘럼 소단원이 $minUnits 개 이상이어야 합니다(현재 $($heading.Count)개)." }
@@ -43,7 +43,7 @@ git grep --untracked -n -I -E $paths -- ':!scripts/check.sh' ':!scripts/check.ps
 if ($LASTEXITCODE -eq 0) { Fail '특정 머신의 절대 경로가 포함돼 있습니다.' }
 Write-Host '  [OK] no key-like strings, no machine paths'
 
-foreach ($d in @('playground','ts-lab','mastra-lab')) {
+foreach ($d in @('playground','cf-lab','ts-lab','mastra-lab')) {
   if (Test-Path "$d/package.json") {
     Write-Host "==> $d tests (npm)"
     if (-not (Test-Path "$d/node_modules")) { Fail "$d/node_modules가 없습니다. npm ci 후 다시 실행하세요." }

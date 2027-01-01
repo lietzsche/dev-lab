@@ -7,7 +7,7 @@ project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${project_root}"
 
 # 처음 만든 단원 수. 학습 중 단원을 덧붙일 수는 있지만 줄이지는 않는다.
-min_units=115
+min_units=136
 
 printf '%s\n' '==> required files'
 required_files=(
@@ -35,8 +35,8 @@ for script in scripts/setup.sh scripts/check.sh; do
 done
 
 printf '%s\n' '==> curriculum/progress IDs'
-# 단원 ID: F<단계>-<번호>, 학습 중 덧붙인 단원은 끝에 소문자 하나(F1-7a)
-id_re='F[0-9]-[0-9][0-9]*[a-z]\{0,1\}'
+# 단원 ID: C1-<번호> 또는 F<단계>-<번호>, 학습 중 덧붙인 단원은 끝에 소문자 하나(F1-7a)
+id_re='[CF][0-9]-[0-9][0-9]*[a-z]\{0,1\}'
 curriculum_ids="$(sed -n "s/^### \[\(${id_re}\)\].*/\1/p" CURRICULUM.md | sort)"
 progress_ids="$(sed -n "s/^| \*\*\(${id_re}\)\*\* |.*/\1/p" PROGRESS.md | sort)"
 unit_count="$(printf '%s\n' "${curriculum_ids}" | sed '/^$/d' | wc -l)"
@@ -55,7 +55,7 @@ if [ "${curriculum_ids}" != "${progress_ids}" ]; then
     exit 1
 fi
 
-row_re='^\| \*\*F[0-9]-[0-9]+[a-z]?\*\* \|'
+row_re='^\| \*\*[CF][0-9]-[0-9]+[a-z]?\*\* \|'
 valid_state_count="$(grep -cE "${row_re}.*\| (대기|진행 중|완료|건너뜀) \|.*\|$" PROGRESS.md)"
 in_progress_count="$(grep -cE "${row_re}.*\| 진행 중 \|" PROGRESS.md || true)"
 if [ "${valid_state_count}" -ne "${unit_count}" ] || [ "${in_progress_count}" -gt 1 ]; then
@@ -90,7 +90,7 @@ fi
 printf '%s\n' '  [OK] no machine-specific paths'
 
 # 실습 폴더는 해당 단원에서 생긴다. 있는 것만 테스트한다.
-for node_dir in playground ts-lab mastra-lab; do
+for node_dir in playground cf-lab ts-lab mastra-lab; do
     if [ -f "${node_dir}/package.json" ]; then
         printf '==> %s tests (npm)\n' "${node_dir}"
         if [ ! -d "${node_dir}/node_modules" ]; then

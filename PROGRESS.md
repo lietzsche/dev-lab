@@ -7,7 +7,7 @@
 - 상태: 대기
 - 현재 스텝: -
 - 직전 완료: -
-- 다음 액션: 학습자가 시작할 단원을 고른다. 고르지 않으면 F0-1부터 권장 순서로 간다. 학습자는 순서를 바꾸거나 단원을 건너뛸 수 있다(`AGENTS.md`의 "순서 바꾸기와 건너뛰기").
+- 다음 액션: 학습자가 시작할 단원을 고른다. 고르지 않으면 C1-1부터 권장 순서로 간다. 학습자는 순서를 바꾸거나 단원을 건너뛸 수 있다(`AGENTS.md`의 "순서 바꾸기와 건너뛰기").
 - 학습 방식: 학습자의 목적은 개념 이해와 실전 도구 적응이고 시간이 많지 않다. 개념 설명과 완성된 예제를 먼저 주고, 코드를 채우게 하지 않는다.
 
 ## 커리큘럼 조정 기록
@@ -15,6 +15,7 @@
 - 2027-01-02 (초기 설정): `learn/ax-agent-tools`의 X3(프레임워크) 단원이 너무 듬성듬성해 이해가 어렵다는 학습자 의견에 따라, AX School 분류 중 "에이전트 직접 만들기" 묶음(Vercel AI SDK·Mastra·Flue·PydanticAI)만 떼어 긴 과목으로 만들었다. 한 단원에 개념 하나, 10단계 115단원이다. 학습자가 공부하면서 순서를 바꾸고 건너뛰기로 했으므로 모든 단원을 `건너뜀`으로 둘 수 있게 했다. 코딩 에이전트(Claude Code 등)는 학습자가 나중에 따로 한다.
 - 2027-01-02 (초기 설정): `learn/ax-agent-tools`에서 이어 온 것: `ts-lab/`(AI SDK 7·Flue 2.3.1 고정, 게이트웨이 연결, PaperDesk fixture, Flue 검수 에이전트, 오프라인 테스트), `playground/`(검수 대상 CLI), `.env` 규칙. X 과목의 관찰용 스크립트는 지우고, Flue 실행 기록 스크립트만 F5-3용으로 옮겼다. 그 과목의 진도와 비용 기록은 그 브랜치에 남아 있다.
 - 2027-01-02 (초기 설정): X3-1 스텝 1에서 `doc-reviewer`를 한 번 실행해 본 적이 있다(모델 호출 7번, `read_file` 12번, 약 $0.00224). F5-2는 이 결과를 복습하는 데서 시작할 수 있다.
+- 2027-01-02 (C1 추가): 학습자 요청으로 Cloudflare Agents SDK 무료 비서 단계(C1, 21단원)를 맨 앞에 넣었다. 노마드코더 ClawClone 강의가 무료 플랜에서 비서를 만든다는 점을 보고 정한 것이다. OpenClaw 본체(Moltworker)는 Sandbox가 유료 플랜 전용이라 제외했다. 모델은 Workers AI의 DeepSeek V4.1 Flash를 기본으로 해 키 없이 무료 한도 안에서 쓰고, C1-6에서 게이트웨이 DeepSeek와 비교한다. F 단계보다 먼저 하므로 도구·루프 개념은 튜터가 필요한 만큼 먼저 설명한다. 전체 136단원.
 
 ## 건너뜀·보류 목록
 
@@ -25,6 +26,7 @@
 
 ## 체크포인트 지도
 
+- **C1**: Cloudflare Agents SDK로 무료 비서
 - **F0**: 에이전트 뼈대와 실습 환경
 - **F1~F2**: Vercel AI SDK (나머지 도구를 읽는 공통 언어)
 - **F3~F4**: Mastra
@@ -38,7 +40,28 @@
 
 | ID | 소단원 | 권장 선행 | 상태 | 완료 증거 |
 | :--- | :--- | :--- | :--- | :--- |
-| **F0-1** | 실습 폴더 점검: 키·게이트웨이·비용 기록 | - | 대기 | - |
+| **C1-1** | 무료 비서의 지도: Worker·Durable Object·Agent | - | 대기 | - |
+| **C1-2** | 프로젝트 만들기와 로컬 실행 | C1-1 | 대기 | - |
+| **C1-3** | 첫 Agent: 상태와 `@callable` | C1-2 | 대기 | - |
+| **C1-4** | 실시간 연결: WebSocket | C1-3 | 대기 | - |
+| **C1-5** | AI 채팅: `AIChatAgent`와 Workers AI | C1-4 | 대기 | - |
+| **C1-6** | 모델 바꾸기: Workers AI ↔ 게이트웨이 DeepSeek | C1-5 | 대기 | - |
+| **C1-7** | 기억 1: 대화 기록과 내장 SQLite | C1-6 | 대기 | - |
+| **C1-8** | 기억 2: 사용자 메모와 맥락 넣기 | C1-7 | 대기 | - |
+| **C1-9** | 도구 사용 | C1-8 | 대기 | - |
+| **C1-10** | 사람 확인이 필요한 도구 | C1-9 | 대기 | - |
+| **C1-11** | 예약과 알림 | C1-10 | 대기 | - |
+| **C1-12** | 긴 작업 이어가기: Workflows와 durable execution | C1-11 | 대기 | - |
+| **C1-13** | 자료 연결: 필요한 문서만 불러오기 (RAG) | C1-12 | 대기 | - |
+| **C1-14** | MCP 도구 연결 | C1-13 | 대기 | - |
+| **C1-15** | 하위 에이전트: 일 나누기 | C1-14 | 대기 | - |
+| **C1-16** | 브라우저 사용 (선택) | C1-15 | 대기 | - |
+| **C1-17** | 외부 채널: 이메일·메신저 (선택) | C1-16 | 대기 | - |
+| **C1-18** | 화면 붙이기: `useAgentChat` (선택) | C1-17 | 대기 | - |
+| **C1-19** | 배포와 잠그기 | C1-18 | 대기 | - |
+| **C1-20** | 새 작성 방식 맛보기: Lifecycle·capability·Pi 하네스 (선택) | C1-19 | 대기 | - |
+| **C1-21** | 마무리: 무료 비서 한 바퀴와 비용 점검 | C1-20 | 대기 | - |
+| **F0-1** | 실습 폴더 점검: 키·게이트웨이·비용 기록 | C1-21 | 대기 | - |
 | **F0-2** | 에이전트의 뼈대를 손으로 한 바퀴 | F0-1 | 대기 | - |
 | **F0-3** | 네 도구 지도: 무엇을 대신해 주나 | F0-2 | 대기 | - |
 | **F1-1** | `generateText` 첫 호출과 결과 객체 | F0-3 | 대기 | - |
@@ -168,6 +191,8 @@
 | 2027-01-02 | (설정) | AI SDK 문서 목차 | ai 7.1.23 | `ai/docs` 폴더 | `Output.object·array·choice`, `ToolLoopAgent`, `stopWhen`·`prepareStep`, `needsApproval`, `callOptionsSchema`, `runtimeContext`, `createMCPClient`(`@ai-sdk/mcp`), `experimental_decide`·`experimental_extract`, `HarnessAgent`(`@ai-sdk/harness`), `WorkflowAgent`(`@ai-sdk/workflow`) 확인. 설치는 안 함 |
 | 2027-01-02 | (설정) | Mastra | 최신 `@mastra/core` 1.91.0 (설치 전) | npm registry, mastra.ai/llms.txt, docs `agents/overview`·`workflows/overview`·`memory/overview` | `new Agent`(`@mastra/core/agent`), `createTool`(`@mastra/core/tools`), `createWorkflow`·`createStep`·`createRun`·`start`·`resume`, `Memory`(`@mastra/memory`)+`LibSQLStore`(`@mastra/libsql`), `mastra dev`로 Studio. 모델은 `"provider/model"` 문자열. F3-1에서 버전 고정 |
 | 2027-01-02 | (설정) | PydanticAI | 최신 `pydantic-ai` 2.85.0 (설치 전, Python 3.11 이상) | PyPI, ai.pydantic.dev/llms.txt, docs `models/deepseek`·`guides/testing`·`core-concepts/agent`·`tools-toolsets/deferred-tools` | `Agent('deepseek:deepseek-flash')`, `DeepSeekProvider`, `run_sync`·`run_stream`·`run_stream_events`·`iter`, `RunContext`, `ModelRetry`, `TestModel`·`FunctionModel`·`override`·`ALLOW_MODEL_REQUESTS`, `requires_approval`·`DeferredToolRequests`. 이 PC에 uv가 없어 `venv`+`pip`로 설치 예정. F7-1에서 버전 고정 |
+| 2027-01-02 | (C1 추가) | Cloudflare Agents SDK | 최신 `agents` 0.39.0, `wrangler` 4.177.0, `workers-ai-provider` 4.0.1 (설치 전) | npm registry, developers.cloudflare.com/agents/llms.txt, quick-start·chat-agents·callable-methods·scheduler·mcp·browser 문서 | 두 작성 방식이 있다: `Agent`·`AIChatAgent`(`@cloudflare/ai-chat`, `@callable`, `this.schedule`, `useAgentChat`)와 `DurableObject` + `Lifecycle`·capability(`agents/lifecycle`, `agents/websockets`, `agents/schedules`, Pi 하네스). quick-start는 `cf` CLI와 `cloudflare.config.ts`를 쓰고 Node 22.19 이상이 필요하다. C1-2에서 버전 고정 |
+| 2027-01-02 | (C1 추가) | Cloudflare 무료 플랜 | Workers Free | developers.cloudflare.com 가격 문서(durable-objects, workers-ai, workflows, vectorize, browser-rendering, email-service) | Durable Objects는 SQLite 방식만. Workers AI는 하루 10,000 Neuron 무료, 넘기면 유료 플랜 필요. `@cf/deepseek-ai/deepseek-v4.1-flash-1017`은 입력 27,273·출력 109,091 Neuron/100만 토큰. 이메일은 인증한 주소로만. Workflows는 무료 플랜 상태 보관 3일 |
 
 ## 비용 기록
 
