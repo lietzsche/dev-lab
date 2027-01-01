@@ -90,6 +90,7 @@ dev-lab/ (learn/ax-agent-frameworks)
 │   ├── setup.sh              # 도구 확인 · .env 준비
 │   ├── check.sh              # 통합 검사 (Linux·macOS·WSL)
 │   └── check.ps1             # 통합 검사 (Windows)
+├── docs/audio/               # 오디오 오버뷰용 문서 17편과 Gemini 프롬프트
 ├── cf-lab/                   # C1-2에서 생성: Cloudflare Agents SDK 무료 비서
 ├── ts-lab/                   # AI SDK(F0~F2) · Flue(F5·F6). PaperDesk fixture, 게이트웨이 연결
 ├── playground/               # Flue 검수·MCP 실습이 읽는 대상 CLI

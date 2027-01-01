@@ -4,10 +4,10 @@
 
 - 프로젝트: AX Agent Frameworks Lab (`learn/ax-agent-frameworks`)
 - 단계: C1 Cloudflare Agents SDK로 무료 비서
-- 상태: 진행 중
-- 현재 스텝: C1-3 스텝 1/3 — `CounterAgent`와 호출 스크립트 준비 완료. 학습자가 `alice`·`bob`을 두 번씩 부를 차례
+- 상태: 멈춤 (학습자 요청)
+- 현재 스텝: C1-3 시작 전 — `CounterAgent`와 호출 스크립트는 준비 완료, 학습자는 아직 실행하지 않았다(스텝 1/3부터)
 - 직전 완료: C1-2
-- 다음 액션: 학습자가 가져온 실행 결과를 해설하고 스텝 2(쉬기·서버 재시작 뒤 `saved`와 `inMemory` 비교)를 안내한다. 학습자는 순서를 바꾸거나 단원을 건너뛸 수 있다(`AGENTS.md`의 "순서 바꾸기와 건너뛰기").
+- 다음 액션: 학습자가 `docs/audio/`의 문서를 오디오 오버뷰로 듣는 동안 진도를 멈춘다. 다시 하자고 하면 C1-3 스텝 1이나 학습자가 고른 단원에서 시작한다(`AGENTS.md`의 "순서 바꾸기와 건너뛰기").
 - 학습 방식: 학습자의 목적은 개념 이해와 실전 도구 적응이고 시간이 많지 않다. 개념 설명과 완성된 예제를 먼저 주고, 코드를 채우게 하지 않는다.
 
 ## 커리큘럼 조정 기록
@@ -18,6 +18,8 @@
 - 2027-01-02 (C1 추가): 학습자 요청으로 Cloudflare Agents SDK 무료 비서 단계(C1, 21단원)를 맨 앞에 넣었다. 노마드코더 ClawClone 강의가 무료 플랜에서 비서를 만든다는 점을 보고 정한 것이다. OpenClaw 본체(Moltworker)는 Sandbox가 유료 플랜 전용이라 제외했다. 모델은 Workers AI의 DeepSeek V4.1 Flash를 기본으로 해 키 없이 무료 한도 안에서 쓰고, C1-6에서 게이트웨이 DeepSeek와 비교한다. F 단계보다 먼저 하므로 도구·루프 개념은 튜터가 필요한 만큼 먼저 설명한다. 전체 136단원.
 - 2027-01-02 (C1-1): C1의 기본 모델을 Workers AI의 DeepSeek V4.1 Flash에서 GLM-4.7-Flash로 바꿨다. 가격 문서에 DeepSeek V4·V4.1 계열은 유료 플랜이나 선불 AI Gateway 크레딧이 필요하다고 적혀 있어 무료 플랜 목표와 맞지 않는다. C1-6의 비교 상대(게이트웨이 DeepSeek API)는 그대로 둔다.
 - 2027-01-02 (C1-1): 학습자가 이미 쓰는 DeepSeek API 키를 쓰자고 해, C1의 기본 모델을 DeepSeek API(게이트웨이 경유)로 다시 정했다. Workers AI의 GLM-4.7-Flash는 C1-6의 비교 상대로 옮겼다. C1-5·C1-6 제목과 내용을 맞췄다.
+- 2027-01-02 (오디오 문서): 구현을 AI가 다 하니 따라 하는 의미가 적다는 학습자 의견에 따라 진도를 C1-3 앞에서 멈추고, 전체 과정을 한 편씩 듣는 문서 17개와 Gemini 프롬프트를 `docs/audio/`에 만들었다. 학습 방식 규칙(`AGENTS.md`)은 바꾸지 않았다.
+- 2027-01-02 (이름 변경 확인): 설치된 문서와 커리큘럼이 다른 곳. AI SDK 7은 `stepCountIs` 대신 `isStepCount`(F2-2), `needsApproval` 대신 `toolApproval`(F2-8)을 쓴다. Flue 2는 `workflows`를 없앴으므로 F6-1은 `init()` 호출, `durable` 도구, 외부 워크플로 중 하나로 바꿔야 한다. 해당 단원을 시작할 때 고친다.
 
 ## 건너뜀·보류 목록
 
@@ -44,7 +46,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **C1-1** | 무료 비서의 지도: Worker·Durable Object·Agent | - | 완료 | 세 겹 구조와 무료 한도 해설, 기본 모델을 DeepSeek API로 결정 |
 | **C1-2** | 프로젝트 만들기와 로컬 실행 | C1-1 | 완료 | 로컬에서 `alice` 1→2·`bob` 1, 20초 뒤 `alice` 1로 초기화, `legacy-kv` 실패와 복구 확인, 테스트 2개 통과 |
-| **C1-3** | 첫 Agent: 상태와 `@callable` | C1-2 | 진행 중 | - |
+| **C1-3** | 첫 Agent: 상태와 `@callable` | C1-2 | 대기 | - |
 | **C1-4** | 실시간 연결: WebSocket | C1-3 | 대기 | - |
 | **C1-5** | AI 채팅: `AIChatAgent`와 DeepSeek | C1-4 | 대기 | - |
 | **C1-6** | 모델 바꾸기: 게이트웨이 DeepSeek ↔ Workers AI | C1-5 | 대기 | - |
